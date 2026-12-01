@@ -120,23 +120,25 @@ export function About() {
                       </div>
                     </div>
 
-                    <div className="portrait-pill pointer-events-none absolute left-3 top-[26%] z-10 rounded-full bg-[linear-gradient(115deg,rgba(255,59,78,0.9),rgba(56,189,248,0.8))] p-px shadow-[0_14px_34px_-14px_rgba(0,0,0,0.95)]">
-                      <div className="flex items-center gap-1.5 rounded-full bg-[#0b0b0e]/95 py-1 pl-1 pr-2.5 backdrop-blur-md sm:gap-2 sm:py-1.5 sm:pl-1.5 sm:pr-3.5">
-                        <span className="grid h-5 w-5 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-ember sm:h-6 sm:w-6">
+                    <div className="portrait-pill pointer-events-none absolute left-3 top-[13%] z-10 rounded-full bg-[linear-gradient(115deg,rgba(255,59,78,0.9),rgba(56,189,248,0.8))] p-px shadow-[0_14px_34px_-14px_rgba(0,0,0,0.95)] sm:left-3.5 sm:top-[13.5%]">
+                      <div className="flex items-center gap-1.5 rounded-full bg-[#0b0b0e]/95 py-1 pl-1 pr-2.5 backdrop-blur-md sm:gap-2 sm:py-1 sm:pl-1 sm:pr-3">
+                        <span className="grid h-5 w-5 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-ember sm:h-5 sm:w-5">
                           <Braces className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                         </span>
-                        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-paper sm:text-[9px] sm:tracking-[0.14em]">
+                        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-paper sm:text-[8.5px] sm:tracking-[0.14em]">
                           Java <span className="text-white/35">·</span> DSA
                         </span>
                       </div>
                     </div>
 
-                    <div className="portrait-pill portrait-pill-b pointer-events-none absolute right-3 top-[62%] z-10 rounded-full bg-[linear-gradient(115deg,rgba(56,189,248,0.8),rgba(255,59,78,0.9))] p-px shadow-[0_14px_34px_-14px_rgba(0,0,0,0.95)]">
-                      <div className="flex items-center gap-1.5 rounded-full bg-[#0b0b0e]/95 py-1 pl-1 pr-2.5 backdrop-blur-md sm:gap-2 sm:py-1.5 sm:pl-1.5 sm:pr-3.5">
-                        <span className="grid h-5 w-5 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-signal sm:h-6 sm:w-6">
+                    <div className="portrait-pill portrait-pill-b pointer-events-none absolute right-3 bottom-[17%] z-10 rounded-full bg-[linear-gradient(115deg,rgba(56,189,248,0.8),rgba(255,59,78,0.9))] p-px shadow-[0_14px_34px_-14px_rgba(0,0,0,0.95)] sm:right-3.5 sm:bottom-[18%]">
+                      <div className="flex items-center gap-1.5 rounded-full bg-[#0b0b0e]/95 py-1 pl-1 pr-2.5 backdrop-blur-md sm:gap-2 sm:py-1 sm:pl-1 sm:pr-3">
+                        <span className="grid h-5 w-5 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-signal sm:h-5 sm:w-5">
                           <CodeXml className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                         </span>
-                        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-paper sm:text-[9px] sm:tracking-[0.14em]">{siteConfig.role}</span>
+                        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-paper sm:text-[8.5px] sm:tracking-[0.14em]">
+                          Full Stack
+                        </span>
                       </div>
                     </div>
 
