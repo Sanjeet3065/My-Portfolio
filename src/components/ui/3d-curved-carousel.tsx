@@ -47,7 +47,7 @@ export function springStep(
 }
 
 export function cardSize(w: number, h: number): [number, number] {
-  const cw = w < 640 ? Math.min(w * 0.6, h * 0.46) : Math.min(w * 0.26, h * 0.58)
+  const cw = w < 640 ? Math.min(w * 0.66, h * 0.5) : Math.min(w * 0.28, h * 0.61)
   return [Math.round(cw), Math.round(cw * 1.25)]
 }
 
@@ -212,10 +212,10 @@ function Copy({ slide, shown }: { slide: LensSlide; shown: boolean }) {
 export default function CurvedLensCarousel({
   slides,
   label = 'Moments Gallery',
-  bend = 0.34,
+  bend = 0.28,
   background = 'transparent',
   ink = '#f4f4f5',
-  height = 'clamp(390px, 53svh, 500px)',
+  height = 'clamp(440px, 59svh, 560px)',
   className,
   onChange,
   onActiveClick,
@@ -350,7 +350,7 @@ export default function CurvedLensCarousel({
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
       ;[cw, ch] = cardSize(W, H)
-      gap = cw * 0.12
+      gap = cw * 0.11
       gl.viewport(0, 0, canvas.width, canvas.height)
       kick()
     }

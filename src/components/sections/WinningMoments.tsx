@@ -81,14 +81,14 @@ export function WinningMoments() {
 
       {/* Full-Bleed Box-Free 3D Curved Lens Carousel */}
       <Reveal delay={80}>
-        <div className="relative mt-6 sm:mt-10">
+        <div className="relative mt-5 sm:mt-8">
           <CurvedLensCarousel
             slides={carouselSlides}
             label="Moments Gallery"
-            bend={0.34}
+            bend={0.28}
             background="transparent"
             ink="#f4f4f5"
-            height="clamp(390px, 53svh, 500px)"
+            height="clamp(440px, 59svh, 560px)"
             onActiveClick={(idx) => setModalIndex(idx)}
           />
         </div>
