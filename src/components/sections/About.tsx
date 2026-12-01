@@ -194,17 +194,17 @@ export function About() {
                   <div className="portrait-ring-beam" />
                 </div>
               </div>
-              <div className="relative mt-3.5 flex flex-col gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[9px] sm:tracking-[0.16em]">
-                <span className="truncate">{siteConfig.university}</span>
-                <span className="sm:text-right">{siteConfig.degree}</span>
+              <div className="relative mt-3.5 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[9px] sm:tracking-[0.16em]">
+                <span>SRMU · {siteConfig.batch}</span>
+                <span className="text-right">B.Tech CSE</span>
               </div>
             </div>
           </Reveal>
 
-          {/* Right Column: Clean Box-Free View Integrated Directly Into the Dark Canvas */}
+          {/* Right Column: Clean Tabbed Profile Integrated Into the Dark Canvas */}
           <Reveal delay={80} className="h-full [&>div]:h-full min-w-0 w-full">
             <div className="flex h-full flex-col justify-between min-w-0 w-full">
-              {/* Minimal Clean Tab Navigation - Directly on Canvas with Underline Indicator */}
+              {/* Minimal Clean Tab Navigation */}
               <div
                 role="tablist"
                 aria-label="About section categories"
@@ -215,7 +215,7 @@ export function About() {
                   role="tab"
                   aria-selected={activeTab === 'bio'}
                   onClick={() => setActiveTab('bio')}
-                  className={`relative pb-2.5 transition-colors duration-200 ${
+                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'bio'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
@@ -235,7 +235,7 @@ export function About() {
                   role="tab"
                   aria-selected={activeTab === 'tech'}
                   onClick={() => setActiveTab('tech')}
-                  className={`relative pb-2.5 transition-colors duration-200 ${
+                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'tech'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
@@ -255,14 +255,14 @@ export function About() {
                   role="tab"
                   aria-selected={activeTab === 'education'}
                   onClick={() => setActiveTab('education')}
-                  className={`relative pb-2.5 transition-colors duration-200 ${
+                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'education'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
-                    <span>🎓</span>
+                    <GraduationCap className="h-3.5 w-3.5 text-ember/80" />
                     <span>Education</span>
                   </span>
                   {activeTab === 'education' && (
@@ -271,383 +271,383 @@ export function About() {
                 </button>
               </div>
 
-              {/* Tab Content Body - Directly on Background Canvas */}
+              {/* Tab Content Body */}
               <div className="flex flex-1 flex-col pt-5 sm:pt-6 min-w-0 w-full">
                 {activeTab === 'bio' && (
-                  <div key="bio" className="flex flex-1 flex-col space-y-4.5 sm:space-y-5">
-                    <div>
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
-                        <span className="h-1.5 w-1.5 rounded-full bg-ember animate-pulse" />
-                        <span>About Me</span>
+                  <div key="bio" className="flex flex-1 flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
+                          <span className="h-1.5 w-1.5 rounded-full bg-ember animate-pulse" />
+                          <span>About Me</span>
+                        </div>
+
+                        <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-paper sm:text-2xl lg:text-[1.7rem]">
+                          Building software with logic, speed, and clean architecture.
+                        </h3>
+
+                        <p className="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
+                          CS undergrad at <span className="font-medium text-paper">SRMU</span> combining{' '}
+                          <span className="font-medium text-ember">Java &amp; DSA</span> problem-solving with{' '}
+                          <span className="font-medium text-paper">MERN</span> full-stack engineering to ship fast, scalable web apps.
+                        </p>
                       </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-tight text-paper sm:text-2xl lg:text-[1.75rem]">
-                        A developer who learns by building, solving, and iterating.
-                      </h3>
+                      {/* 4 Sleek Highlight Cards */}
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-ember/30">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-ember shrink-0" />
+                            <h4 className="font-display text-xs font-semibold text-paper sm:text-sm">Java &amp; DSA</h4>
+                          </div>
+                          <p className="mt-1 text-xs text-muted">Trees, Graphs, DP &amp; Big-O optimization.</p>
+                        </div>
 
-                      <div className="mt-3.5 space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
-                        <p>
-                          Computer Science student at{' '}
-                          <span className="font-medium text-paper">{siteConfig.university}</span> (SRMU),
-                          building resilient software from first principles. I bridge algorithmic problem solving in{' '}
-                          <span className="font-medium text-ember">Java &amp; DSA</span> with full-stack web development across{' '}
-                          <span className="font-medium text-paper">React, Node.js, Express, and MongoDB</span>.
+                        <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-signal/30">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-signal shrink-0" />
+                            <h4 className="font-display text-xs font-semibold text-paper sm:text-sm">Full-Stack MERN</h4>
+                          </div>
+                          <p className="mt-1 text-xs text-muted">React SPAs, Node/Express APIs &amp; MongoDB.</p>
+                        </div>
+
+                        <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-accent/30">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                            <h4 className="font-display text-xs font-semibold text-paper sm:text-sm">Systems &amp; Cloud</h4>
+                          </div>
+                          <p className="mt-1 text-xs text-muted">DBMS, SQL, Operating Systems &amp; AWS.</p>
+                        </div>
+
+                        <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-emerald-400/30">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                            <h4 className="font-display text-xs font-semibold text-paper sm:text-sm">Competitive Wins</h4>
+                          </div>
+                          <p className="mt-1 text-xs text-muted">1st at Algo Arena &amp; 2nd at CodeX.</p>
+                        </div>
+                      </div>
+
+                      {/* Compact Core Stack */}
+                      <div className="pt-1">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                          Core Stack
                         </p>
-                        <p>
-                          Focused on clean code architecture, time-space efficiency, and crafting scalable RESTful APIs.
-                        </p>
+                        <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                          {[
+                            'Java 17',
+                            'DSA',
+                            'React.js',
+                            'Node.js',
+                            'Express',
+                            'MongoDB',
+                            'TypeScript',
+                            'Tailwind CSS',
+                            'SQL & AWS',
+                          ].map((tech) => (
+                            <span
+                              key={tech}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-paper/85 transition-colors hover:border-ember/30 hover:text-ember"
+                            >
+                              <span className="h-1 w-1 rounded-full bg-ember/70" />
+                              <span>{tech}</span>
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
-                    {/* 4 Core Competency Highlights Grid */}
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 border-t border-line/10 pt-4">
-                      <div className="flex items-start gap-2 text-xs text-muted">
-                        <span className="h-1.5 w-1.5 rounded-full bg-ember shrink-0 mt-1.5" />
-                        <div>
-                          <strong className="text-paper font-medium block">Algorithmic Rigor:</strong>
-                          <span>Daily practice in Java 17 focusing on core Data Structures (Trees, Graphs, DP) and Big-O efficiency.</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-2 text-xs text-muted">
-                        <span className="h-1.5 w-1.5 rounded-full bg-signal shrink-0 mt-1.5" />
-                        <div>
-                          <strong className="text-paper font-medium block">Full-Stack MERN:</strong>
-                          <span>Building responsive SPAs and RESTful backends with React, Node.js, Express, and MongoDB.</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-2 text-xs text-muted">
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0 mt-1.5" />
-                        <div>
-                          <strong className="text-paper font-medium block">Systems &amp; Database:</strong>
-                          <span>Solid grounding in DBMS schemas, SQL querying, Operating Systems, and AWS deployment.</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-2 text-xs text-muted">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0 mt-1.5" />
-                        <div>
-                          <strong className="text-paper font-medium block">Continuous Growth:</strong>
-                          <span>Winner at Algo Arena (1st Place) &amp; CodeX (2nd Place), actively building practical projects.</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Primary Tech Stack Chips Stream */}
-                    <div className="border-t border-line/10 pt-4">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                        Core Tech Stack &amp; Tools:
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[10.5px]">
-                        {[
-                          'Java 17',
-                          'Data Structures',
-                          'Algorithms',
-                          'React.js',
-                          'Node.js',
-                          'Express.js',
-                          'MongoDB',
-                          'TypeScript',
-                          'Tailwind CSS',
-                          'DBMS / SQL',
-                          'Cloud AWS',
-                          'Git & GitHub',
-                        ].map((tech) => (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1 rounded bg-white/[0.04] px-2 py-0.5 text-paper/85 border border-white/[0.06] hover:border-ember/30 hover:text-ember transition-colors"
-                          >
-                            <span className="h-1 w-1 rounded-full bg-ember/60" />
-                            <span>{tech}</span>
+                    {/* Clean Stats & Footer */}
+                    <div className="space-y-3.5 pt-2">
+                      <div className="grid grid-cols-3 divide-x divide-line/10 rounded-xl border border-line/10 bg-white/[0.015] py-3">
+                        <a
+                          href={siteConfig.leetcode}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group px-2 text-center transition-colors"
+                        >
+                          <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
+                            LeetCode
                           </span>
-                        ))}
-                      </div>
-                    </div>
+                          <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-2xl group-hover:text-ember transition-colors">
+                            {siteConfig.leetcodeCount}
+                          </span>
+                          <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
+                            Solved
+                          </span>
+                        </a>
 
-                    {/* Box-free Stats Row with Clean Hairlines */}
-                    <div className="grid grid-cols-3 divide-x divide-line/10 border-y border-line/10 py-3.5">
-                      <a
-                        href={siteConfig.leetcode}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group px-1.5 sm:px-3 text-center transition-colors"
-                      >
-                        <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
-                          LeetCode
-                        </span>
-                        <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-3xl group-hover:text-ember group-hover:scale-105 transition-all">
-                          {siteConfig.leetcodeCount}
-                        </span>
-                        <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
-                          Problems Solved
-                        </span>
-                      </a>
+                        <div className="px-2 text-center">
+                          <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
+                            CGPA
+                          </span>
+                          <span className="mt-0.5 block font-display text-xl font-bold text-ember sm:text-2xl">
+                            {siteConfig.cgpa}
+                          </span>
+                          <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
+                            SRMU
+                          </span>
+                        </div>
 
-                      <div className="px-1.5 sm:px-3 text-center">
-                        <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
-                          CGPA
-                        </span>
-                        <span className="mt-0.5 block font-display text-xl font-bold text-ember sm:text-3xl">
-                          {siteConfig.cgpa}
-                        </span>
-                        <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
-                          SRMU Academic
-                        </span>
+                        <div className="px-2 text-center">
+                          <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
+                            Batch
+                          </span>
+                          <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-2xl">
+                            {siteConfig.batch}
+                          </span>
+                          <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
+                            B.Tech CSE
+                          </span>
+                        </div>
                       </div>
 
-                      <div className="px-1.5 sm:px-3 text-center">
-                        <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
-                          Batch
-                        </span>
-                        <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-3xl">
-                          {siteConfig.batch}
-                        </span>
-                        <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
-                          B.Tech CSE
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Footer Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-4 text-xs font-mono">
-                      <div className="flex items-center gap-2 text-muted">
-                        <MapPin className="h-3.5 w-3.5 text-ember shrink-0" />
-                        <span>{siteConfig.location}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-emerald-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-[11px] uppercase tracking-wider">Open to SDE Opportunities</span>
+                      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                        <div className="flex items-center gap-2 text-muted">
+                          <MapPin className="h-3.5 w-3.5 text-ember shrink-0" />
+                          <span>{siteConfig.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-emerald-400">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="text-[11px] uppercase tracking-wider">Open to SDE Roles</span>
+                        </div>
                       </div>
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'tech' && (
-                  <div key="tech" className="flex flex-1 flex-col space-y-4.5 sm:space-y-5 min-w-0 w-full">
-                    <div>
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
-                        <Code2 className="h-3.5 w-3.5 text-ember shrink-0" />
-                        <span>Tech Focus &amp; Competencies</span>
+                  <div key="tech" className="flex flex-1 flex-col justify-between space-y-5 min-w-0 w-full">
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
+                          <Code2 className="h-3.5 w-3.5 text-ember shrink-0" />
+                          <span>Java &amp; Engineering Stack</span>
+                        </div>
+
+                        <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-paper sm:text-2xl lg:text-[1.7rem]">
+                          Problem-solving meets full-stack architecture.
+                        </h3>
+
+                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted">
+                          Daily DSA practice in Java paired with building fast, production-ready web apps.
+                        </p>
                       </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-tight text-paper sm:text-2xl lg:text-[1.75rem] break-words">
-                        Engineering solutions through code, logic &amp; architecture.
-                      </h3>
+                      {/* 3 Sleek Focus Cards */}
+                      <div className="space-y-2.5">
+                        <div className="group rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-ember/30">
+                          <div className="flex items-start gap-3">
+                            <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ember/10 text-ember border border-ember/20">
+                              <Trophy className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h4 className="font-display text-sm font-semibold text-paper">
+                                  Java &amp; Algorithmic DSA
+                                </h4>
+                                <span className="font-mono text-[9px] uppercase tracking-wider text-ember">
+                                  35+ Solved · Java 17
+                                </span>
+                              </div>
+                              <p className="mt-1 text-xs text-muted leading-relaxed">
+                                Arrays, Two Pointers, Linked Lists, Trees &amp; DP with Big-O optimization.
+                              </p>
+                              <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[9.5px] text-paper/75">
+                                {['Java 17', 'Trees & Graphs', 'Dynamic Programming', 'Big-O'].map((tag) => (
+                                  <span key={tag} className="rounded bg-white/[0.04] px-2 py-0.5 border border-white/[0.05]">
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
 
-                      <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted break-words">
-                        Problem-solving with Java &amp; Data Structures, paired with engineering production-ready, full-stack web applications.
-                      </p>
+                        <div className="group rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-signal/30">
+                          <div className="flex items-start gap-3">
+                            <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-signal/10 text-signal border border-signal/20">
+                              <Layers className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h4 className="font-display text-sm font-semibold text-paper">
+                                  Full-Stack MERN
+                                </h4>
+                                <span className="font-mono text-[9px] uppercase tracking-wider text-signal">
+                                  React 18 · Node.js
+                                </span>
+                              </div>
+                              <p className="mt-1 text-xs text-muted leading-relaxed">
+                                Responsive React UIs backed by Express REST APIs, JWT auth &amp; MongoDB.
+                              </p>
+                              <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[9.5px] text-paper/75">
+                                {['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind'].map((tag) => (
+                                  <span key={tag} className="rounded bg-white/[0.04] px-2 py-0.5 border border-white/[0.05]">
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="group rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-accent/30">
+                          <div className="flex items-start gap-3">
+                            <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent border border-accent/20">
+                              <Cpu className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h4 className="font-display text-sm font-semibold text-paper">
+                                  CS Fundamentals &amp; Cloud
+                                </h4>
+                                <span className="font-mono text-[9px] uppercase tracking-wider text-accent">
+                                  DBMS · OS · AWS
+                                </span>
+                              </div>
+                              <p className="mt-1 text-xs text-muted leading-relaxed">
+                                Database normalization, SQL queries, OS concepts, networking &amp; AWS.
+                              </p>
+                              <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[9.5px] text-paper/75">
+                                {['DBMS & SQL', 'OS', 'Networks', 'AWS', 'Git'].map((tag) => (
+                                  <span key={tag} className="rounded bg-white/[0.04] px-2 py-0.5 border border-white/[0.05]">
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
-                    {/* 3 Comprehensive Focus Rows with rich technical details */}
-                    <div className="space-y-3.5 border-t border-line/10 pt-4">
-                      <div className="flex items-start gap-3.5 sm:gap-4 py-1 group">
-                        <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ember/10 text-ember border border-ember/20 transition-transform duration-300 group-hover:scale-110">
-                          <Trophy className="h-3.5 w-3.5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
-                            <h4 className="font-display text-sm font-semibold tracking-tight text-paper sm:text-base break-words">
-                              Java &amp; Algorithmic DSA
-                            </h4>
-                            <span className="font-mono text-[9px] uppercase tracking-wider text-ember shrink-0 self-start sm:self-auto">
-                              35+ Solved · Java 17
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-muted leading-relaxed sm:text-sm break-words">
-                            Daily problem solving across Arrays, Two Pointers, Linked Lists, Trees, and DP with Big-O complexity analysis.
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5 font-mono text-[10px] text-ember/85">
-                            <span className="whitespace-nowrap"># Java 17</span>
-                            <span className="whitespace-nowrap"># DataStructures</span>
-                            <span className="whitespace-nowrap"># Algorithms</span>
-                            <span className="whitespace-nowrap"># TimeSpaceComplexity</span>
-                            <span className="whitespace-nowrap"># LeetCodeDaily</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3.5 sm:gap-4 py-1 group">
-                        <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-signal/10 text-signal border border-signal/20 transition-transform duration-300 group-hover:scale-110">
-                          <Layers className="h-3.5 w-3.5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
-                            <h4 className="font-display text-sm font-semibold tracking-tight text-paper sm:text-base break-words">
-                              Full-Stack Web Engineering (MERN)
-                            </h4>
-                            <span className="font-mono text-[9px] uppercase tracking-wider text-signal shrink-0 self-start sm:self-auto">
-                              React 18 · Node.js
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-muted leading-relaxed sm:text-sm break-words">
-                            Building modern SPAs with React and Tailwind CSS, backed by Node.js/Express REST APIs, JWT auth, and MongoDB.
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5 font-mono text-[10px] text-signal/85">
-                            <span className="whitespace-nowrap"># React.js</span>
-                            <span className="whitespace-nowrap"># Node.js</span>
-                            <span className="whitespace-nowrap"># Express</span>
-                            <span className="whitespace-nowrap"># MongoDB</span>
-                            <span className="whitespace-nowrap"># RESTfulAPIs</span>
-                            <span className="whitespace-nowrap"># JWTAuth</span>
-                            <span className="whitespace-nowrap"># TailwindCSS</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3.5 sm:gap-4 py-1 group">
-                        <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent border border-accent/20 transition-transform duration-300 group-hover:scale-110">
-                          <Cpu className="h-3.5 w-3.5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
-                            <h4 className="font-display text-sm font-semibold tracking-tight text-paper sm:text-base break-words">
-                              Core Computer Science &amp; Cloud Systems
-                            </h4>
-                            <span className="font-mono text-[9px] uppercase tracking-wider text-accent shrink-0 self-start sm:self-auto">
-                              DBMS · OS · AWS
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-muted leading-relaxed sm:text-sm break-words">
-                            Core foundation in DBMS (normalization, SQL, ACID), Operating Systems, Computer Networks, and Cloud AWS.
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5 font-mono text-[10px] text-accent/85">
-                            <span className="whitespace-nowrap"># DBMS &amp; SQL</span>
-                            <span className="whitespace-nowrap"># OperatingSystems</span>
-                            <span className="whitespace-nowrap"># ComputerNetworks</span>
-                            <span className="whitespace-nowrap"># CloudAWS</span>
-                            <span className="whitespace-nowrap"># GitVersionControl</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* In-Progress Exploration Strip */}
-                    <div className="rounded border border-line/10 bg-white/[0.02] p-3 text-xs font-mono">
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-2 text-paper">
-                        <div className="flex items-center gap-1.5 shrink-0 text-ember font-medium">
-                          <Sparkles className="h-3.5 w-3.5 text-ember shrink-0" />
-                          <span className="whitespace-nowrap">Currently Exploring:</span>
-                        </div>
-                        <span className="text-muted leading-relaxed break-words flex-1">
-                          Graph Algorithms (BFS/DFS, Dijkstra), TypeScript Generics, and Docker containerization.
+                    {/* Exploring Strip & Footer */}
+                    <div className="space-y-3.5 pt-1">
+                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line/10 bg-white/[0.02] px-3.5 py-2.5 text-xs font-mono">
+                        <span className="flex items-center gap-1.5 text-ember font-medium shrink-0">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>Exploring:</span>
+                        </span>
+                        <span className="text-muted">
+                          Graph Algorithms (BFS/DFS, Dijkstra), TypeScript &amp; Docker.
                         </span>
                       </div>
-                    </div>
 
-                    {/* Footer Row */}
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-line/10 pt-4 text-xs font-mono">
-                      <span className="text-muted text-[11px] sm:text-xs">
-                        Inspect live deployments &amp; project architectures
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => goToSection('projects')}
-                        className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-paper transition-colors hover:text-ember self-start sm:self-auto"
-                      >
-                        <span>Explore Projects</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </button>
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-3.5 text-xs font-mono">
+                        <span className="text-muted text-[11px] sm:text-xs">
+                          Live deployments &amp; system architectures
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => goToSection('projects')}
+                          className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-paper transition-colors hover:text-ember"
+                        >
+                          <span>Explore Projects</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'education' && (
-                  <div key="education" className="flex flex-1 flex-col space-y-4.5 sm:space-y-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
-                          <GraduationCap className="h-4 w-4 text-ember" />
-                          <span>College &amp; Academic Profile</span>
-                        </div>
-                        <span className="font-mono text-xs font-bold text-ember">
-                          CGPA {siteConfig.cgpa} / 10.0
-                        </span>
-                      </div>
+                  <div key="education" className="flex flex-1 flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                      {/* Degree Header Card */}
+                      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ember">
+                              <GraduationCap className="h-3.5 w-3.5 text-ember" />
+                              <span>Academic Profile</span>
+                            </div>
+                            <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-paper sm:text-xl">
+                              B.Tech in Computer Science &amp; Engineering
+                            </h3>
+                            <p className="mt-1 text-xs sm:text-sm text-muted">
+                              <span className="text-paper/90 font-medium">{siteConfig.university} (SRMU)</span>
+                              <span className="mx-2 text-line/30">·</span>
+                              <span className="font-mono text-xs">{siteConfig.academicYear} ({siteConfig.batch})</span>
+                            </p>
+                          </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
-                        B.Tech, Computer Science Engineering
-                      </h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs sm:text-sm">
-                        <span className="font-medium text-ember/90">{siteConfig.university} (SRMU)</span>
-                        <span className="text-line/20">•</span>
-                        <span className="font-mono text-muted">{siteConfig.academicYear} · Batch {siteConfig.batch}</span>
-                      </div>
-                      <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
-                        Pursuing B.Tech in CSE with consistent academic standing across algorithmic theory, systems, and practical lab coursework.
-                      </p>
-                    </div>
-
-                    {/* Competitive Coding Victories & Academic Honors */}
-                    <div className="space-y-2.5 border-t border-line/10 pt-4">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                        Honors &amp; Competitive Coding Victories:
-                      </p>
-
-                      <div className="flex items-start gap-2.5 text-xs text-paper/90 sm:text-sm">
-                        <Trophy className="h-3.5 w-3.5 shrink-0 text-ember mt-0.5" />
-                        <div>
-                          <strong className="text-paper font-semibold">1st Place — Algo Arena:</strong>
-                          <span className="text-muted ml-1">Champion in university-wide algorithmic coding and problem-solving competition under strict time limits.</span>
+                          <div className="rounded-lg border border-ember/25 bg-ember/10 px-3 py-1.5 text-right">
+                            <span className="block font-mono text-[9px] uppercase tracking-wider text-ember/80">CGPA</span>
+                            <span className="font-display text-lg font-bold text-ember">{siteConfig.cgpa}</span>
+                            <span className="font-mono text-[10px] text-muted"> / 10</span>
+                          </div>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-2.5 text-xs text-paper/90 sm:text-sm">
-                        <Award className="h-3.5 w-3.5 shrink-0 text-ember mt-0.5" />
-                        <div>
-                          <strong className="text-paper font-semibold">2nd Place — CodeX Problem Solving:</strong>
-                          <span className="text-muted ml-1">Ranked 2nd in technical coding, tested across data structures and edge-case handling.</span>
+                      {/* Concise Coding Honors */}
+                      <div className="space-y-2">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                          Competitive Coding &amp; Honors
+                        </p>
+
+                        <div className="grid gap-2">
+                          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] px-3.5 py-2.5 text-xs">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <Trophy className="h-3.5 w-3.5 shrink-0 text-ember" />
+                              <span className="font-semibold text-paper">Algo Arena</span>
+                              <span className="hidden sm:inline text-muted truncate">· University algorithmic coding</span>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-ember">1st Place</span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] px-3.5 py-2.5 text-xs">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <Award className="h-3.5 w-3.5 shrink-0 text-signal" />
+                              <span className="font-semibold text-paper">CodeX</span>
+                              <span className="hidden sm:inline text-muted truncate">· DSA &amp; edge-case problem solving</span>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-signal">2nd Place</span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] px-3.5 py-2.5 text-xs">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" />
+                              <span className="font-semibold text-paper">VIVEKA 5.0</span>
+                              <span className="hidden sm:inline text-muted truncate">· Debugging among 150+ participants</span>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-accent">3rd Place</span>
+                          </div>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-2.5 text-xs text-paper/90 sm:text-sm">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-ember mt-0.5" />
-                        <div>
-                          <strong className="text-paper font-semibold">3rd Place — VIVEKA 5.0 (Find the Language):</strong>
-                          <span className="text-muted ml-1">Secured 3rd place among 150+ participants in technical programming and debugging challenges.</span>
+                      {/* Compact Core Coursework */}
+                      <div>
+                        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                          Core Coursework
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                          {[
+                            'DSA',
+                            'DAA',
+                            'OOP (Java)',
+                            'DBMS & SQL',
+                            'Operating Systems',
+                            'Computer Networks',
+                            'Software Engineering',
+                            'Cloud (AWS)',
+                          ].map((subj) => (
+                            <span
+                              key={subj}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-paper/85 transition-colors hover:border-ember/30 hover:text-ember"
+                            >
+                              <span className="h-1 w-1 rounded-full bg-ember/70" />
+                              <span>{subj}</span>
+                            </span>
+                          ))}
                         </div>
-                      </div>
-
-                      <div className="flex items-start gap-2.5 text-xs text-paper/90 sm:text-sm">
-                        <span className="h-3.5 w-3.5 shrink-0 grid place-items-center text-xs text-ember font-mono mt-0.5 font-bold">★</span>
-                        <div>
-                          <strong className="text-ember font-semibold">Academic Distinction (CGPA {siteConfig.cgpa}):</strong>
-                          <span className="text-muted ml-1">Maintaining consistent academic distinction across semesters in Computer Science Engineering.</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Core Subjects & Coursework */}
-                    <div className="border-t border-line/10 pt-4">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                        Core Subjects &amp; Practical Labs:
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-[10px] sm:text-[10.5px] text-paper/85">
-                        {[
-                          'Data Structures & Algorithms',
-                          'Design & Analysis of Algorithms',
-                          'OOP with Java',
-                          'DBMS & SQL',
-                          'Operating Systems',
-                          'Software Engineering',
-                          'Cloud Computing (AWS)',
-                          'Web Technologies',
-                          'Discrete Mathematics',
-                          'Computer Networks',
-                        ].map((subj) => (
-                          <span key={subj} className="flex items-center gap-1.5 transition-colors hover:text-ember">
-                            <span className="h-1 w-1 rounded-full bg-ember/70" />
-                            <span>{subj}</span>
-                          </span>
-                        ))}
                       </div>
                     </div>
 
                     {/* Footer Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-4 text-xs font-mono">
-                      <span className="text-muted">
-                        Campus photos, event milestones &amp; verified awards
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-3.5 text-xs font-mono">
+                      <span className="text-muted text-[11px] sm:text-xs">
+                        Campus photos &amp; verified awards
                       </span>
                       <button
                         type="button"
