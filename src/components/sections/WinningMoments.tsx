@@ -85,10 +85,10 @@ export function WinningMoments() {
           <CurvedLensCarousel
             slides={carouselSlides}
             label="Moments Gallery"
-            bend={0.5}
+            bend={0.44}
             background="transparent"
             ink="#f4f4f5"
-            height="clamp(470px, 64svh, 580px)"
+            height="clamp(520px, 72svh, 660px)"
             onActiveClick={(idx) => setModalIndex(idx)}
           />
         </div>

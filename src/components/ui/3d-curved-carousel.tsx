@@ -47,7 +47,7 @@ export function springStep(
 }
 
 export function cardSize(w: number, h: number): [number, number] {
-  const cw = Math.min(w < 640 ? w * 0.50 : w * 0.21, h * 0.38)
+  const cw = Math.min(w < 640 ? w * 0.62 : w * 0.26, h * 0.44)
   return [Math.round(cw), Math.round(cw * 1.25)]
 }
 
@@ -336,7 +336,7 @@ export default function CurvedLensCarousel({
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
       ;[cw, ch] = cardSize(W, H)
-      gap = cw * 0.14
+      gap = cw * 0.12
       gl.viewport(0, 0, canvas.width, canvas.height)
       kick()
     }
@@ -348,7 +348,7 @@ export default function CurvedLensCarousel({
       gl.uniform2f(u.uSize, cw, ch)
       gl.uniform1f(u.uBend, bend)
       gl.uniform1f(u.uVel, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
-      gl.uniform1f(u.uLift, W < 640 ? 0.36 : 0.25)
+      gl.uniform1f(u.uLift, W < 640 ? 0.34 : 0.24)
       const step = cw + gap
       for (let i = 0; i < n; i++) {
         const d = offsetOf(i, pos, n)
