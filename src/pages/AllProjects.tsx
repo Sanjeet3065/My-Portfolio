@@ -82,7 +82,7 @@ export default function AllProjects() {
     <section className="relative min-h-[100svh] overflow-x-clip pt-20 sm:pt-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,59,78,0.08),transparent_70%)]" />
 
-      <div className="shell relative max-w-7xl py-6 sm:py-10">
+      <div className="shell relative max-w-7xl pt-6 pb-8 sm:pt-10 sm:pb-10">
         {/* Top Breadcrumb Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line/10 pb-3.5">
           <Link
@@ -379,7 +379,7 @@ export default function AllProjects() {
         )}
 
         {/* Bottom Footer Strip */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted sm:mt-14">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted sm:mt-12">
           <Link
             to="/"
             onClick={() => {
