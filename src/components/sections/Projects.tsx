@@ -65,7 +65,7 @@ export function Projects() {
               <span className="text-muted">not just shown.</span>
             </>
           }
-          description="Featured projects across full stack development, real-time systems, and digital twin engineering. Explore the complete archive for all technical case studies."
+          description="Featured projects across full stack development, real-time systems, and digital twin engineering."
         />
 
         <div className="mt-12 border-t border-line/10 sm:mt-16 lg:mt-24">
@@ -75,14 +75,12 @@ export function Projects() {
                 <div
                   className="group grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14 xl:gap-16"
                 >
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    onClick={() => {
-                      window.scrollTo(0, 0)
-                      scrollToTop(true)
-                    }}
-                    data-cursor-label="View"
-                    aria-label={`${project.title} — view case study`}
+                  <a
+                    href={project.live ?? project.github ?? '#projects'}
+                    target={project.live || project.github ? '_blank' : undefined}
+                    rel={project.live || project.github ? 'noreferrer noopener' : undefined}
+                    data-cursor-label="Live"
+                    aria-label={`${project.title} — open live project`}
                     className={`relative block overflow-hidden rounded-xl sm:rounded-2xl border border-line/10 bg-surface transition-all duration-500 group-hover:border-ember/30 group-hover:shadow-[0_0_90px_-40px_rgba(255,59,78,0.55)] w-full max-w-[560px] mx-auto lg:max-w-none ${
                       index % 2 === 1 ? 'lg:order-2' : ''
                     } ${project.slug === 'krishi-suraksha' ? 'lg:max-w-[90%] lg:mx-auto' : ''}`}
@@ -153,7 +151,7 @@ export function Projects() {
                         </span>
                       </div>
                     )}
-                  </Link>
+                  </a>
 
                   <div className={index % 2 === 1 ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}>
                     <div className="flex items-center gap-4">
@@ -167,17 +165,15 @@ export function Projects() {
                     </div>
 
                     <h3 className="display mt-5 sm:mt-6 text-[clamp(2.1rem,5.5vw,4.6rem)]">
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        onClick={() => {
-                          window.scrollTo(0, 0)
-                          scrollToTop(true)
-                        }}
+                      <a
+                        href={project.live ?? project.github ?? '#projects'}
+                        target={project.live || project.github ? '_blank' : undefined}
+                        rel={project.live || project.github ? 'noreferrer noopener' : undefined}
                         className="inline-flex items-center gap-3 transition-colors hover:text-paper"
                       >
                         {project.title}
                         <span className="h-1.5 w-1.5 rounded-full bg-ember opacity-0 shadow-[0_0_14px_rgba(255,59,78,0.9)] transition-opacity duration-300 group-hover:opacity-100" />
-                      </Link>
+                      </a>
                     </h3>
 
                     <p className="mt-3 font-display text-lg leading-snug tracking-tight text-paper/90 sm:text-xl">
@@ -197,30 +193,13 @@ export function Projects() {
                     </div>
 
                     <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        onClick={() => {
-                          window.scrollTo(0, 0)
-                          scrollToTop(true)
-                        }}
-                        className="group/btn inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper sm:text-[10px] sm:tracking-[0.16em]"
-                      >
-                        <span className="relative">
-                          View case study
-                          <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-ember transition-transform duration-500 ease-editorial group-hover/btn:scale-x-100" />
-                        </span>
-                        <span className="grid h-9 w-9 place-items-center rounded-full border border-line/15 transition-all duration-300 group-hover/btn:border-ember/50 group-hover/btn:bg-ember/10 sm:h-8 sm:w-8">
-                          <ArrowUpRight className="h-3.5 w-3.5 text-muted transition-colors group-hover/btn:text-ember" />
-                        </span>
-                      </Link>
-
                       {project.live ? (
                         <a
                           href={project.live}
                           target="_blank"
                           rel="noreferrer noopener"
                           aria-label={`${project.title} live preview`}
-                          className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-ember/35 bg-ember/[0.08] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-ember hover:bg-ember/20 hover:text-ember sm:text-[9px] sm:tracking-[0.14em]"
+                          className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-ember/40 bg-ember/[0.1] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-ember hover:bg-ember/25 hover:text-ember sm:text-[9px] sm:tracking-[0.14em]"
                         >
                           <Globe className="h-3.5 w-3.5 text-ember" />
                           Live Demo
@@ -233,7 +212,7 @@ export function Projects() {
                           target="_blank"
                           rel="noreferrer noopener"
                           aria-label={`${project.title} GitHub repository`}
-                          className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-line/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:border-ember/40 hover:text-paper sm:text-[9px] sm:tracking-[0.14em]"
+                          className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-line/15 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:border-ember/40 hover:text-paper sm:text-[9px] sm:tracking-[0.14em]"
                         >
                           <Github className="h-3.5 w-3.5" />
                           Repository

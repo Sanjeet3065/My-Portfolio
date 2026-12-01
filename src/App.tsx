@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AppReadyContext } from './context/AppReadyContext'
@@ -16,7 +16,6 @@ import Home from './pages/Home'
 gsap.registerPlugin(ScrollTrigger)
 
 const AllProjects = lazy(() => import('./pages/AllProjects'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RouteFallback() {
@@ -87,7 +86,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/projects" element={<AllProjects />} />
-              <Route path="/projects/:slug" element={<ProjectDetail />} />
+              <Route path="/projects/:slug" element={<Navigate to="/projects" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

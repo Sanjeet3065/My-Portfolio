@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,14 +17,12 @@ import 'swiper/css/navigation'
 
 import type { Project } from '../../types'
 import { ProjectArtwork } from './ProjectArtwork'
-import { scrollToTop } from '../../lib/scroll'
 
 interface SkiperPerspectiveCarouselProps {
   projects: Project[]
 }
 
 export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouselProps) {
-  const navigate = useNavigate()
   const swiperRef = useRef<SwiperType | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -43,7 +40,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
   const activeProject = projects[activeIndex] || projects[0]
 
   const handleSlideClick = useCallback(
-    (e: React.MouseEvent<HTMLElement>, slug: string) => {
+    (e: React.MouseEvent<HTMLElement>, project: Project, isActive: boolean) => {
       const swiper = swiperRef.current
       if (!swiper || swiper.animating) return
 
@@ -58,17 +55,18 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
       const diff = slideCenter - containerCenter
       const threshold = Math.min(50, slideRect.width * 0.15)
 
-      if (diff < -threshold) {
+      if (!isActive && diff < -threshold) {
         swiper.slidePrev()
-      } else if (diff > threshold) {
+      } else if (!isActive && diff > threshold) {
         swiper.slideNext()
       } else {
-        window.scrollTo(0, 0)
-        scrollToTop(true)
-        navigate(`/projects/${slug}`)
+        const targetUrl = project.live ?? project.github
+        if (targetUrl) {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer')
+        }
       }
     },
-    [navigate],
+    [],
   )
 
   if (!projects || projects.length === 0) {
@@ -76,6 +74,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
   }
 
   const isLoopable = projects.length > 2
+  const activeUrl = activeProject?.live ?? activeProject?.github
 
   return (
     <div className="relative w-full">
@@ -120,12 +119,13 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
         >
           {projects.map((project, index) => {
             const isActive = index === activeIndex
+            const targetUrl = project.live ?? project.github
 
             return (
               <SwiperSlide
                 key={project.slug}
                 className="!h-auto !w-[82vw] max-w-[320px] cursor-pointer select-none transition-all duration-500 sm:!w-[410px] sm:max-w-none md:!w-[450px] lg:!w-[490px]"
-                onClick={(e) => handleSlideClick(e, project.slug)}
+                onClick={(e) => handleSlideClick(e, project, isActive)}
               >
                 <div
                   className={`group relative overflow-hidden rounded-2xl border transition-all duration-500 ${
@@ -207,15 +207,40 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                           isActive ? 'text-paper group-hover:text-ember' : 'text-paper/85'
                         }`}
                       >
-                        {project.title}
+                        {targetUrl ? (
+                          <a
+                            href={targetUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            onClick={(e) => {
+                              if (isActive) e.stopPropagation()
+                              else e.preventDefault()
+                            }}
+                            className="hover:text-ember transition-colors"
+                          >
+                            {project.title}
+                          </a>
+                        ) : (
+                          project.title
+                        )}
                       </h3>
-                      <ArrowUpRight
-                        className={`h-3.5 w-3.5 shrink-0 transition-all duration-300 ${
-                          isActive
-                            ? 'text-ember group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                            : 'text-muted/50'
-                        }`}
-                      />
+                      {targetUrl && (
+                        <a
+                          href={targetUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Open ${project.title} live project`}
+                          title={`Open ${project.title}`}
+                          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+                            isActive
+                              ? 'border-ember/40 bg-ember/10 text-ember hover:border-ember hover:bg-ember hover:text-paper hover:scale-105'
+                              : 'border-line/15 text-muted/70 hover:border-ember/40 hover:text-ember'
+                          }`}
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -283,17 +308,19 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
               </div>
 
               <h2 className="mt-2.5 display text-2xl font-bold tracking-tight text-paper sm:text-3xl">
-                <Link
-                  to={`/projects/${activeProject.slug}`}
-                  onClick={() => {
-                    window.scrollTo(0, 0)
-                    scrollToTop(true)
-                  }}
-                  className="group/title inline-flex items-center gap-2 transition-colors hover:text-ember"
-                >
+                {activeUrl ? (
+                  <a
+                    href={activeUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group/title inline-flex items-center gap-2 transition-colors hover:text-ember"
+                  >
+                    <span>{activeProject.title}</span>
+                    <ArrowUpRight className="h-4 w-4 text-ember transition-transform duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" />
+                  </a>
+                ) : (
                   <span>{activeProject.title}</span>
-                  <ArrowUpRight className="h-4 w-4 text-ember transition-transform duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" />
-                </Link>
+                )}
               </h2>
 
               <p className="mt-1.5 font-display text-sm leading-snug text-paper/90 sm:text-base">
@@ -314,46 +341,37 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
               </div>
             </div>
 
-            {/* Aligned Actions Column */}
-            <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-stretch lg:min-w-[200px] lg:pt-1">
-              <Link
-                to={`/projects/${activeProject.slug}`}
-                onClick={() => {
-                  window.scrollTo(0, 0)
-                  scrollToTop(true)
-                }}
-                className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-paper px-5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:bg-ember hover:text-paper sm:text-[10px]"
-              >
-                <span>View Case Study</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+            {/* Aligned External Actions Column */}
+            {(activeProject.live || activeProject.github) && (
+              <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-stretch lg:min-w-[190px] lg:pt-1">
+                {activeProject.live && (
+                  <a
+                    href={activeProject.live}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${activeProject.title} live demo`}
+                    className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-paper px-5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:bg-ember hover:text-paper sm:text-[10px]"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
 
-              {activeProject.live && (
-                <a
-                  href={activeProject.live}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`${activeProject.title} live demo`}
-                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-ember/35 bg-ember/10 px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-ember hover:bg-ember/20 hover:text-ember"
-                >
-                  <Globe className="h-3.5 w-3.5 text-ember" />
-                  <span>Live Demo</span>
-                </a>
-              )}
-
-              {activeProject.github && (
-                <a
-                  href={activeProject.github}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`${activeProject.title} GitHub repository`}
-                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-line/15 px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted transition-colors hover:border-ember/40 hover:text-paper"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  <span>GitHub Code</span>
-                </a>
-              )}
-            </div>
+                {activeProject.github && (
+                  <a
+                    href={activeProject.github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${activeProject.title} GitHub repository`}
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-line/15 px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted transition-colors hover:border-ember/40 hover:text-paper"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    <span>GitHub Code</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

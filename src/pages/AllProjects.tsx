@@ -108,7 +108,7 @@ export default function AllProjects() {
           <div className="max-w-2xl">
             <p className="eyebrow">
               <span className="h-px w-6 bg-ember/70" />
-              Selected Work &amp; Case Studies
+              Selected Work
             </p>
             <h1 className="display mt-3 text-3xl font-bold tracking-tight text-paper sm:text-4xl lg:text-[2.75rem]">
               All Projects
@@ -229,140 +229,152 @@ export default function AllProjects() {
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.slug}
-                className="group flex h-full flex-col justify-between"
-              >
-                <div>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    onClick={() => {
-                      window.scrollTo(0, 0)
-                      scrollToTop(true)
-                    }}
-                    className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-line/15 transition-all duration-500 group-hover:border-ember/45 group-hover:shadow-[0_14px_40px_-16px_rgba(255,59,78,0.4)] ${
-                      project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
-                    }`}
-                  >
-                    {project.image ? (
-                      <picture className="block h-full w-full">
-                        <source
-                          srcSet={project.image.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
-                          type="image/webp"
-                        />
-                        <img
-                          src={project.image}
-                          alt={project.imageAlt ?? `${project.title} project preview`}
-                          className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03] ${
-                            project.slug === 'weather-application' ? 'object-contain' : 'object-cover'
-                          }`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </picture>
-                    ) : (
-                      <ProjectArtwork
-                        variant={project.artwork}
-                        accent={project.accent}
-                        label={`Abstract artwork for the ${project.title} project`}
-                        className="transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+            {filteredProjects.map((project) => {
+              const primaryUrl = project.live ?? project.github
+              const mediaBody = (
+                <>
+                  {project.image ? (
+                    <picture className="block h-full w-full">
+                      <source
+                        srcSet={project.image.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
+                        type="image/webp"
                       />
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt ?? `${project.title} project preview`}
+                        className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03] ${
+                          project.slug === 'weather-application' ? 'object-contain' : 'object-cover'
+                        }`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  ) : (
+                    <ProjectArtwork
+                      variant={project.artwork}
+                      accent={project.accent}
+                      label={`Abstract artwork for the ${project.title} project`}
+                      className="transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    />
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-50" />
+                  <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
+                    <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-paper/90 backdrop-blur-md">
+                      {project.number}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-line/20 bg-ink/80 px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-paper/85 backdrop-blur-md">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          project.status === 'Completed'
+                            ? 'bg-emerald-400'
+                            : project.status === 'In Development'
+                              ? 'bg-accent'
+                              : 'bg-muted'
+                        }`}
+                      />
+                      {project.status}
+                    </span>
+                  </div>
+                </>
+              )
+
+              return (
+                <article
+                  key={project.slug}
+                  className="group flex h-full flex-col justify-between"
+                >
+                  <div>
+                    {primaryUrl ? (
+                      <a
+                        href={primaryUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={`${project.title} preview`}
+                        className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-line/15 transition-all duration-500 group-hover:border-ember/45 group-hover:shadow-[0_14px_40px_-16px_rgba(255,59,78,0.4)] ${
+                          project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
+                        }`}
+                      >
+                        {mediaBody}
+                      </a>
+                    ) : (
+                      <div
+                        className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-line/15 transition-all duration-500 group-hover:border-line/30 ${
+                          project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
+                        }`}
+                      >
+                        {mediaBody}
+                      </div>
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-50" />
-                    <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
-                      <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-paper/90 backdrop-blur-md">
-                        {project.number}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line/20 bg-ink/80 px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-paper/85 backdrop-blur-md">
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            project.status === 'Completed'
-                              ? 'bg-emerald-400'
-                              : project.status === 'In Development'
-                                ? 'bg-accent'
-                                : 'bg-muted'
-                          }`}
-                        />
-                        {project.status}
-                      </span>
+
+                    <div className="mt-4 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                      <span className="truncate">{project.category}</span>
+                      <span className="shrink-0">{project.year}</span>
                     </div>
-                  </Link>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                    <span className="truncate">{project.category}</span>
-                    <span className="shrink-0">{project.year}</span>
+                    <h2 className="mt-1.5 display text-xl font-bold tracking-tight text-paper">
+                      {primaryUrl ? (
+                        <a
+                          href={primaryUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1.5 transition-colors hover:text-ember"
+                        >
+                          <span>{project.title}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-ember opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                        </a>
+                      ) : (
+                        <span>{project.title}</span>
+                      )}
+                    </h2>
+
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {project.summary}
+                    </p>
                   </div>
 
-                  <h2 className="mt-1.5 display text-xl font-bold tracking-tight text-paper">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      onClick={() => {
-                        window.scrollTo(0, 0)
-                        scrollToTop(true)
-                      }}
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-ember"
-                    >
-                      <span>{project.title}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-ember opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                    </Link>
-                  </h2>
+                  <div className="mt-4 space-y-3 pt-3 border-t border-line/10">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-paper/70">
+                      {project.tech.slice(0, 4).map((tech) => (
+                        <span key={tech} className="inline-flex items-center gap-1.5">
+                          <span className="h-1 w-1 rounded-full bg-ember/70" />
+                          <span>{tech}</span>
+                        </span>
+                      ))}
+                    </div>
 
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                    {project.summary}
-                  </p>
-                </div>
+                    <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.14em]">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1.5 text-paper transition-colors hover:text-ember"
+                        >
+                          <Globe className="h-3 w-3 text-ember" />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
 
-                <div className="mt-4 space-y-3 pt-3 border-t border-line/10">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-paper/70">
-                    {project.tech.slice(0, 4).map((tech) => (
-                      <span key={tech} className="inline-flex items-center gap-1.5">
-                        <span className="h-1 w-1 rounded-full bg-ember/70" />
-                        <span>{tech}</span>
-                      </span>
-                    ))}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-paper"
+                        >
+                          <Github className="h-3 w-3" />
+                          <span>Code</span>
+                        </a>
+                      )}
+
+                      {!project.live && !project.github && (
+                        <span className="text-muted/70">{project.status}</span>
+                      )}
+                    </div>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.14em]">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      onClick={() => {
-                        window.scrollTo(0, 0)
-                        scrollToTop(true)
-                      }}
-                      className="inline-flex items-center gap-1 text-paper transition-colors hover:text-ember"
-                    >
-                      <span>Case Study</span>
-                      <ArrowUpRight className="h-3 w-3 text-ember" />
-                    </Link>
-
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ember"
-                      >
-                        <Globe className="h-3 w-3 text-ember/80" />
-                        <span>Live</span>
-                      </a>
-                    )}
-
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1 text-muted transition-colors hover:text-paper"
-                      >
-                        <Github className="h-3 w-3" />
-                        <span>Code</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              )
+            })}
           </div>
         )}
 
