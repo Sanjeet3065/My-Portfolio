@@ -6,7 +6,6 @@ import {
   Globe,
   Github,
   ArrowUpRight,
-  Eye,
 } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { EffectCoverflow, Navigation, Pagination, Keyboard, A11y } from 'swiper/modules'
@@ -194,16 +193,6 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                         {project.status}
                       </span>
                     </div>
-
-                    {/* Hover CTA on Active Card */}
-                    {isActive && (
-                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-ember/60 bg-ink/85 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper shadow-lg">
-                          <Eye className="h-3.5 w-3.5 text-ember" />
-                          Open Case Study
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Uniform Height Slide Footer */}
