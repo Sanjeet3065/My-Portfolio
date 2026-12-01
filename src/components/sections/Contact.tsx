@@ -58,7 +58,21 @@ export function Contact() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.location.href = `mailto:${email}`
+      try {
+        const textarea = document.createElement('textarea')
+        textarea.value = email
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+        setCopied(true)
+        window.setTimeout(() => setCopied(false), 2200)
+      } catch {
+        window.location.href = `mailto:${email}`
+      }
     }
   }
 
@@ -206,6 +220,18 @@ export function Contact() {
                     {copied ? <Check className="h-3.5 w-3.5 text-ember" /> : <Copy className="h-3.5 w-3.5" />}
                     <span>{copied ? 'Copied email' : 'Copy email'}</span>
                   </button>
+
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Compose email in Gmail"
+                    title="Compose email in Gmail"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-line/15 bg-surface/40 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/85 transition-colors hover:border-ember/40 hover:bg-ember/[0.08] hover:text-ember sm:text-[9px] sm:tracking-[0.16em]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-ember" />
+                    <span>Gmail</span>
+                  </a>
 
                   <button
                     type="button"

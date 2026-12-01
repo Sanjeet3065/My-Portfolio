@@ -1,7 +1,7 @@
 /**
  * Vercel Serverless Function entry point: /api/contact
  */
-import { handleContactRequest } from '../src/server/contactHandler'
+import { handleContactRequest } from '../src/server/contactHandler.js'
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
@@ -14,8 +14,17 @@ export default async function handler(req: any, res: any) {
     req.socket?.remoteAddress ||
     '127.0.0.1'
 
+  let payload = req.body
+  if (typeof payload === 'string') {
+    try {
+      payload = JSON.parse(payload || '{}')
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON payload.' })
+    }
+  }
+
   try {
-    const result = await handleContactRequest(req.body, clientIp)
+    const result = await handleContactRequest(payload ?? {}, clientIp)
     return res.status(result.status).json(result.body)
   } catch (error) {
     console.error('Contact endpoint error:', error)

@@ -184,6 +184,7 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
         ...formData,
         _gotcha: honeypot,
         _timestamp: mountTimeRef.current,
+        _elapsedMs: Math.max(0, Date.now() - mountTimeRef.current),
       }
 
       const response = await fetch('/api/contact', {
@@ -194,13 +195,34 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
         body: JSON.stringify(payload),
       })
 
-      const result = await response.json()
+      const rawText = await response.text()
+      let result: {
+        success?: boolean
+        simulated?: boolean
+        message?: string
+        error?: string
+        fields?: Record<string, string>
+      } = {}
+
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText)
+        } catch {
+          result = {}
+        }
+      }
 
       if (!response.ok) {
         if (result.fields) {
           setFieldErrors(result.fields)
+          if (result.fields.bot) {
+            throw new Error(result.fields.bot)
+          }
         }
-        throw new Error(result.error || 'Failed to deliver message.')
+        throw new Error(
+          result.error ||
+            `Unable to send message right now (status ${response.status}). Please email me directly.`
+        )
       }
 
       setSubmitSuccess(true)
@@ -217,6 +239,14 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
   }
 
   const mailtoFallback = `mailto:${recipientEmail}?subject=${encodeURIComponent(
+    formData.subject || `Inquiry: ${formData.category}`
+  )}&body=${encodeURIComponent(
+    `Hi Sanjeet,\n\nName: ${formData.name}\nEmail: ${formData.email}\nCategory: ${formData.category}\n\n${formData.message}`
+  )}`
+
+  const gmailFallback = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    recipientEmail
+  )}&su=${encodeURIComponent(
     formData.subject || `Inquiry: ${formData.category}`
   )}&body=${encodeURIComponent(
     `Hi Sanjeet,\n\nName: ${formData.name}\nEmail: ${formData.email}\nCategory: ${formData.category}\n\n${formData.message}`
@@ -277,8 +307,17 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
               <div className="leading-relaxed">
                 <span>{submitError}</span>{' '}
+                <a
+                  href={gmailFallback}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ember underline underline-offset-2 hover:text-white"
+                >
+                  Open in Gmail
+                </a>
+                {' · '}
                 <a href={mailtoFallback} className="font-medium text-ember underline underline-offset-2 hover:text-white">
-                  Email me directly here
+                  Mail app
                 </a>
                 .
               </div>

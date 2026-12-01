@@ -14,6 +14,7 @@ export interface ContactPayload {
   message?: string
   _gotcha?: string
   _timestamp?: number | string
+  _elapsedMs?: number
 }
 
 export interface ValidationResult {
@@ -84,13 +85,20 @@ export function validateContactSubmission(data: ContactPayload): ValidationResul
     }
   }
 
-  // 2. Sub-second bot submission check
-  if (data._timestamp) {
-    const submissionTime = Number(data._timestamp)
-    if (!isNaN(submissionTime) && Date.now() - submissionTime < 1200) {
+  // 2. Sub-second bot submission check (prefers client elapsed ms to stay immune to clock skew)
+  if (typeof data._elapsedMs === 'number' && !Number.isNaN(data._elapsedMs)) {
+    if (data._elapsedMs >= 0 && data._elapsedMs < 800) {
       return {
         valid: false,
-        errors: { bot: 'Submission was submitted too rapidly. Please retry.' },
+        errors: { bot: 'Submission was submitted too rapidly. Please wait a second and retry.' },
+      }
+    }
+  } else if (data._timestamp) {
+    const elapsed = Date.now() - Number(data._timestamp)
+    if (!Number.isNaN(elapsed) && elapsed >= 0 && elapsed < 800) {
+      return {
+        valid: false,
+        errors: { bot: 'Submission was submitted too rapidly. Please wait a second and retry.' },
       }
     }
   }
@@ -318,9 +326,9 @@ export async function handleContactRequest(
 
   const { name, email, category, subject, message } = validation.sanitized
   const timestamp = new Date().toUTCString()
-  const recipientEmail = process.env.CONTACT_EMAIL_TO || 'chauhansanjeet887@gmail.com'
-  const fromEmail = process.env.CONTACT_EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>'
-  const resendApiKey = process.env.RESEND_API_KEY
+  const recipientEmail = (process.env.CONTACT_EMAIL_TO || 'chauhansanjeet887@gmail.com').trim()
+  const fromEmail = (process.env.CONTACT_EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>').trim()
+  const resendApiKey = process.env.RESEND_API_KEY?.trim()
 
   const { html, text } = buildEmailTemplate({
     name,
@@ -350,7 +358,15 @@ export async function handleContactRequest(
         }),
       })
 
-      const resData = (await response.json()) as { id?: string; message?: string; name?: string }
+      const rawRes = await response.text()
+      let resData: { id?: string; message?: string; name?: string } = {}
+      if (rawRes) {
+        try {
+          resData = JSON.parse(rawRes) as { id?: string; message?: string; name?: string }
+        } catch {
+          resData = { message: rawRes }
+        }
+      }
 
       if (!response.ok) {
         console.error('Resend API returned error:', resData)
