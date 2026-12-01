@@ -56,15 +56,15 @@ export function WinningMoments() {
       <div className="shell relative">
         <SectionHeading
           index="05"
-          label="Moments"
+          label="Moments & Milestones"
           title={
             <>
-              Proof, in
+              Winning moments
               <br />
-              <span className="text-muted">winning moments.</span>
+              <span className="text-muted">&amp; milestones.</span>
             </>
           }
-          description="Competition floors, coding podiums, and verified certifications — captured in one place."
+          description="Key competition moments, coding podiums, verified certifications, and milestones — captured in one place."
         />
 
         {/* Box-Free Top Gallery Header Bar */}
@@ -72,7 +72,7 @@ export function WinningMoments() {
           <div className="mt-12 flex items-center justify-between gap-4 border-t border-line/10 pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:mt-16 sm:pt-7 sm:text-[9px] sm:tracking-[0.18em]">
             <span className="inline-flex items-center gap-2.5">
               <MoveHorizontal className="h-3.5 w-3.5 text-ember" />
-              <span>Moments Gallery · {String(moments.length).padStart(2, '0')}</span>
+              <span>Moments &amp; Milestones · {String(moments.length).padStart(2, '0')}</span>
             </span>
             <span className="text-muted/75">Drag · Click center card</span>
           </div>
@@ -84,11 +84,11 @@ export function WinningMoments() {
         <div className="relative mt-5 sm:mt-8">
           <CurvedLensCarousel
             slides={carouselSlides}
-            label="Moments Gallery"
+            label="Moments & Milestones Gallery"
             bend={0.28}
             background="transparent"
             ink="#f4f4f5"
-            height="clamp(440px, 59svh, 560px)"
+            height="clamp(310px, 58svh, 560px)"
             onActiveClick={(idx) => setModalIndex(idx)}
           />
         </div>
@@ -103,7 +103,7 @@ export function WinningMoments() {
       >
         {activeModalMoment && modalIndex !== null ? (
           <div className="grid overflow-hidden border border-line/10 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative aspect-[4/5] bg-ink">
+            <div className="relative aspect-[4/3] max-h-[42vh] w-full bg-ink sm:aspect-[4/5] lg:max-h-none">
               <img
                 src={activeModalMoment.image}
                 alt={activeModalMoment.alt}

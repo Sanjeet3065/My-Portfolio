@@ -147,51 +147,51 @@ export function Skills() {
 
         {/* Box-Free 4-Column Top Summary Strip */}
         <Reveal delay={60}>
-          <div className="mt-10 grid grid-cols-2 gap-y-5 border-y border-line/10 py-5 sm:mt-12 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line/10">
-            <div className="group flex flex-col justify-between pr-3 sm:px-6 sm:first:pl-0">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Technologies</span>
-                <CodeXml className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-5 border-y border-line/10 py-5 sm:mt-12 sm:grid-cols-4 sm:gap-x-0 sm:gap-y-0 sm:divide-x sm:divide-line/10">
+            <div className="group flex flex-col justify-between sm:px-4 md:px-6 sm:first:pl-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:tracking-[0.16em]">Technologies</span>
+                <CodeXml className="h-3.5 w-3.5 shrink-0 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl lg:text-2xl">
                   {totalTechnologies}
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-ember">Core Tools</span>
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between pl-3 sm:px-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Core Pillars</span>
-                <Sparkles className="h-3.5 w-3.5 text-ember/80 transition-transform duration-300 group-hover:scale-110" />
+            <div className="group flex flex-col justify-between sm:px-4 md:px-6">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:tracking-[0.16em]">Core Pillars</span>
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-ember/80 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl lg:text-2xl">
                   {primaryCount}
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-ember">Primary Focus</span>
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between pr-3 sm:px-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Problem Solving</span>
-                <Zap className="h-3.5 w-3.5 text-amber-400 transition-transform duration-300 group-hover:scale-110" />
+            <div className="group flex flex-col justify-between sm:px-4 md:px-6">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:tracking-[0.16em]">Problem Solving</span>
+                <Zap className="h-3.5 w-3.5 shrink-0 text-amber-400 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">Java &amp; DSA</span>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-display text-base font-bold tracking-tight text-paper sm:text-lg lg:text-xl">Java &amp; DSA</span>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-muted">{siteConfig.leetcodeCount}</span>
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between pl-3 sm:px-6 sm:last:pr-0">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Architecture</span>
-                <Layers className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
+            <div className="group flex flex-col justify-between sm:px-4 md:px-6 sm:last:pr-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:tracking-[0.16em]">Architecture</span>
+                <Layers className="h-3.5 w-3.5 shrink-0 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">MERN Stack</span>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-display text-base font-bold tracking-tight text-paper sm:text-lg lg:text-xl">MERN Stack</span>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Full-Stack</span>
               </div>
             </div>
@@ -319,13 +319,13 @@ export function Skills() {
                   </div>
 
                   {category.blurb && (
-                    <p className="mt-2 min-h-[2.25rem] text-xs leading-relaxed text-muted">
+                    <p className="mt-2 text-xs leading-relaxed text-muted sm:min-h-[2.25rem]">
                       {category.blurb}
                     </p>
                   )}
 
                   {/* Balanced 2x2 Box-Free Skill Micro-Grid */}
-                  <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line/10 pt-4">
+                  <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 border-t border-line/10 pt-4 min-[380px]:grid-cols-2 sm:mt-5 sm:gap-y-3">
                     {category.skills.map((skill) => (
                       <div
                         key={skill}

@@ -81,7 +81,7 @@ export function Projects() {
                     rel={project.live || project.github ? 'noreferrer noopener' : undefined}
                     data-cursor-label="Live"
                     aria-label={`${project.title} — open live project`}
-                    className={`relative block overflow-hidden rounded-xl sm:rounded-2xl border border-line/10 bg-surface transition-all duration-500 group-hover:border-ember/30 group-hover:shadow-[0_0_90px_-40px_rgba(255,59,78,0.55)] w-full max-w-[560px] mx-auto lg:max-w-none ${
+                    className={`relative block overflow-hidden rounded-xl sm:rounded-2xl border border-line/10 bg-surface transition-all duration-500 group-hover:border-ember/30 group-hover:shadow-[0_0_90px_-40px_rgba(255,59,78,0.55)] w-full max-w-[560px] md:max-w-[640px] mx-auto lg:max-w-none ${
                       index % 2 === 1 ? 'lg:order-2' : ''
                     } ${project.slug === 'krishi-suraksha' ? 'lg:max-w-[90%] lg:mx-auto' : ''}`}
                   >
@@ -153,7 +153,7 @@ export function Projects() {
                     )}
                   </a>
 
-                  <div className={index % 2 === 1 ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}>
+                  <div className={`min-w-0 ${index % 2 === 1 ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}`}>
                     <div className="flex items-center gap-4">
                       <span className="display text-4xl font-medium text-muted/30 transition-colors duration-500 group-hover:text-ember/60 sm:text-5xl">
                         {project.number}
@@ -164,15 +164,15 @@ export function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="display mt-5 sm:mt-6 text-[clamp(2.1rem,5.5vw,4.6rem)]">
+                    <h3 className="display mt-4 sm:mt-6 text-[clamp(1.85rem,5vw,4.5rem)] break-words">
                       <a
                         href={project.live ?? project.github ?? '#projects'}
                         target={project.live || project.github ? '_blank' : undefined}
                         rel={project.live || project.github ? 'noreferrer noopener' : undefined}
-                        className="inline-flex items-center gap-3 transition-colors hover:text-paper"
+                        className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 transition-colors hover:text-paper"
                       >
-                        {project.title}
-                        <span className="h-1.5 w-1.5 rounded-full bg-ember opacity-0 shadow-[0_0_14px_rgba(255,59,78,0.9)] transition-opacity duration-300 group-hover:opacity-100" />
+                        <span>{project.title}</span>
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember opacity-0 shadow-[0_0_14px_rgba(255,59,78,0.9)] transition-opacity duration-300 group-hover:opacity-100" />
                       </a>
                     </h3>
 

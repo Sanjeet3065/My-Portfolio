@@ -71,7 +71,7 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
   return createPortal(
     <>
       <div
-        className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/90 p-4 backdrop-blur-xl sm:p-6"
+        className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/90 p-3 backdrop-blur-xl sm:p-6"
         data-lenis-prevent
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) onClose()
@@ -92,7 +92,7 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
         ref={closeRef}
         onClick={onClose}
         aria-label="Close dialog"
-        className="fixed right-4 top-4 z-[120] grid h-11 w-11 place-items-center rounded-full border border-line/20 bg-surface/80 text-paper backdrop-blur-md transition-colors hover:border-ember/50 hover:text-ember sm:right-6 sm:top-6"
+        className="fixed right-3 top-3 z-[120] grid h-10 w-10 place-items-center rounded-full border border-line/20 bg-surface/80 text-paper backdrop-blur-md transition-colors hover:border-ember/50 hover:text-ember sm:right-6 sm:top-6 sm:h-11 sm:w-11"
       >
         <X className="h-4 w-4" />
       </button>

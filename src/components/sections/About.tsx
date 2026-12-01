@@ -25,7 +25,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pb-32 lg:pt-20"
+      className="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-14 md:pb-24 md:pt-16 lg:pb-32 lg:pt-20"
     >
       <div className="pointer-events-none absolute left-0 top-1/3 h-[420px] w-[420px] rounded-full bg-accent/[0.05] blur-[140px]" />
       <div className="pointer-events-none absolute right-0 bottom-1/4 h-[350px] w-[350px] rounded-full bg-ember/[0.04] blur-[140px]" />
@@ -44,7 +44,7 @@ export function About() {
           description="An engineering student's perspective on building software that is useful, legible and quietly considered."
         />
 
-        <div className="mt-12 grid gap-10 sm:mt-16 sm:gap-12 lg:mt-24 lg:grid-cols-[minmax(0,410px)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
+        <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 lg:mt-20 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10 xl:mt-24 xl:grid-cols-[minmax(0,410px)_minmax(0,1fr)] xl:items-stretch xl:gap-14">
           {/* Left Column: Portrait Card */}
           <Reveal clip className="h-full">
             <div className="group relative mx-auto flex h-full w-full max-w-md flex-col justify-between lg:mx-0 lg:max-w-none">
@@ -375,7 +375,7 @@ export function About() {
                           <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
                             LeetCode
                           </span>
-                          <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-2xl group-hover:text-ember transition-colors">
+                          <span className="mt-0.5 block font-display text-base font-bold text-paper whitespace-nowrap min-[400px]:text-lg sm:text-xl md:text-2xl group-hover:text-ember transition-colors">
                             {siteConfig.leetcodeCount}
                           </span>
                           <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
@@ -387,7 +387,7 @@ export function About() {
                           <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
                             CGPA
                           </span>
-                          <span className="mt-0.5 block font-display text-xl font-bold text-ember sm:text-2xl">
+                          <span className="mt-0.5 block font-display text-base font-bold text-ember whitespace-nowrap min-[400px]:text-lg sm:text-xl md:text-2xl">
                             {siteConfig.cgpa}
                           </span>
                           <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
@@ -399,7 +399,7 @@ export function About() {
                           <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
                             Batch
                           </span>
-                          <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-2xl">
+                          <span className="mt-0.5 block font-display text-base font-bold text-paper whitespace-nowrap min-[400px]:text-lg sm:text-xl md:text-2xl">
                             {siteConfig.batch}
                           </span>
                           <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
@@ -553,7 +553,7 @@ export function About() {
                           </p>
                         </div>
 
-                        <div className="border-l border-line/15 pl-4 text-right sm:text-left">
+                        <div className="border-l-0 pl-0 text-left sm:border-l sm:border-line/15 sm:pl-4">
                           <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
                             CGPA
                           </span>

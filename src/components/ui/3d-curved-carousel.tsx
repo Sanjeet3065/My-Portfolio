@@ -47,7 +47,12 @@ export function springStep(
 }
 
 export function cardSize(w: number, h: number): [number, number] {
-  const cw = w < 640 ? Math.min(w * 0.66, h * 0.5) : Math.min(w * 0.28, h * 0.61)
+  const cw =
+    w < 640
+      ? Math.min(w * 0.64, h * 0.52)
+      : w < 1024
+        ? Math.min(w * 0.4, h * 0.58)
+        : Math.min(w * 0.28, h * 0.61)
   return [Math.round(cw), Math.round(cw * 1.25)]
 }
 
@@ -95,7 +100,7 @@ const FRAG =
 const CSS =
   '.clc-root{position:relative;width:100%;isolation:isolate;outline:none;user-select:none;-webkit-user-select:none}' +
   '.clc-root:focus-visible{box-shadow:inset 0 0 0 2px var(--clc-ink)}' +
-  '.clc-stage{position:relative;width:100%;height:var(--clc-stage-h);overflow:hidden}' +
+  '.clc-stage{position:relative;width:100%;height:var(--clc-stage-h);max-height:76dvh;overflow:hidden}' +
   '.clc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;' +
   '-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);' +
   'mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%)}' +
@@ -211,11 +216,11 @@ function Copy({ slide, shown }: { slide: LensSlide; shown: boolean }) {
 
 export default function CurvedLensCarousel({
   slides,
-  label = 'Moments Gallery',
+  label = 'Moments & Milestones Gallery',
   bend = 0.28,
   background = 'transparent',
   ink = '#f4f4f5',
-  height = 'clamp(440px, 59svh, 560px)',
+  height = 'clamp(310px, 58svh, 560px)',
   className,
   onChange,
   onActiveClick,

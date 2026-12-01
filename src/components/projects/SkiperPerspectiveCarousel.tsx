@@ -251,7 +251,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
 
         {/* Minimal Carousel Navigation Controls */}
         <div className="mt-4 flex items-center justify-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-line/15 bg-surface/60 px-3.5 py-1.5 backdrop-blur-md sm:gap-4">
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-line/15 bg-surface/60 px-2.5 py-1.5 backdrop-blur-md sm:gap-4 sm:px-3.5">
             <button
               type="button"
               className="skiper-prev-btn group flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember sm:h-8 sm:w-8"

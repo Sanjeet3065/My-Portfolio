@@ -219,7 +219,7 @@ export function SkillConstellation({ className = '' }: { className?: string }) {
       ref={boxRef}
       role="group"
       aria-label="Skill constellation"
-      className={`pointer-events-auto relative hidden h-[clamp(210px,30svh,300px)] select-none overflow-hidden rounded-2xl border border-line/10 bg-surface/50 shadow-[0_36px_90px_-52px_rgba(0,0,0,0.95)] backdrop-blur-md xl:block ${className}`}
+      className={`pointer-events-auto relative hidden h-[clamp(180px,24svh,295px)] select-none overflow-hidden rounded-2xl border border-line/10 bg-surface/50 shadow-[0_36px_90px_-52px_rgba(0,0,0,0.95)] backdrop-blur-md lg:block ${className}`}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') hoveredRef.current = true
       }}
@@ -261,7 +261,7 @@ export function SkillConstellation({ className = '' }: { className?: string }) {
           </span>
         </div>
 
-        <div className="relative mx-2 mb-2 mt-1 flex-1">
+        <div className="relative mx-4 mb-2 mt-1 flex-1 xl:mx-2.5">
           <svg
             className="absolute inset-0 h-full w-full"
             viewBox="0 0 100 100"
@@ -324,7 +324,7 @@ export function SkillConstellation({ className = '' }: { className?: string }) {
                   ref={(element) => {
                     labelRefs.current[index] = element
                   }}
-                  className={`relative mt-1 whitespace-nowrap font-mono text-[8.5px] uppercase leading-none tracking-[0.12em] transition-colors duration-300 2xl:text-[9px] ${
+                  className={`relative mt-1 whitespace-nowrap font-mono text-[7.5px] uppercase leading-none tracking-[0.1em] transition-colors duration-300 xl:text-[8.5px] xl:tracking-[0.12em] 2xl:text-[9px] ${
                     isActive ? 'text-paper' : 'text-paper/90'
                   }`}
                   style={isActive ? { textShadow: '0 0 16px rgba(255,59,78,0.55)' } : undefined}

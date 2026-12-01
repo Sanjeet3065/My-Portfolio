@@ -306,7 +306,7 @@ export function Playground() {
 
         <div
           ref={containerRef}
-          className="relative mt-10 h-[58vh] min-h-[360px] max-h-[620px] overflow-hidden border border-line/10 bg-surface/25 sm:mt-12 lg:mt-16"
+          className="relative mt-8 h-[clamp(280px,54dvh,600px)] overflow-hidden border border-line/10 bg-surface/25 sm:mt-12 lg:mt-16"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(255,59,78,0.08),transparent_55%),radial-gradient(ellipse_at_20%_80%,rgba(139,92,246,0.09),transparent_60%)]" />
           <canvas

@@ -18,11 +18,12 @@
     background-color: rgb(var(--ink));
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-ink font-body text-paper;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -79,11 +80,11 @@ body::after {
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1440px] px-4 min-[400px]:px-5 sm:px-8 lg:px-12;
   }
 
   .section-pad {
-    @apply py-16 sm:py-24 lg:py-32;
+    @apply py-14 sm:py-20 md:py-24 lg:py-32;
   }
 
   .eyebrow {
