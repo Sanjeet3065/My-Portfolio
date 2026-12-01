@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck, FileText, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck, FileText, MoveHorizontal, Trophy } from 'lucide-react'
 import { moments } from '../../data/moments'
 import type { MomentCategory } from '../../types'
 import CurvedLensCarousel, { type LensSlide } from '../ui/3d-curved-carousel'
@@ -51,8 +51,7 @@ export function WinningMoments() {
 
   return (
     <section id="moments" className="section-pad relative overflow-hidden border-t border-line/10">
-      <div className="pointer-events-none absolute right-0 top-16 h-[420px] w-[420px] rounded-full bg-ember/[0.06] blur-[140px]" />
-      <div className="pointer-events-none absolute -left-24 bottom-24 h-[360px] w-[360px] rounded-full bg-accent/[0.05] blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[72vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/[0.06] blur-[150px]" />
 
       <div className="shell relative">
         <SectionHeading
@@ -68,21 +67,32 @@ export function WinningMoments() {
           description="Competition floors, coding podiums, and verified certifications — captured in one place."
         />
 
-        {/* 3D Curved Lens Carousel */}
-        <Reveal delay={60}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-line/10 bg-[#08090d] shadow-[0_24px_80px_-40px_rgba(255,59,78,0.28)] sm:mt-12">
-            <CurvedLensCarousel
-              slides={carouselSlides}
-              label="Moments Gallery"
-              bend={0.55}
-              background="#08090d"
-              ink="#f4f4f5"
-              height="clamp(460px, 65svh, 580px)"
-              onActiveClick={(idx) => setModalIndex(idx)}
-            />
+        {/* Box-Free Top Gallery Header Bar */}
+        <Reveal delay={40}>
+          <div className="mt-10 flex items-center justify-between gap-4 border-t border-line/10 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:mt-12 sm:text-[9px] sm:tracking-[0.18em]">
+            <span className="inline-flex items-center gap-2.5">
+              <MoveHorizontal className="h-3.5 w-3.5 text-ember" />
+              <span>Moments Gallery · {String(moments.length).padStart(2, '0')}</span>
+            </span>
+            <span className="text-muted/75">Drag or click card</span>
           </div>
         </Reveal>
       </div>
+
+      {/* Full-Bleed Box-Free 3D Curved Lens Carousel */}
+      <Reveal delay={80}>
+        <div className="relative mt-4 sm:mt-6">
+          <CurvedLensCarousel
+            slides={carouselSlides}
+            label="Moments Gallery"
+            bend={0.5}
+            background="transparent"
+            ink="#f4f4f5"
+            height="clamp(470px, 64svh, 580px)"
+            onActiveClick={(idx) => setModalIndex(idx)}
+          />
+        </div>
+      </Reveal>
 
       {/* Detailed Moment / Record Modal */}
       <Modal
