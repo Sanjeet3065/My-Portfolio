@@ -20,30 +20,21 @@ export interface Project {
   live?: string
 }
 
+export type MomentCategory = 'Award' | 'Certification' | 'Contest'
+
 export interface Moment {
   id: string
   title: string
   event: string
   rank: string
+  category: MomentCategory
+  issuer?: string
   description: string
   date?: string
   location?: string
-  image?: string
+  image: string
   alt: string
   certificate?: string
-  featured?: boolean
-}
-
-export type AchievementCategory = 'Award' | 'Certification' | 'Participation'
-
-export interface Achievement {
-  id: string
-  title: string
-  issuer?: string
-  date?: string
-  description: string
-  category: AchievementCategory
-  certificateImage?: string
   verifyUrl?: string
 }
 

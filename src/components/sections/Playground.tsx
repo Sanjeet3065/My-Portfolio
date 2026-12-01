@@ -292,7 +292,7 @@ export function Playground() {
     <section id="playground" className="section-pad relative border-t border-line/10">
       <div className="shell">
         <SectionHeading
-          index="07"
+          index="06"
           label="Playground"
           title={
             <>

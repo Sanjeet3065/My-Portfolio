@@ -42,8 +42,7 @@ export const siteConfig = {
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'journey', label: 'Journey' },
-    { id: 'achievements', label: 'Achievements' },
-    { id: 'moments', label: 'Winning Moments' },
+    { id: 'moments', label: 'Moments' },
     { id: 'contact', label: 'Contact' },
   ],
 } as const

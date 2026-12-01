@@ -91,7 +91,7 @@ export function Contact() {
         <Reveal>
           <p className="eyebrow">
             <span className="h-px w-8 bg-ember/80 shadow-[0_0_12px_rgba(255,59,78,0.9)]" />
-            08 / Contact
+            07 / Contact
           </p>
         </Reveal>
 
@@ -268,10 +268,10 @@ export function Contact() {
                     <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </button>
                   <button
-                    onClick={() => goToSection('journey')}
+                    onClick={() => goToSection('moments')}
                     className="inline-flex min-h-[44px] items-center py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-paper sm:text-[9px] sm:tracking-[0.16em]"
                   >
-                    See the journey
+                    See moments
                   </button>
                 </div>
               </div>
