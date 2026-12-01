@@ -69,26 +69,26 @@ export function WinningMoments() {
 
         {/* Box-Free Top Gallery Header Bar */}
         <Reveal delay={40}>
-          <div className="mt-10 flex items-center justify-between gap-4 border-t border-line/10 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:mt-12 sm:text-[9px] sm:tracking-[0.18em]">
+          <div className="mt-12 flex items-center justify-between gap-4 border-t border-line/10 pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:mt-16 sm:pt-7 sm:text-[9px] sm:tracking-[0.18em]">
             <span className="inline-flex items-center gap-2.5">
               <MoveHorizontal className="h-3.5 w-3.5 text-ember" />
               <span>Moments Gallery · {String(moments.length).padStart(2, '0')}</span>
             </span>
-            <span className="text-muted/75">Drag or click card</span>
+            <span className="text-muted/75">Drag · Click center card</span>
           </div>
         </Reveal>
       </div>
 
       {/* Full-Bleed Box-Free 3D Curved Lens Carousel */}
       <Reveal delay={80}>
-        <div className="relative mt-4 sm:mt-6">
+        <div className="relative mt-6 sm:mt-10">
           <CurvedLensCarousel
             slides={carouselSlides}
             label="Moments Gallery"
-            bend={0.44}
+            bend={0.34}
             background="transparent"
             ink="#f4f4f5"
-            height="clamp(520px, 72svh, 660px)"
+            height="clamp(390px, 53svh, 500px)"
             onActiveClick={(idx) => setModalIndex(idx)}
           />
         </div>

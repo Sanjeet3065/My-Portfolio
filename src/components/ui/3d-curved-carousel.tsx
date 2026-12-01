@@ -47,7 +47,7 @@ export function springStep(
 }
 
 export function cardSize(w: number, h: number): [number, number] {
-  const cw = Math.min(w < 640 ? w * 0.62 : w * 0.26, h * 0.44)
+  const cw = w < 640 ? Math.min(w * 0.6, h * 0.46) : Math.min(w * 0.26, h * 0.58)
   return [Math.round(cw), Math.round(cw * 1.25)]
 }
 
@@ -82,40 +82,52 @@ const FRAG =
   'float ca=(.0012+.0045*vX*vX)*(1.+abs(uVel)*1.2);' +
   'vec3 c=vec3(texture2D(uTex,uv+vec2(ca,0.)).r,texture2D(uTex,uv).g,texture2D(uTex,uv-vec2(ca,0.)).b);' +
   'c=mix(vec3(.07,.08,.11),c,uReady);' +
-  'c*=1.-.42*min(1.,vX*vX);' +
+  'float centerFocus=exp(-vX*vX*14.);' +
+  'c*=1.-.46*min(1.,vX*vX);' +
   'float d=box((vUv-.5)*uSize,uSize*.5,14.);' +
   'float rim=smoothstep(-5.,0.,d);' +
-  'c+=rim*.10;' +
+  'c+=rim*(.08+.08*centerFocus);' +
+  'c+=vec3(.16,.03,.04)*rim*centerFocus;' +
   'c+=.07*smoothstep(.55,1.,vUv.y)*(1.-abs(vX));' +
   'float al=smoothstep(.75,-.75,d)*uIntro;' +
   'gl_FragColor=vec4(c*al,al);}'
 
 const CSS =
-  '.clc-root{position:relative;width:100%;overflow:hidden;isolation:isolate;outline:none;user-select:none;-webkit-user-select:none}' +
+  '.clc-root{position:relative;width:100%;isolation:isolate;outline:none;user-select:none;-webkit-user-select:none}' +
   '.clc-root:focus-visible{box-shadow:inset 0 0 0 2px var(--clc-ink)}' +
+  '.clc-stage{position:relative;width:100%;height:var(--clc-stage-h);overflow:hidden}' +
   '.clc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;' +
   '-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);' +
   'mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%)}' +
   '.clc-canvas:active{cursor:grabbing}' +
-  '.clc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none}' +
-  '.clc-shell{margin-inline:auto;width:100%;max-width:1440px;padding:0 1.25rem 0.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}' +
-  '@media (min-width:640px){.clc-shell{padding:0 2rem 0.75rem}}' +
-  '@media (min-width:1024px){.clc-shell{padding:0 3rem 1rem}}' +
-  '.clc-copy{max-width:min(540px,68%);color:var(--clc-ink);pointer-events:none}' +
-  '.clc-kicker{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#ff3b4e;margin-bottom:8px}' +
-  '.clc-title{font-family:var(--clc-font);font-weight:600;font-size:clamp(26px,4vw,46px);line-height:1.02;letter-spacing:-.025em;margin:0;display:block}' +
+  '.clc-bottom{position:relative;z-index:2;padding:clamp(10px,1.8vh,20px) 0 4px}' +
+  '.clc-shell{margin-inline:auto;width:100%;max-width:1440px;padding:0 1.25rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}' +
+  '@media (min-width:640px){.clc-shell{padding:0 2rem;gap:26px}}' +
+  '@media (min-width:1024px){.clc-shell{padding:0 3rem}}' +
+  '.clc-copy{max-width:min(620px,100%);margin-inline:auto;color:var(--clc-ink);display:flex;flex-direction:column;align-items:center}' +
+  '.clc-kicker{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#ff3b4e;margin-bottom:10px}' +
+  '.clc-title{font-family:var(--clc-font);font-weight:600;font-size:clamp(26px,3.8vw,44px);line-height:1.04;letter-spacing:-.025em;margin:0;display:block;text-align:center}' +
   '.clc-ch{display:inline-block;transform:translateY(105%) rotate(5deg);opacity:0;transition:transform .85s cubic-bezier(.2,.9,.1,1),opacity .55s ease}' +
   '.clc-line{display:block;overflow:hidden;padding-bottom:.06em}' +
   '.clc-in .clc-ch{transform:none;opacity:1}' +
-  '.clc-cap{display:block;margin-top:8px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(10px);transition:opacity .65s ease .22s,transform .65s cubic-bezier(.2,.9,.1,1) .22s;max-width:48ch}' +
-  '.clc-in .clc-cap{opacity:.72;transform:none}' +
-  '.clc-ctl{display:flex;flex-direction:column;align-items:flex-end;gap:12px;color:var(--clc-ink);pointer-events:auto;flex-shrink:0}' +
-  '.clc-count{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;opacity:.85}' +
+  '.clc-cap{display:block;margin:10px auto 0;font-size:13.5px;line-height:1.58;opacity:0;transform:translateY(10px);transition:opacity .65s ease .22s,transform .65s cubic-bezier(.2,.9,.1,1) .22s;max-width:52ch}' +
+  '.clc-in .clc-cap{opacity:.74;transform:none}' +
+  '.clc-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;color:var(--clc-ink);pointer-events:auto}' +
+  '.clc-meta{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:96px}' +
+  '.clc-count{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;opacity:.88}' +
   '.clc-count i{font-style:normal;opacity:.45}' +
-  '.clc-bar{width:120px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--clc-ink) 16%,transparent);overflow:hidden}' +
+  '.clc-bar{width:104px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--clc-ink) 16%,transparent);overflow:hidden}' +
   '.clc-bar>span{display:block;height:100%;width:100%;background:#ff3b4e;transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.9,.1,1)}' +
-  '.clc-btns{display:flex;gap:8px}' +
-  '.clc-btn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:var(--clc-ink);cursor:pointer;' +
+  '.clc-open{height:40px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;color:var(--clc-ink);cursor:pointer;' +
+  'font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;' +
+  'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);' +
+  'backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);' +
+  'transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s ease,border-color .25s ease}' +
+  '.clc-open:hover{transform:translateY(-2px);background:rgba(255,59,78,.14);border-color:rgba(255,59,78,.55)}' +
+  '.clc-open:active{transform:scale(.96)}' +
+  '.clc-open:focus-visible{outline:2px solid #ff3b4e;outline-offset:3px}' +
+  '.clc-open svg{width:13px;height:13px;color:#ff3b4e}' +
+  '.clc-btn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:var(--clc-ink);cursor:pointer;flex-shrink:0;' +
   'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);' +
   'backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);' +
   'transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s ease,border-color .25s ease}' +
@@ -123,9 +135,9 @@ const CSS =
   '.clc-btn:active{transform:scale(.94)}' +
   '.clc-btn:focus-visible{outline:2px solid #ff3b4e;outline-offset:3px}' +
   '.clc-btn svg{width:16px;height:16px}' +
-  '.clc-fallback{position:absolute;left:50%;top:40%;width:min(56vw,280px);aspect-ratio:4/5;transform:translate(-50%,-50%);object-fit:cover;border-radius:14px;max-width:none}' +
-  '@media (max-width:640px){.clc-shell{flex-direction:column;align-items:flex-start;gap:16px}.clc-copy{max-width:100%}.clc-ctl{width:100%;flex-direction:row;align-items:center;justify-content:space-between}.clc-bar{width:84px}}' +
-  '@media (prefers-reduced-motion:reduce){.clc-ch,.clc-cap,.clc-bar>span,.clc-btn{transition:opacity .2s ease}.clc-ch{transform:none}.clc-cap{transform:none}}'
+  '.clc-fallback{position:absolute;left:50%;top:50%;width:min(56vw,280px);aspect-ratio:4/5;transform:translate(-50%,-50%);object-fit:cover;border-radius:14px;max-width:none}' +
+  '@media (max-width:560px){.clc-ctl{max-width:340px}.clc-open{order:-1;flex-basis:100%;justify-content:center}}' +
+  '@media (prefers-reduced-motion:reduce){.clc-ch,.clc-cap,.clc-bar>span,.clc-btn,.clc-open{transition:opacity .2s ease}.clc-ch{transform:none}.clc-cap{transform:none}}'
 
 type GLState = {
   u: Record<string, WebGLUniformLocation | null>
@@ -200,16 +212,17 @@ function Copy({ slide, shown }: { slide: LensSlide; shown: boolean }) {
 export default function CurvedLensCarousel({
   slides,
   label = 'Moments Gallery',
-  bend = 0.5,
+  bend = 0.34,
   background = 'transparent',
   ink = '#f4f4f5',
-  height = 'clamp(480px, 64svh, 580px)',
+  height = 'clamp(390px, 53svh, 500px)',
   className,
   onChange,
   onActiveClick,
 }: CurvedLensCarouselProps) {
   const n = slides.length
   const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const stageRef = React.useRef<HTMLDivElement | null>(null)
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
   const [index, setIndex] = React.useState(0)
   const [shown, setShown] = React.useState(false)
@@ -223,7 +236,8 @@ export default function CurvedLensCarousel({
   React.useEffect(() => {
     const canvas = canvasRef.current
     const root = rootRef.current
-    if (!canvas || !root || n === 0) return
+    const stage = stageRef.current
+    if (!canvas || !root || !stage || n === 0) return
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true })
     if (!gl) {
       setNoGL(true)
@@ -348,7 +362,7 @@ export default function CurvedLensCarousel({
       gl.uniform2f(u.uSize, cw, ch)
       gl.uniform1f(u.uBend, bend)
       gl.uniform1f(u.uVel, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
-      gl.uniform1f(u.uLift, W < 640 ? 0.34 : 0.24)
+      gl.uniform1f(u.uLift, 0)
       const step = cw + gap
       for (let i = 0; i < n; i++) {
         const d = offsetOf(i, pos, n)
@@ -421,12 +435,22 @@ export default function CurvedLensCarousel({
       lastT = e.timeStamp
       dragPos = pos
       flick = 0
+      canvas.style.cursor = 'grabbing'
       canvas.setPointerCapture(e.pointerId)
       kick()
     }
 
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return
+      if (!dragging) {
+        if (onActiveClickRef.current) {
+          const rect = canvas.getBoundingClientRect()
+          const relX = e.clientX - rect.left - rect.width * 0.5
+          const relY = e.clientY - rect.top - rect.height * 0.5
+          canvas.style.cursor =
+            Math.abs(relX) <= cw * 0.52 && Math.abs(relY) <= ch * 0.52 ? 'pointer' : 'grab'
+        }
+        return
+      }
       const step = cw + gap
       const p = dragPos - (e.clientX - dragX) / step
       const dts = Math.max(1, e.timeStamp - lastT) / 1000
@@ -441,6 +465,7 @@ export default function CurvedLensCarousel({
     const onUp = (e: PointerEvent) => {
       if (!dragging) return
       dragging = false
+      canvas.style.cursor = 'grab'
       if (Math.abs(e.clientX - dragX) < 6) {
         const rect = canvas.getBoundingClientRect()
         const relX = e.clientX - rect.left - rect.width * 0.5
@@ -481,7 +506,7 @@ export default function CurvedLensCarousel({
       const r = entries[0].contentRect
       resize(r.width, r.height)
     })
-    ro.observe(root)
+    ro.observe(stage)
 
     const io = new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting
@@ -513,8 +538,8 @@ export default function CurvedLensCarousel({
   if (!slide) return null
 
   const vars = {
-    height,
     background,
+    '--clc-stage-h': height,
     '--clc-ink': ink,
     '--clc-font': "'Space Grotesk', system-ui, sans-serif",
   } as React.CSSProperties
@@ -530,55 +555,82 @@ export default function CurvedLensCarousel({
       aria-label={typeof label === 'string' ? label : 'Moments photo carousel'}
     >
       <style>{CSS}</style>
-      <canvas ref={canvasRef} className="clc-canvas" aria-hidden="true" />
-      {noGL ? <img className="clc-fallback" src={slide.image} alt={slide.alt ?? slide.title} /> : null}
+      <div ref={stageRef} className="clc-stage">
+        <canvas ref={canvasRef} className="clc-canvas" aria-hidden="true" />
+        {noGL ? <img className="clc-fallback" src={slide.image} alt={slide.alt ?? slide.title} /> : null}
+      </div>
 
       <div className="clc-bottom">
         <div className="clc-shell">
           <Copy key={index} slide={slide} shown={shown} />
           <div className="clc-ctl">
-            <span className="clc-count">
-              {pad2(index + 1)} <i>/ {pad2(n)}</i>
-            </span>
-            <span className="clc-bar" aria-hidden="true">
-              <span style={{ transform: 'scaleX(' + (index + 1) / n + ')' }} />
-            </span>
-            <div className="clc-btns">
-              <button
-                type="button"
-                className="clc-btn"
-                aria-label="Previous moment"
-                onClick={() => api.current.go(-1)}
+            <button
+              type="button"
+              className="clc-btn"
+              aria-label="Previous moment"
+              onClick={() => api.current.go(-1)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="clc-btn"
-                aria-label="Next moment"
-                onClick={() => api.current.go(1)}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+
+            <div className="clc-meta">
+              <span className="clc-count">
+                {pad2(index + 1)} <i>/ {pad2(n)}</i>
+              </span>
+              <span className="clc-bar" aria-hidden="true">
+                <span style={{ transform: 'scaleX(' + (index + 1) / n + ')' }} />
+              </span>
             </div>
+
+            {onActiveClick ? (
+              <button
+                type="button"
+                className="clc-open"
+                onClick={() => onActiveClick(index)}
+                aria-label={`Open ${slide.title}`}
+              >
+                <span>Open Moment</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              className="clc-btn"
+              aria-label="Next moment"
+              onClick={() => api.current.go(1)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
