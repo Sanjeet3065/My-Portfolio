@@ -147,8 +147,8 @@ export function Skills() {
 
         {/* Box-Free 4-Column Top Summary Strip */}
         <Reveal delay={60}>
-          <div className="mt-10 grid grid-cols-2 gap-y-5 border-y border-line/10 py-4 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line/10">
-            <div className="group flex flex-col justify-between px-2 sm:px-5">
+          <div className="mt-10 grid grid-cols-2 gap-y-5 border-y border-line/10 py-5 sm:mt-12 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line/10">
+            <div className="group flex flex-col justify-between pr-3 sm:px-6 sm:first:pl-0">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Technologies</span>
                 <CodeXml className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
@@ -161,7 +161,7 @@ export function Skills() {
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between px-2 sm:px-5">
+            <div className="group flex flex-col justify-between pl-3 sm:px-6">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Core Pillars</span>
                 <Sparkles className="h-3.5 w-3.5 text-ember/80 transition-transform duration-300 group-hover:scale-110" />
@@ -174,7 +174,7 @@ export function Skills() {
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between px-2 sm:px-5">
+            <div className="group flex flex-col justify-between pr-3 sm:px-6">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Problem Solving</span>
                 <Zap className="h-3.5 w-3.5 text-amber-400 transition-transform duration-300 group-hover:scale-110" />
@@ -185,7 +185,7 @@ export function Skills() {
               </div>
             </div>
 
-            <div className="group flex flex-col justify-between px-2 sm:px-5">
+            <div className="group flex flex-col justify-between pl-3 sm:px-6 sm:last:pr-0">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Architecture</span>
                 <Layers className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
@@ -203,7 +203,7 @@ export function Skills() {
           <div
             role="tablist"
             aria-label="Technical stack categories"
-            className="mt-8 flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-line/10 pb-3 font-mono text-xs no-scrollbar scroll-smooth"
+            className="mt-8 sm:mt-10 flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-line/10 pb-3 font-mono text-xs no-scrollbar scroll-smooth"
           >
             {filterTabs.map((tab) => {
               const active = activeFilter === tab.id
@@ -239,8 +239,14 @@ export function Skills() {
         {isSingleCategory ? (
           displayedCategories.map((category) => (
             <Reveal key={category.id} delay={40}>
-              <div className="mt-10 grid gap-8 pt-1 lg:grid-cols-[minmax(0,360px)_1fr] lg:items-start lg:gap-12">
+              <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_1fr] lg:items-start lg:gap-12">
                 <div>
+                  <span
+                    aria-hidden="true"
+                    className={`mb-3.5 block h-[1.5px] w-7 ${
+                      category.isPrimary ? 'bg-ember/80' : 'bg-signal/60'
+                    }`}
+                  />
                   <div className="flex items-center gap-2.5">
                     {getCategoryIcon(category.id)}
                     <h3 className="font-display text-xl font-semibold tracking-tight text-paper sm:text-2xl">
@@ -264,7 +270,7 @@ export function Skills() {
                   {category.skills.map((skill) => (
                     <div
                       key={skill}
-                      className="group/skill flex items-center gap-3 border-l-2 border-line/15 pl-4 py-1 transition-colors hover:border-ember"
+                      className="group/skill flex items-center gap-3 border-l-2 border-line/15 pl-4 py-1.5 transition-colors hover:border-ember"
                     >
                       {getSkillIcon(skill)}
                       <span className="font-mono text-xs text-paper/90 transition-colors group-hover/skill:text-ember sm:text-sm">
@@ -278,7 +284,7 @@ export function Skills() {
           ))
         ) : (
           <div
-            className={`mt-10 grid gap-x-10 gap-y-10 sm:gap-y-12 ${
+            className={`mt-10 sm:mt-12 grid gap-x-10 gap-y-12 sm:gap-y-14 lg:gap-x-12 ${
               displayedCategories.length === 2
                 ? 'grid-cols-1 md:grid-cols-2'
                 : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
@@ -286,48 +292,51 @@ export function Skills() {
           >
             {displayedCategories.map((category, index) => (
               <Reveal key={category.id} delay={index * 45} className="h-full [&>div]:h-full">
-                <div className="group flex h-full flex-col justify-between border-t border-line/10 pt-5 transition-colors duration-300 hover:border-ember/30">
-                  <div>
-                    {/* Box-Free Category Header */}
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        {getCategoryIcon(category.id)}
-                        <h3 className="font-display text-base font-semibold tracking-tight text-paper sm:text-lg">
-                          {category.label}
-                        </h3>
-                      </div>
+                <div className="group flex h-full flex-col">
+                  {/* Subtle Accent Dash - Eliminates double full-width line under filter tabs */}
+                  <span
+                    aria-hidden="true"
+                    className={`mb-3.5 block h-[1.5px] w-7 transition-all duration-300 group-hover:w-12 ${
+                      category.isPrimary ? 'bg-ember/75' : 'bg-line/30 group-hover:bg-signal/70'
+                    }`}
+                  />
 
-                      {category.isPrimary && (
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ember">
-                          <span className="h-1 w-1 rounded-full bg-ember" />
-                          <span>Core</span>
-                        </span>
-                      )}
+                  {/* Box-Free Category Header */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      {getCategoryIcon(category.id)}
+                      <h3 className="font-display text-base font-semibold tracking-tight text-paper sm:text-lg">
+                        {category.label}
+                      </h3>
                     </div>
 
-                    {category.blurb && (
-                      <p className="mt-2 text-xs leading-relaxed text-muted">
-                        {category.blurb}
-                      </p>
+                    {category.isPrimary && (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ember">
+                        <span className="h-1 w-1 rounded-full bg-ember" />
+                        <span>Core</span>
+                      </span>
                     )}
+                  </div>
 
-                    {/* Skills Stream - Pure Box-Free with Clean Inline Separators */}
-                    <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5">
-                      {category.skills.map((skill, skillIdx) => (
-                        <div key={skill} className="inline-flex items-center gap-3">
-                          <span className="group/skill inline-flex items-center gap-1.5 font-mono text-xs text-paper/85 transition-colors duration-200 hover:text-ember cursor-default sm:text-[12.5px]">
-                            <span className="shrink-0">{getSkillIcon(skill)}</span>
-                            <span className="tracking-tight transition-colors duration-200 group-hover/skill:text-ember">
-                              {skill}
-                            </span>
-                          </span>
+                  {category.blurb && (
+                    <p className="mt-2 min-h-[2.25rem] text-xs leading-relaxed text-muted">
+                      {category.blurb}
+                    </p>
+                  )}
 
-                          {skillIdx < category.skills.length - 1 && (
-                            <span aria-hidden="true" className="h-2.5 w-px bg-line/20 shrink-0 select-none" />
-                          )}
-                        </div>
-                      ))}
-                    </div>
+                  {/* Balanced 2x2 Box-Free Skill Micro-Grid */}
+                  <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line/10 pt-4">
+                    {category.skills.map((skill) => (
+                      <div
+                        key={skill}
+                        className="group/skill inline-flex items-center gap-2 font-mono text-[11.5px] text-paper/85 transition-colors duration-200 hover:text-ember cursor-default sm:text-xs"
+                      >
+                        <span className="shrink-0">{getSkillIcon(skill)}</span>
+                        <span className="truncate tracking-tight transition-colors duration-200 group-hover/skill:text-ember">
+                          {skill}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </Reveal>
