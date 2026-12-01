@@ -78,7 +78,7 @@ export function Journey() {
             <div
               key={milestone.phase}
               data-milestone
-              className="relative grid gap-5 pb-12 pl-8 sm:grid-cols-[0.72fr_1.28fr] sm:gap-8 sm:pl-14 md:gap-10 md:pl-16 lg:pb-16"
+              className="relative grid gap-5 pb-12 pl-9 sm:grid-cols-[0.75fr_1.25fr] sm:gap-10 sm:pl-16 lg:pb-16"
             >
               <div className="absolute left-0 top-2 flex h-4 w-4 items-center justify-center sm:h-5 sm:w-5">
                 <span className="absolute h-4 w-4 rounded-full bg-ember/10 blur-[6px]" />
@@ -87,12 +87,12 @@ export function Journey() {
                 </span>
               </div>
 
-              <div className="min-w-0">
+              <div>
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ember sm:text-[9px] sm:tracking-[0.2em]">{milestone.phase}</span>
                   <span className="h-px flex-1 bg-line/10 sm:hidden" />
                 </div>
-                <h3 className="mt-2.5 font-display text-xl leading-tight tracking-tight sm:mt-3 sm:text-2xl lg:text-3xl">
+                <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight sm:text-3xl">
                   {milestone.title}
                 </h3>
                 <span className="mt-4 hidden font-mono text-[9px] uppercase tracking-[0.18em] text-muted sm:inline-block">
@@ -100,7 +100,7 @@ export function Journey() {
                 </span>
               </div>
 
-              <div className="min-w-0 max-w-xl">
+              <div className="max-w-xl">
                 <p className="text-sm leading-relaxed text-muted sm:text-base">{milestone.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {milestone.tags.map((tag) => (

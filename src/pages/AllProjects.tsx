@@ -110,7 +110,7 @@ export default function AllProjects() {
               <span className="h-px w-6 bg-ember/70" />
               Selected Work
             </p>
-            <h1 className="display mt-3 text-2xl font-bold tracking-tight text-paper min-[400px]:text-3xl sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="display mt-3 text-3xl font-bold tracking-tight text-paper sm:text-4xl lg:text-[2.75rem]">
               All Projects
             </h1>
             <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-sm">
@@ -228,7 +228,7 @@ export default function AllProjects() {
             <SkiperPerspectiveCarousel projects={filteredProjects} />
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => {
               const primaryUrl = project.live ?? project.github
               const mediaBody = (

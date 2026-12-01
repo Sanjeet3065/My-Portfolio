@@ -427,8 +427,7 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
               {isCategoryOpen && (
                 <div
                   role="listbox"
-                  data-lenis-prevent
-                  className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[260px] overflow-y-auto overscroll-contain rounded-xl border border-line/20 bg-[#0B0A12]/95 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.85),0_0_32px_-8px_rgba(255,59,78,0.2)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
+                  className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-line/20 bg-[#0B0A12]/95 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.85),0_0_32px_-8px_rgba(255,59,78,0.2)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
                 >
                   <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-ember/15 blur-2xl" />
                   <div className="relative space-y-1">

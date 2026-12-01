@@ -96,7 +96,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-line/10 pb-12 pt-16 sm:pb-20 sm:pt-24 lg:pt-32">
+    <section id="contact" className="relative overflow-hidden border-t border-line/10 pb-14 pt-20 sm:pb-20 sm:pt-28 lg:pt-36">
       <div className="red-wash pointer-events-none absolute inset-0 opacity-80" />
       <div className="pointer-events-none absolute left-1/2 top-1/4 h-[520px] w-[90vw] -translate-x-1/2 rounded-full bg-ember/[0.08] blur-[150px]" />
       <div className="pointer-events-none absolute right-0 bottom-0 h-[340px] w-[340px] rounded-full bg-accent/[0.06] blur-[130px]" />
@@ -110,16 +110,16 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="display mt-5 sm:mt-7 text-[clamp(2rem,8.4vw,8.6rem)] break-words">
+          <h2 className="display mt-6 sm:mt-7 text-[clamp(2.3rem,9vw,8.8rem)]">
             Let&apos;s build
             <br />
             <span className="text-muted">something remarkable.</span>
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-10 border-t border-line/10 pt-8 sm:mt-14 sm:pt-10 lg:mt-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
-          <Reveal className="min-w-0">
-            <div className="min-w-0">
+        <div className="mt-12 grid gap-10 border-t border-line/10 pt-10 sm:mt-14 lg:mt-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+          <Reveal>
+            <div>
               <p className="max-w-xl font-display text-xl leading-snug tracking-tight text-paper/90 sm:text-2xl">
                 Have a role, a project or an idea worth building? I&apos;d like to hear about it.
               </p>
@@ -193,9 +193,9 @@ export function Contact() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="min-w-0">
+          <Reveal delay={120}>
             {email ? (
-              <div className="min-w-0 border-t border-line/15 pt-7">
+              <div className="border-t border-line/15 pt-7">
                 <div className="flex items-center justify-between gap-4">
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Start a conversation</p>
                   <Mail className="h-4 w-4 text-ember" />

@@ -15,9 +15,9 @@ export function Footer() {
       <div className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[80vw] -translate-x-1/2 rounded-full bg-ember/[0.06] blur-[120px]" />
 
       <div className="shell relative py-12 sm:py-14">
-        <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-[1.15fr_0.9fr_1.05fr] lg:items-start lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.9fr_1.05fr] lg:items-start lg:gap-12">
           {/* Column 1: Brand & Academic Info */}
-          <div className="min-w-0 max-w-sm">
+          <div className="max-w-sm">
             <button onClick={goHome} className="flex items-center gap-3" aria-label={`${siteConfig.name} — home`}>
               <span className="relative grid h-10 w-10 place-items-center rounded-lg border border-line/15 bg-surface/60 font-display text-sm font-semibold">
                 {siteConfig.monogram}
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Compact Navigation Links */}
-          <div className="min-w-0 self-start">
+          <div className="self-start">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/65">
               Navigation
             </p>
@@ -59,7 +59,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Contact, Socials & Utility Actions */}
-          <div className="min-w-0 flex flex-col items-start gap-4 md:col-span-2 lg:col-span-1 lg:items-end lg:text-right">
+          <div className="flex flex-col items-start gap-4 lg:items-end lg:text-right">
             {siteConfig.availability.available ? (
               <span className="inline-flex items-center gap-2.5 rounded-full border border-ember/25 bg-ember/5 px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ember">
                 <span className="relative flex h-1.5 w-1.5">

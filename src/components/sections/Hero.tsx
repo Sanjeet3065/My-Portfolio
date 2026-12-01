@@ -101,11 +101,11 @@ export function Hero() {
       <div className="pointer-events-none absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full bg-ember/[0.12] blur-[130px]" />
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[360px] w-[360px] rounded-full bg-accent/[0.08] blur-[120px]" />
 
-      <div className="shell pointer-events-none relative z-10 flex min-h-[calc(100dvh-76px)] flex-col justify-between gap-7 pb-6 pt-5 sm:gap-9 sm:pb-8 sm:pt-8 lg:gap-10 lg:pt-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <div className="shell pointer-events-none relative z-10 flex min-h-[calc(100dvh-76px)] flex-col justify-between gap-10 pb-8 pt-6 sm:pt-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="opacity-0" data-hero-fade>
             {siteConfig.availability.available ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-ember/25 bg-ember/[0.06] px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ember shadow-[0_0_32px_-12px_rgba(255,59,78,0.8)] sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-[9px] sm:tracking-[0.16em]">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-ember/25 bg-ember/[0.06] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ember shadow-[0_0_32px_-12px_rgba(255,59,78,0.8)] sm:text-[9px] sm:tracking-[0.16em]">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="pulse-ember absolute inset-0 rounded-full" />
                   <span className="relative h-1.5 w-1.5 rounded-full bg-ember" />
@@ -120,10 +120,10 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid gap-7 sm:gap-9 lg:grid-cols-[1.2fr_0.8fr] xl:grid-cols-[1.25fr_0.75fr] lg:items-end">
-          <div className="min-w-0">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+          <div>
             <h1
-              className="display text-[clamp(2.35rem,min(11vw,12.5svh),11.5rem)] uppercase"
+              className="display text-[clamp(2.5rem,11.5vw,11.8rem)] uppercase"
               aria-label={`${siteConfig.firstName} ${siteConfig.lastName}`}
             >
               {lines.map((line) => (
@@ -214,7 +214,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative min-w-0 max-w-md lg:max-w-none lg:pb-2">
+          <div className="relative max-w-md lg:pb-3">
             <SkillConstellation className="mb-5 xl:mb-7" />
             <div className="relative">
               <p className="text-sm leading-relaxed text-muted opacity-0 sm:text-[15px]" data-hero-fade>

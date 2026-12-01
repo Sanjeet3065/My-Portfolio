@@ -28,176 +28,162 @@ export function Navbar() {
   const pendingSection = useRef<string | null>(null)
   const onHome = location.pathname === '/'
 
-  // GSAP ScrollTrigger + matchMedia: adapts dynamically across mobile, tablet, and desktop resizes/orientation
+  // GSAP ScrollTrigger: Scroll-Linked Scrub Animation ending at Technology Marquee + Separate Directional Hide/Reveal
   useEffect(() => {
     if (!pillRef.current || !visibilityRef.current) return
 
-    const mm = gsap.matchMedia()
-    let removeScrollListener: (() => void) | null = null
+    const isMobile = window.innerWidth < 640
+    const isTablet = window.innerWidth >= 640 && window.innerWidth < 1280
+    const targetWidth = isMobile ? 'calc(100% - 20px)' : isTablet ? '90%' : '88%'
+    const targetMaxWidth = isMobile ? '100%' : '1240px'
+    const targetMarginTop = isMobile ? '10px' : '14px'
+    const targetPaddingX = isMobile ? '16px' : isTablet ? '22px' : '28px'
 
-    mm.add(
-      {
-        isMobile: '(max-width: 639px)',
-        isTablet: '(min-width: 640px) and (max-width: 1279px)',
-        isDesktop: '(min-width: 1280px)',
-      },
-      (context) => {
-        const { isMobile, isTablet } = context.conditions as {
-          isMobile: boolean
-          isTablet: boolean
-          isDesktop: boolean
-        }
+    const ctx = gsap.context(() => {
+      const homeSection = document.getElementById('home')
+      const marqueeSection = document.getElementById('skills-marquee')
 
-        const targetWidth = isMobile ? 'calc(100% - 20px)' : isTablet ? '92%' : '88%'
-        const targetMaxWidth = isMobile ? '100%' : '1240px'
-        const targetMarginTop = isMobile ? '10px' : '14px'
-        const targetPaddingX = isMobile ? '16px' : isTablet ? '22px' : '28px'
-        const initialPaddingX = isMobile ? '16px' : '32px'
+      if (homeSection && !reduced) {
+        // 1. Slow, scroll-linked scrub animation synchronized from Home top until Technology Marquee reaches designated position
+        const endTriggerEl = marqueeSection || homeSection
 
-        const homeSection = document.getElementById('home')
-        const marqueeSection = document.getElementById('skills-marquee')
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: homeSection,
+            endTrigger: endTriggerEl,
+            start: 'top top',
+            end: 'top 80px', // Reaches 100% compact floating pill when the Technology Marquee reaches under the navbar
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        })
 
-        if (homeSection && !reduced) {
-          const endTriggerEl = marqueeSection || homeSection
+        // Interpolate container shape & geometry
+        tl.fromTo(
+          pillRef.current,
+          {
+            width: '100%',
+            maxWidth: '100%',
+            borderRadius: '0px',
+            marginTop: '0px',
+            height: '76px',
+            paddingLeft: isMobile ? '16px' : '32px',
+            paddingRight: isMobile ? '16px' : '32px',
+          },
+          {
+            width: targetWidth,
+            maxWidth: targetMaxWidth,
+            borderRadius: '9999px',
+            marginTop: targetMarginTop,
+            height: '66px',
+            paddingLeft: targetPaddingX,
+            paddingRight: targetPaddingX,
+            ease: 'none',
+          },
+          0
+        )
 
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: homeSection,
-              endTrigger: endTriggerEl,
-              start: 'top top',
-              end: 'top 80px',
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          })
-
+        // Interpolate jelly glass opacity on dedicated background layer
+        if (glassBgRef.current) {
           tl.fromTo(
-            pillRef.current,
-            {
-              width: '100%',
-              maxWidth: '100%',
-              borderRadius: '0px',
-              marginTop: '0px',
-              height: '76px',
-              paddingLeft: initialPaddingX,
-              paddingRight: initialPaddingX,
-            },
-            {
-              width: targetWidth,
-              maxWidth: targetMaxWidth,
-              borderRadius: '9999px',
-              marginTop: targetMarginTop,
-              height: isMobile ? '62px' : '66px',
-              paddingLeft: targetPaddingX,
-              paddingRight: targetPaddingX,
-              ease: 'none',
-            },
+            glassBgRef.current,
+            { opacity: 0 },
+            { opacity: 1, ease: 'none' },
             0
           )
+        }
 
-          if (glassBgRef.current) {
-            tl.fromTo(
-              glassBgRef.current,
-              { opacity: 0 },
-              { opacity: 1, ease: 'none' },
-              0
-            )
-          }
+        // 2. Separate Directional Hide/Reveal strictly AFTER the Technology Marquee threshold
+        let lastScrollY = window.scrollY
+        let isHidden = false
+        let cachedThreshold = 0
 
-          let lastScrollY = window.scrollY
-          let isHidden = false
-          let cachedThreshold = 0
-
-          const updateThreshold = () => {
-            if (marqueeSection) {
-              cachedThreshold = marqueeSection.offsetTop - 85
-            } else if (homeSection) {
-              cachedThreshold = homeSection.offsetTop + homeSection.offsetHeight - 85
-            }
-          }
-          updateThreshold()
-          ScrollTrigger.addEventListener('refresh', updateThreshold)
-
-          let ticking = false
-          const handleScroll = () => {
-            if (ticking) return
-            ticking = true
-            window.requestAnimationFrame(() => {
-              ticking = false
-              if (!visibilityRef.current) return
-              const currentScrollY = window.scrollY
-
-              if (currentScrollY <= cachedThreshold) {
-                if (isHidden) {
-                  gsap.to(visibilityRef.current, {
-                    yPercent: 0,
-                    opacity: 1,
-                    duration: 0.35,
-                    ease: 'power3.out',
-                    overwrite: 'auto',
-                  })
-                  isHidden = false
-                }
-                lastScrollY = currentScrollY
-                return
-              }
-
-              const delta = currentScrollY - lastScrollY
-              const SCROLL_TOLERANCE = 6
-
-              if (Math.abs(delta) > SCROLL_TOLERANCE) {
-                if (delta > 0 && !isHidden) {
-                  gsap.to(visibilityRef.current, {
-                    yPercent: -140,
-                    opacity: 0,
-                    duration: 0.42,
-                    ease: 'power3.inOut',
-                    overwrite: 'auto',
-                  })
-                  isHidden = true
-                } else if (delta < 0 && isHidden) {
-                  gsap.to(visibilityRef.current, {
-                    yPercent: 0,
-                    opacity: 1,
-                    duration: 0.35,
-                    ease: 'power3.out',
-                    overwrite: 'auto',
-                  })
-                  isHidden = false
-                }
-                lastScrollY = currentScrollY
-              }
-            })
-          }
-
-          window.addEventListener('scroll', handleScroll, { passive: true })
-          removeScrollListener = () => {
-            ScrollTrigger.removeEventListener('refresh', updateThreshold)
-            window.removeEventListener('scroll', handleScroll)
-          }
-          return () => {
-            removeScrollListener?.()
-            removeScrollListener = null
-          }
-        } else {
-          const isScrolled = window.scrollY > 30
-          gsap.set(pillRef.current, {
-            width: isScrolled ? targetWidth : '100%',
-            maxWidth: isScrolled ? targetMaxWidth : '100%',
-            borderRadius: isScrolled ? '9999px' : '0px',
-            marginTop: isScrolled ? targetMarginTop : '0px',
-            height: isScrolled ? (isMobile ? '62px' : '66px') : '76px',
-            paddingLeft: isScrolled ? targetPaddingX : initialPaddingX,
-            paddingRight: isScrolled ? targetPaddingX : initialPaddingX,
-          })
-          if (glassBgRef.current) {
-            gsap.set(glassBgRef.current, {
-              opacity: isScrolled ? 1 : 0,
-            })
+        const updateThreshold = () => {
+          if (marqueeSection) {
+            cachedThreshold = marqueeSection.offsetTop - 85
+          } else if (homeSection) {
+            cachedThreshold = homeSection.offsetTop + homeSection.offsetHeight - 85
           }
         }
+        updateThreshold()
+        ScrollTrigger.addEventListener('refresh', updateThreshold)
+
+        let ticking = false
+        const handleScroll = () => {
+          if (ticking) return
+          ticking = true
+          window.requestAnimationFrame(() => {
+            ticking = false
+            if (!visibilityRef.current) return
+            const currentScrollY = window.scrollY
+
+            // While inside the Home / shrink range: ALWAYS fully visible
+            if (currentScrollY <= cachedThreshold) {
+              if (isHidden) {
+                gsap.to(visibilityRef.current, {
+                  yPercent: 0,
+                  opacity: 1,
+                  duration: 0.35,
+                  ease: 'power3.out',
+                  overwrite: 'auto',
+                })
+                isHidden = false
+              }
+              lastScrollY = currentScrollY
+              return
+            }
+
+            // Past the Technology Marquee threshold: hide on downward scroll, reveal on upward scroll
+            const delta = currentScrollY - lastScrollY
+            const SCROLL_TOLERANCE = 6
+
+            if (Math.abs(delta) > SCROLL_TOLERANCE) {
+              if (delta > 0 && !isHidden) {
+                // Scrolling down -> smoothly slide upward and hide (350-500ms)
+                gsap.to(visibilityRef.current, {
+                  yPercent: -140,
+                  opacity: 0,
+                  duration: 0.42,
+                  ease: 'power3.inOut',
+                  overwrite: 'auto',
+                })
+                isHidden = true
+              } else if (delta < 0 && isHidden) {
+                // Scrolling up -> smoothly slide down and reveal compact floating jelly glass
+                gsap.to(visibilityRef.current, {
+                  yPercent: 0,
+                  opacity: 1,
+                  duration: 0.35,
+                  ease: 'power3.out',
+                  overwrite: 'auto',
+                })
+                isHidden = false
+              }
+              lastScrollY = currentScrollY
+            }
+          })
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true })
+      } else {
+        // Fallback for subpages or reduced motion preferences
+        const isScrolled = window.scrollY > 30
+        gsap.set(pillRef.current, {
+          width: isScrolled ? targetWidth : '100%',
+          maxWidth: isScrolled ? targetMaxWidth : '100%',
+          borderRadius: isScrolled ? '9999px' : '0px',
+          marginTop: isScrolled ? targetMarginTop : '0px',
+          height: isScrolled ? '66px' : '76px',
+          paddingLeft: isScrolled ? targetPaddingX : (isMobile ? '16px' : '32px'),
+          paddingRight: isScrolled ? targetPaddingX : (isMobile ? '16px' : '32px'),
+        })
+        if (glassBgRef.current) {
+          gsap.set(glassBgRef.current, {
+            opacity: isScrolled ? 1 : 0,
+          })
+        }
       }
-    )
+    })
 
     let resizeTimer = 0
     const handleResize = () => {
@@ -209,8 +195,7 @@ export function Navbar() {
     return () => {
       window.clearTimeout(resizeTimer)
       window.removeEventListener('resize', handleResize)
-      removeScrollListener?.()
-      mm.revert()
+      ctx.revert()
     }
   }, [location.pathname, reduced])
 
@@ -432,20 +417,20 @@ export function Navbar() {
           className="menu-overlay fixed inset-x-0 bottom-0 top-[76px] z-[85] overflow-y-auto overscroll-contain bg-ink/95 backdrop-blur-2xl xl:hidden"
           data-lenis-prevent
         >
-          <div className="shell flex min-h-[calc(100dvh-76px)] flex-col justify-between pb-8 pt-6 sm:pb-10 sm:pt-8">
+          <div className="shell flex min-h-[calc(100dvh-76px)] flex-col justify-between pb-10 pt-8">
             <nav aria-label="Mobile primary" className="flex flex-col">
               {siteConfig.navigation.map((item, index) => (
                 <button
                   key={item.id}
                   onClick={() => handleSection(item.id)}
-                  className="menu-link group flex items-center justify-between border-b border-line/10 py-2 sm:py-3 text-left"
+                  className="menu-link group flex items-center justify-between border-b border-line/10 py-2.5 sm:py-3 text-left"
                   style={{ animationDelay: `${80 + index * 45}ms` }}
                 >
                   <span className="flex items-baseline gap-3.5 sm:gap-4">
                     <span className="font-mono text-[9px] tracking-[0.2em] text-muted">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-display text-xl tracking-tight text-paper transition-colors duration-300 group-hover:text-ember min-[380px]:text-2xl sm:text-3xl">
+                    <span className="font-display text-2xl tracking-tight text-paper transition-colors duration-300 group-hover:text-ember sm:text-3xl">
                       {item.label}
                     </span>
                   </span>

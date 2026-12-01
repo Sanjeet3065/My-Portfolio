@@ -88,7 +88,7 @@ export function WinningMoments() {
             bend={0.28}
             background="transparent"
             ink="#f4f4f5"
-            height="clamp(310px, 58svh, 560px)"
+            height="clamp(440px, 59svh, 560px)"
             onActiveClick={(idx) => setModalIndex(idx)}
           />
         </div>
@@ -103,7 +103,7 @@ export function WinningMoments() {
       >
         {activeModalMoment && modalIndex !== null ? (
           <div className="grid overflow-hidden border border-line/10 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative aspect-[4/3] max-h-[42vh] w-full bg-ink sm:aspect-[4/5] lg:max-h-none">
+            <div className="relative aspect-[4/5] bg-ink">
               <img
                 src={activeModalMoment.image}
                 alt={activeModalMoment.alt}
