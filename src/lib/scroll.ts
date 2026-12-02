@@ -1,6 +1,7 @@
 import type Lenis from 'lenis'
 
 let lenisInstance: Lenis | null = null
+let scrollLockCount = 0
 
 export function setLenis(instance: Lenis | null) {
   lenisInstance = instance
@@ -26,13 +27,23 @@ export function scrollToTop(immediate = false) {
 }
 
 export function lockScroll() {
-  lenisInstance?.stop()
-  document.body.style.overflow = 'hidden'
+  scrollLockCount += 1
+  if (scrollLockCount === 1) {
+    lenisInstance?.stop()
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = 'hidden'
+    }
+  }
 }
 
 export function unlockScroll() {
-  lenisInstance?.start()
-  document.body.style.overflow = ''
+  scrollLockCount = Math.max(0, scrollLockCount - 1)
+  if (scrollLockCount === 0) {
+    lenisInstance?.start()
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = ''
+    }
+  }
 }
 
 export function getLenis() {

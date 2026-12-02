@@ -136,7 +136,7 @@ export default function AllProjects() {
         </div>
 
         {/* Unified Box-Free Filter Tabs + View Mode Toggle */}
-        <div className="mt-6 flex flex-col gap-3 border-b border-line/10 pb-3 sm:mt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-b border-line/10 sm:mt-7 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             aria-label="Project categories"
@@ -151,7 +151,7 @@ export default function AllProjects() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
                     active ? 'text-ember font-medium' : 'text-muted hover:text-paper'
                   }`}
                 >
@@ -162,7 +162,7 @@ export default function AllProjects() {
                     </span>
                   </span>
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-3 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
                   )}
                 </button>
               )
@@ -173,7 +173,7 @@ export default function AllProjects() {
           <div
             role="group"
             aria-label="Project view layout"
-            className="flex items-center gap-4 self-start font-mono text-[10px] uppercase tracking-[0.14em] sm:self-auto"
+            className="flex items-center gap-4 self-start pb-2.5 font-mono text-[10px] uppercase tracking-[0.14em] sm:self-auto sm:pb-3"
           >
             <button
               type="button"

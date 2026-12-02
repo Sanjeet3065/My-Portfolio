@@ -128,9 +128,11 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={async () => {
-                    await copyShareText()
-                    setCopiedLink(true)
-                    window.setTimeout(() => setCopiedLink(false), 2000)
+                    const ok = await copyShareText()
+                    if (ok) {
+                      setCopiedLink(true)
+                      window.setTimeout(() => setCopiedLink(false), 2000)
+                    }
                   }}
                   aria-label="Copy portfolio link"
                   className="inline-flex min-h-[32px] items-center gap-1.5 uppercase tracking-[0.14em] text-muted transition-colors hover:text-ember"

@@ -36,15 +36,20 @@ export function getWhatsAppShareUrl(customText?: string): string {
  */
 export async function copyShareText(customText?: string): Promise<boolean> {
   const text = customText ?? PORTFOLIO_SHARE_DATA.messageText
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
       await navigator.clipboard.writeText(text)
       return true
+    } catch {
+      // Fall through to execCommand fallback
     }
-    // Fallback for older browsers or restricted environments
+  }
+
+  try {
     if (typeof document !== 'undefined') {
       const textarea = document.createElement('textarea')
       textarea.value = text
+      textarea.setAttribute('readonly', '')
       textarea.style.position = 'fixed'
       textarea.style.top = '0'
       textarea.style.left = '0'

@@ -185,11 +185,17 @@ export function Playground() {
     }
 
     let canvasRect = canvas.getBoundingClientRect()
+    let rectDirty = false
     const updateCanvasRect = () => {
       canvasRect = canvas.getBoundingClientRect()
+      rectDirty = false
+    }
+    const markRectDirty = () => {
+      rectDirty = true
     }
 
     const getPosition = (event: PointerEvent) => {
+      if (rectDirty) updateCanvasRect()
       return { x: event.clientX - canvasRect.left, y: event.clientY - canvasRect.top }
     }
 
@@ -272,6 +278,7 @@ export function Playground() {
     canvas.addEventListener('pointerdown', onPointerDown)
     canvas.addEventListener('pointerup', onPointerRelease)
     canvas.addEventListener('pointercancel', onPointerRelease)
+    window.addEventListener('scroll', markRectDirty, { passive: true })
 
     if (reduced) draw(performance.now(), false)
 
@@ -279,6 +286,7 @@ export function Playground() {
       stop()
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      window.removeEventListener('scroll', markRectDirty)
       canvas.removeEventListener('pointerenter', updateCanvasRect)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerleave', onPointerLeave)

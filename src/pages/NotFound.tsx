@@ -5,7 +5,11 @@ import { siteConfig } from '../config/site'
 
 export default function NotFound() {
   useEffect(() => {
+    const previousTitle = document.title
     document.title = `Page not found — ${siteConfig.name}`
+    return () => {
+      document.title = previousTitle
+    }
   }, [])
 
   return (

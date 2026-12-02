@@ -203,7 +203,7 @@ export function Skills() {
           <div
             role="tablist"
             aria-label="Technical stack categories"
-            className="mt-8 sm:mt-10 flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-line/10 pb-3 font-mono text-xs no-scrollbar scroll-smooth"
+            className="mt-8 sm:mt-10 flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-line/10 font-mono text-xs no-scrollbar scroll-smooth"
           >
             {filterTabs.map((tab) => {
               const active = activeFilter === tab.id
@@ -214,7 +214,7 @@ export function Skills() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
                     active ? 'text-ember font-medium' : 'text-muted hover:text-paper'
                   }`}
                 >
@@ -227,7 +227,7 @@ export function Skills() {
                     )}
                   </span>
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-3 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
                   )}
                 </button>
               )

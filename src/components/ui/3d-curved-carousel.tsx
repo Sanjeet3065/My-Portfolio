@@ -469,10 +469,11 @@ export default function CurvedLensCarousel({
       if (Math.abs(e.clientX - dragX) < 6) {
         const rect = canvas.getBoundingClientRect()
         const relX = e.clientX - rect.left - rect.width * 0.5
+        const relY = e.clientY - rect.top - rect.height * 0.5
         const step = cw + gap
-        if (Math.abs(relX) <= cw * 0.55) {
+        if (Math.abs(relX) <= cw * 0.55 && Math.abs(relY) <= ch * 0.55) {
           onActiveClickRef.current?.(current)
-        } else {
+        } else if (Math.abs(relY) <= ch * 0.72) {
           const offsetSlides = Math.round(relX / step)
           if (offsetSlides !== 0) {
             target = Math.round(target) + offsetSlides
@@ -484,6 +485,15 @@ export default function CurvedLensCarousel({
         vel = flick
         kick()
       }
+    }
+
+    const onCancel = () => {
+      if (!dragging) return
+      dragging = false
+      canvas.style.cursor = 'grab'
+      target = restFor(pos, flick)
+      vel = flick
+      kick()
     }
 
     const onKey = (e: KeyboardEvent) => {
@@ -498,7 +508,7 @@ export default function CurvedLensCarousel({
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerup', onUp)
-    canvas.addEventListener('pointercancel', onUp)
+    canvas.addEventListener('pointercancel', onCancel)
     root.addEventListener('keydown', onKey)
     reduced.addEventListener('change', onMotion)
 
@@ -525,7 +535,7 @@ export default function CurvedLensCarousel({
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)
-      canvas.removeEventListener('pointercancel', onUp)
+      canvas.removeEventListener('pointercancel', onCancel)
       root.removeEventListener('keydown', onKey)
       reduced.removeEventListener('change', onMotion)
       for (const t of tex) gl.deleteTexture(t.t)

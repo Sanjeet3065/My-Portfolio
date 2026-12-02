@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AppReadyContext } from './context/AppReadyContext'
@@ -32,7 +32,6 @@ function RouteFallback() {
 export default function App() {
   const reduced = useReducedMotion()
   const location = useLocation()
-  const navigate = useNavigate()
   const [ready, setReady] = useState(false)
   const handleReady = useCallback(() => setReady(true), [])
 
@@ -42,11 +41,9 @@ export default function App() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
-    scrollToTop(true)
-    if (location.hash) {
-      navigate(`${location.pathname}${location.search}`, { replace: true })
+    if (!window.location.hash) {
+      scrollToTop(true)
     }
-    // Initial load only: a reload always starts fresh at the top/home.
   }, [])
 
   useEffect(() => {

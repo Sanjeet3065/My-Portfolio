@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react'
 
-export function useActiveSection(ids: readonly string[]) {
+export function useActiveSection(ids: readonly string[], refreshKey?: string) {
   const [active, setActive] = useState(ids[0] ?? '')
   const key = ids.join('|')
 
   useEffect(() => {
-    const elements = key
-      .split('|')
+    const idList = key.split('|').filter(Boolean)
+    const elements = idList
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => Boolean(element))
 
-    if (elements.length === 0) return
+    if (elements.length === 0) {
+      setActive(idList[0] ?? '')
+      return
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -24,7 +27,7 @@ export function useActiveSection(ids: readonly string[]) {
 
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [key])
+  }, [key, refreshKey])
 
   return active
 }

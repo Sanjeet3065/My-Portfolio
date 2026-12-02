@@ -29,7 +29,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
   useEffect(() => {
     setActiveIndex(0)
     if (swiperRef.current) {
-      if (swiperRef.current.params.loop && projects.length > 2) {
+      if (swiperRef.current.params.loop && projects.length > 3) {
         swiperRef.current.slideToLoop(0, 0)
       } else {
         swiperRef.current.slideTo(0, 0)
@@ -73,7 +73,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
     return null
   }
 
-  const isLoopable = projects.length > 2
+  const isLoopable = projects.length > 3
   const activeUrl = activeProject?.live ?? activeProject?.github
 
   return (
@@ -196,7 +196,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                   </div>
 
                   {/* Uniform Height Slide Footer */}
-                  <div className="border-t border-line/10 bg-[#0b0c12]/90 px-4 py-3 sm:px-4.5 sm:py-3.5">
+                  <div className="border-t border-line/10 bg-[#0b0c12]/90 px-4 py-3 sm:px-5 sm:py-3.5">
                     <div className="flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">
                       <span className="truncate">{project.category}</span>
                       <span className="shrink-0 text-muted/75">{project.year}</span>

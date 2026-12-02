@@ -21,6 +21,10 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
     if (!open) return
 
     lockScroll()
+    const main = document.getElementById('main')
+    const footer = document.getElementById('site-footer')
+    main?.setAttribute('inert', '')
+    footer?.setAttribute('inert', '')
     const previousFocus = document.activeElement as HTMLElement | null
     panelRef.current?.focus()
 
@@ -61,8 +65,12 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
 
     return () => {
       unlockScroll()
+      main?.removeAttribute('inert')
+      footer?.removeAttribute('inert')
       document.removeEventListener('keydown', onKeyDown)
-      previousFocus?.focus()
+      if (previousFocus?.isConnected) {
+        previousFocus.focus()
+      }
     }
   }, [open])
 

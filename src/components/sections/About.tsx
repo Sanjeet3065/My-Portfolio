@@ -210,14 +210,14 @@ export function About() {
               <div
                 role="tablist"
                 aria-label="About section categories"
-                className="flex items-center gap-4 sm:gap-7 border-b border-line/10 pb-3 font-mono text-xs shrink-0 overflow-x-auto no-scrollbar scroll-smooth"
+                className="flex items-center gap-4 sm:gap-7 border-b border-line/10 font-mono text-xs shrink-0 overflow-x-auto no-scrollbar scroll-smooth"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'bio'}
                   onClick={() => setActiveTab('bio')}
-                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'bio'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
@@ -228,7 +228,7 @@ export function About() {
                     <span>Bio &amp; Skills</span>
                   </span>
                   {activeTab === 'bio' && (
-                    <span className="absolute inset-x-0 -bottom-3 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
                   )}
                 </button>
 
@@ -237,7 +237,7 @@ export function About() {
                   role="tab"
                   aria-selected={activeTab === 'tech'}
                   onClick={() => setActiveTab('tech')}
-                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'tech'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
@@ -248,7 +248,7 @@ export function About() {
                     <span>Java &amp; DSA</span>
                   </span>
                   {activeTab === 'tech' && (
-                    <span className="absolute inset-x-0 -bottom-3 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
                   )}
                 </button>
 
@@ -257,7 +257,7 @@ export function About() {
                   role="tab"
                   aria-selected={activeTab === 'education'}
                   onClick={() => setActiveTab('education')}
-                  className={`relative pb-2.5 transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
                     activeTab === 'education'
                       ? 'text-ember font-medium'
                       : 'text-muted hover:text-paper'
@@ -268,7 +268,7 @@ export function About() {
                     <span>Education</span>
                   </span>
                   {activeTab === 'education' && (
-                    <span className="absolute inset-x-0 -bottom-3 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
                   )}
                 </button>
               </div>
@@ -369,7 +369,7 @@ export function About() {
                         <a
                           href={siteConfig.leetcode}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noreferrer noopener"
                           className="group px-2 text-center transition-colors"
                         >
                           <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">

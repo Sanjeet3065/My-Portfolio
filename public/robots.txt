@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After deploying, add the full public URL of your sitemap below:
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://sanjeet-chauhan.vercel.app/sitemap.xml

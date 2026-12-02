@@ -13,10 +13,20 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SECTION_IDS = siteConfig.navigation.map((item) => item.id)
 
+type ViewportBucket = 'mobile' | 'tablet' | 'desktop'
+
+function getViewportBucket(): ViewportBucket {
+  if (typeof window === 'undefined') return 'desktop'
+  if (window.innerWidth < 640) return 'mobile'
+  if (window.innerWidth < 1280) return 'tablet'
+  return 'desktop'
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [viewportBucket, setViewportBucket] = useState<ViewportBucket>(getViewportBucket)
   const location = useLocation()
-  const active = useActiveSection(SECTION_IDS)
+  const active = useActiveSection(SECTION_IDS, location.pathname)
   const { goToSection, goHome } = useSectionNavigation()
   const reduced = useReducedMotion()
 
@@ -32,12 +42,14 @@ export function Navbar() {
   useEffect(() => {
     if (!pillRef.current || !visibilityRef.current) return
 
-    const isMobile = window.innerWidth < 640
-    const isTablet = window.innerWidth >= 640 && window.innerWidth < 1280
+    const isMobile = viewportBucket === 'mobile'
+    const isTablet = viewportBucket === 'tablet'
     const targetWidth = isMobile ? 'calc(100% - 20px)' : isTablet ? '90%' : '88%'
     const targetMaxWidth = isMobile ? '100%' : '1240px'
     const targetMarginTop = isMobile ? '10px' : '14px'
     const targetPaddingX = isMobile ? '16px' : isTablet ? '22px' : '28px'
+
+    let cleanupScrollListeners: (() => void) | undefined
 
     const ctx = gsap.context(() => {
       const homeSection = document.getElementById('home')
@@ -165,6 +177,10 @@ export function Navbar() {
         }
 
         window.addEventListener('scroll', handleScroll, { passive: true })
+        cleanupScrollListeners = () => {
+          window.removeEventListener('scroll', handleScroll)
+          ScrollTrigger.removeEventListener('refresh', updateThreshold)
+        }
       } else {
         // Fallback for subpages or reduced motion preferences
         const isScrolled = window.scrollY > 30
@@ -188,16 +204,21 @@ export function Navbar() {
     let resizeTimer = 0
     const handleResize = () => {
       window.clearTimeout(resizeTimer)
-      resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 150)
+      resizeTimer = window.setTimeout(() => {
+        const nextBucket = getViewportBucket()
+        setViewportBucket((prev) => (prev === nextBucket ? prev : nextBucket))
+        ScrollTrigger.refresh()
+      }, 150)
     }
     window.addEventListener('resize', handleResize, { passive: true })
 
     return () => {
       window.clearTimeout(resizeTimer)
       window.removeEventListener('resize', handleResize)
+      cleanupScrollListeners?.()
       ctx.revert()
     }
-  }, [location.pathname, reduced])
+  }, [location.pathname, reduced, viewportBucket])
 
   // Sync mobile menu open state
   useEffect(() => {

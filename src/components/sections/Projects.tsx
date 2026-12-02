@@ -4,7 +4,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, Github, Globe } from 'lucide-react'
 import { projects } from '../../data/projects'
-import type { ProjectStatus } from '../../types'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectArtwork } from '../projects/ProjectArtwork'
 import { Reveal } from '../ui/Reveal'
@@ -12,12 +11,6 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { scrollToTop } from '../../lib/scroll'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const STATUS_STYLES: Record<ProjectStatus, string> = {
-  Completed: 'border-paper/20 bg-paper/[0.06] text-paper',
-  'In Development': 'border-accent/35 bg-accent/[0.09] text-accent',
-  Concept: 'border-line/20 bg-surface/60 text-muted',
-}
 
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
