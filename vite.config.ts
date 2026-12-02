@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   if (env.RESEND_API_KEY) process.env.RESEND_API_KEY = env.RESEND_API_KEY
   if (env.CONTACT_EMAIL_TO) process.env.CONTACT_EMAIL_TO = env.CONTACT_EMAIL_TO
   if (env.CONTACT_EMAIL_FROM) process.env.CONTACT_EMAIL_FROM = env.CONTACT_EMAIL_FROM
+  if (env.GMAIL_USER) process.env.GMAIL_USER = env.GMAIL_USER
+  if (env.GMAIL_APP_PASSWORD) process.env.GMAIL_APP_PASSWORD = env.GMAIL_APP_PASSWORD
 
   return {
     root: __dirname,

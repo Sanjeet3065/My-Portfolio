@@ -1,10 +1,13 @@
 /**
  * Secure Contact Form Processing Engine
- * Handles validation, anti-spam (honeypot + timing), rate limiting, HTML templating, and Resend API dispatch.
- * 
+ * Handles validation, anti-spam (honeypot + timing), rate limiting, HTML templating,
+ * and delivery via Gmail SMTP (primary) or Resend API (fallback).
+ *
  * Target Recipient: chauhansanjeet887@gmail.com
- * Provider: Resend (https://resend.com)
  */
+import { ALLOWED_CATEGORIES, type InquiryCategory } from '../config/contact.js'
+
+export { ALLOWED_CATEGORIES, type InquiryCategory }
 
 export interface ContactPayload {
   name?: string
@@ -29,17 +32,6 @@ export interface ValidationResult {
   }
 }
 
-// Allowed inquiry categories matching the portfolio UI
-export const ALLOWED_CATEGORIES = [
-  'Internship / Hiring',
-  'Freelance Project',
-  'Full-Stack Development',
-  'Collaboration',
-  'General Inquiry',
-] as const
-
-export type InquiryCategory = (typeof ALLOWED_CATEGORIES)[number]
-
 // In-memory rate limiting: 5 requests per 10 minutes per IP
 const rateLimitMap = new Map<string, number[]>()
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
@@ -48,7 +40,13 @@ const RATE_LIMIT_MAX_REQUESTS = 5
 export function isRateLimited(ip: string): boolean {
   if (!ip) return false
   const now = Date.now()
-  const timestamps = (rateLimitMap.get(ip) || []).filter((time) => now - time < RATE_LIMIT_WINDOW_MS)
+  for (const [key, times] of rateLimitMap.entries()) {
+    const active = times.filter((time) => now - time < RATE_LIMIT_WINDOW_MS)
+    if (active.length === 0) rateLimitMap.delete(key)
+    else rateLimitMap.set(key, active)
+  }
+
+  const timestamps = rateLimitMap.get(ip) || []
 
   if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
     return true
@@ -195,85 +193,51 @@ export function buildEmailTemplate({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Contact: ${escSubject}</title>
+  <title>Portfolio Inquiry: ${escSubject}</title>
 </head>
-<body style="margin: 0; padding: 24px 12px; background-color: #08090D; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F4F4F5;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 620px; margin: 0 auto; background-color: #101218; border: 1px solid rgba(255, 59, 78, 0.25); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.7);">
-    <!-- Header -->
+<body style="margin: 0; padding: 24px 12px; background-color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18181b;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden;">
     <tr>
-      <td style="padding: 28px 32px; background: linear-gradient(135deg, rgba(71,23,37,0.7) 0%, rgba(26,15,34,0.85) 60%, rgba(16,18,24,0.95) 100%); border-bottom: 1px solid rgba(255,59,78,0.25);">
-        <p style="margin: 0; font-family: 'JetBrains Mono', monospace, Consolas; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #FF3B4E; font-weight: 600;">
-          Portfolio Contact Submission
+      <td style="padding: 20px 24px; border-bottom: 1px solid #e4e4e7; border-left: 4px solid #ff3b4e;">
+        <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #e11d48; font-weight: 600;">
+          New Portfolio Message · ${escCategory}
         </p>
-        <h1 style="margin: 10px 0 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: #FFFFFF;">
+        <h1 style="margin: 6px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; color: #09090b;">
           ${escSubject}
         </h1>
       </td>
     </tr>
-    <!-- Details List -->
     <tr>
-      <td style="padding: 32px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size: 14px; border-collapse: collapse; margin-bottom: 24px;">
+      <td style="padding: 24px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size: 14px; border-collapse: collapse; margin-bottom: 20px;">
           <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #989BA5; width: 130px;">
-              Sender:
-            </td>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 600;">
-              ${escName}
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5; color: #71717a; width: 110px;">From</td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5; color: #18181b; font-weight: 600;">${escName}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5; color: #71717a;">Email</td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5;">
+              <a href="mailto:${escEmail}" style="color: #e11d48; text-decoration: none; font-weight: 500;">${escEmail}</a>
             </td>
           </tr>
           <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #989BA5;">
-              Email:
-            </td>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 500;">
-              <a href="mailto:${escEmail}" style="color: #FF3B4E; text-decoration: none;">${escEmail}</a>
-            </td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5; color: #71717a;">Category</td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f4f4f5; color: #18181b;">${escCategory}</td>
           </tr>
           <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #989BA5;">
-              Category:
-            </td>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; background-color: rgba(255,59,78,0.12); border: 1px solid rgba(255,59,78,0.3); color: #FF3B4E; font-size: 11px; font-family: monospace; font-weight: 600; letter-spacing: 0.05em;">
-                ${escCategory}
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #989BA5;">
-              Subject:
-            </td>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF;">
-              ${escSubject}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #989BA5;">
-              Submitted At:
-            </td>
-            <td style="padding: 10px 0; color: #D4D0DA; font-size: 12px; font-family: monospace;">
-              ${timestamp}
-            </td>
+            <td style="padding: 8px 0; color: #71717a;">Submitted</td>
+            <td style="padding: 8px 0; color: #52525b; font-size: 12px;">${timestamp}</td>
           </tr>
         </table>
 
-        <!-- Message Body -->
-        <p style="margin: 24px 0 10px; font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: #989BA5; font-weight: 600;">
-          Message:
+        <p style="margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; font-weight: 600;">
+          Message
         </p>
-        <div style="padding: 22px; background-color: #08090D; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: #F4F4F5; font-size: 14px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;">${escMessage}</div>
+        <div style="padding: 16px; background-color: #fafafa; border: 1px solid #e4e4e7; border-radius: 6px; color: #18181b; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;">${escMessage}</div>
 
-        <!-- Direct Reply Prompt -->
-        <div style="margin-top: 28px; padding: 16px 20px; background-color: rgba(255,59,78,0.06); border-left: 3px solid #FF3B4E; border-radius: 4px; font-size: 13px; color: #D4D0DA;">
-          <strong>Quick Action:</strong> Click <em>Reply</em> in your email client to respond directly to <strong>${escName}</strong> at <code>${escEmail}</code>.
-        </div>
-      </td>
-    </tr>
-    <!-- Footer -->
-    <tr>
-      <td style="padding: 16px 32px; background-color: #08090D; border-top: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; color: #71717A; text-align: center;">
-        Delivered via Sanjeet Chauhan Portfolio Contact System · Reply-To: ${escEmail}
+        <p style="margin: 20px 0 0; font-size: 13px; color: #52525b;">
+          Reply directly to this email to respond to <strong>${escName}</strong> (${escEmail}).
+        </p>
       </td>
     </tr>
   </table>
@@ -329,6 +293,8 @@ export async function handleContactRequest(
   const recipientEmail = (process.env.CONTACT_EMAIL_TO || 'chauhansanjeet887@gmail.com').trim()
   const fromEmail = (process.env.CONTACT_EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>').trim()
   const resendApiKey = process.env.RESEND_API_KEY?.trim()
+  const gmailUser = (process.env.GMAIL_USER || recipientEmail).trim()
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.trim().replace(/\s+/g, '')
 
   const { html, text } = buildEmailTemplate({
     name,
@@ -339,7 +305,53 @@ export async function handleContactRequest(
     timestamp,
   })
 
-  // 3. Real Email Delivery via Resend
+  // 3A. Primary Delivery via Gmail SMTP (Lands directly in Gmail Primary Inbox)
+  if (gmailUser && gmailAppPassword) {
+    try {
+      const nodemailer = (await import('nodemailer')).default
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
+        auth: {
+          user: gmailUser,
+          pass: gmailAppPassword,
+        },
+      })
+
+      const safeDisplayName = name.replace(/["\\<>]/g, '').trim() || 'Portfolio Visitor'
+      const info = await transporter.sendMail({
+        from: `"${safeDisplayName} via Portfolio" <${gmailUser}>`,
+        to: recipientEmail,
+        replyTo: email,
+        subject: `Portfolio Inquiry — [${category}] — ${subject}`,
+        html,
+        text,
+      })
+
+      return {
+        status: 200,
+        body: {
+          success: true,
+          provider: 'gmail',
+          message: "Message sent successfully! I'll get back to you soon.",
+          id: info.messageId,
+        },
+      }
+    } catch (err: unknown) {
+      console.error('Failed to dispatch email via Gmail SMTP:', err)
+      if (!resendApiKey) {
+        return {
+          status: 502,
+          body: {
+            error: 'Email delivery service failed to authenticate or connect. Please email directly.',
+          },
+        }
+      }
+    }
+  }
+
+  // 3B. Fallback / Custom Domain Delivery via Resend
   if (resendApiKey) {
     try {
       const response = await fetch('https://api.resend.com/emails', {
@@ -401,7 +413,7 @@ export async function handleContactRequest(
   const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1'
 
   if (isProduction) {
-    console.error('CRITICAL: RESEND_API_KEY environment variable is not configured in production.')
+    console.error('CRITICAL: Neither GMAIL_APP_PASSWORD nor RESEND_API_KEY is configured in production.')
     return {
       status: 503,
       body: {
@@ -412,14 +424,14 @@ export async function handleContactRequest(
 
   // Local development simulated response with clear status
   console.log(`[Local Dev] Contact form received submission from ${name} <${email}>: "${subject}".`)
-  console.log(`[Local Dev] Note: RESEND_API_KEY is not set in .env. Live email delivery to ${recipientEmail} is pending configuration.`)
+  console.log(`[Local Dev] Note: GMAIL_APP_PASSWORD and RESEND_API_KEY are not set in .env. Live email delivery to ${recipientEmail} is pending configuration.`)
 
   return {
     status: 200,
     body: {
       success: true,
       simulated: true,
-      message: "Message received in local dev mode! (Add RESEND_API_KEY to your .env to deliver real emails to chauhansanjeet887@gmail.com).",
+      message: "Message received in local dev mode! (Add GMAIL_APP_PASSWORD or RESEND_API_KEY to your .env to deliver real emails).",
     },
   }
 }

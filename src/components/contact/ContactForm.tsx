@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Users2,
 } from 'lucide-react'
-import { ALLOWED_CATEGORIES, InquiryCategory } from '../../server/contactHandler'
+import { ALLOWED_CATEGORIES, InquiryCategory } from '../../config/contact'
 
 interface ContactFormProps {
   recipientEmail: string
