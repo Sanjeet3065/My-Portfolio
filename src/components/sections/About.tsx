@@ -306,127 +306,194 @@ export function About() {
                           </p>
                         </div>
 
-                        {/* 2x2 Frosted Accent Micro-Cards */}
+                        {/* 2x2 Glowing Pillar Cards (Clean Top Accent Hairline + Icon Pedestal) */}
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-                          <div className="rounded-xl border border-white/[0.06] border-l-2 border-l-ember/75 bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.05]">
-                            <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-sm">
-                              Java &amp; DSA
-                            </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                              Trees, Graphs, DP &amp; Big-O optimization.
-                            </p>
+                          <div className="group/card relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-ember/35 hover:bg-white/[0.045]">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-ember/70 via-ember/20 to-transparent"
+                            />
+                            <div className="flex items-start gap-3">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-ember/30 bg-ember/10 text-ember transition-transform duration-300 group-hover/card:scale-105">
+                                <Braces className="h-3.5 w-3.5" />
+                              </span>
+                              <div className="min-w-0">
+                                <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-[13px]">
+                                  Java &amp; DSA
+                                </h4>
+                                <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                                  Trees, Graphs, DP &amp; Big-O optimization.
+                                </p>
+                              </div>
+                            </div>
                           </div>
 
-                          <div className="rounded-xl border border-white/[0.06] border-l-2 border-l-signal/75 bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.05]">
-                            <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-sm">
-                              Full-Stack MERN
-                            </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                              React SPAs, Node/Express APIs &amp; MongoDB.
-                            </p>
+                          <div className="group/card relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-signal/35 hover:bg-white/[0.045]">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-signal/70 via-signal/20 to-transparent"
+                            />
+                            <div className="flex items-start gap-3">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-signal/30 bg-signal/10 text-signal transition-transform duration-300 group-hover/card:scale-105">
+                                <Layers className="h-3.5 w-3.5" />
+                              </span>
+                              <div className="min-w-0">
+                                <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-[13px]">
+                                  Full-Stack MERN
+                                </h4>
+                                <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                                  React SPAs, Node/Express APIs &amp; MongoDB.
+                                </p>
+                              </div>
+                            </div>
                           </div>
 
-                          <div className="rounded-xl border border-white/[0.06] border-l-2 border-l-accent/75 bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.05]">
-                            <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-sm">
-                              Systems &amp; Cloud
-                            </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                              DBMS, SQL, Operating Systems &amp; AWS.
-                            </p>
+                          <div className="group/card relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-accent/35 hover:bg-white/[0.045]">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent/70 via-accent/20 to-transparent"
+                            />
+                            <div className="flex items-start gap-3">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent transition-transform duration-300 group-hover/card:scale-105">
+                                <Cpu className="h-3.5 w-3.5" />
+                              </span>
+                              <div className="min-w-0">
+                                <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-[13px]">
+                                  Systems &amp; Cloud
+                                </h4>
+                                <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                                  DBMS, SQL, Operating Systems &amp; AWS.
+                                </p>
+                              </div>
+                            </div>
                           </div>
 
-                          <div className="rounded-xl border border-white/[0.06] border-l-2 border-l-emerald-400/75 bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.05]">
-                            <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-sm">
-                              Competitive Wins
-                            </h4>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                              1st at Algo Arena &amp; 2nd at CodeX.
-                            </p>
+                          <div className="group/card relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition-all duration-300 hover:border-emerald-400/35 hover:bg-white/[0.045]">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-emerald-400/70 via-emerald-400/20 to-transparent"
+                            />
+                            <div className="flex items-start gap-3">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-emerald-400 transition-transform duration-300 group-hover/card:scale-105">
+                                <Trophy className="h-3.5 w-3.5" />
+                              </span>
+                              <div className="min-w-0">
+                                <h4 className="font-display text-xs font-semibold tracking-tight text-paper sm:text-[13px]">
+                                  Competitive Wins
+                                </h4>
+                                <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                                  1st at Algo Arena &amp; 2nd at CodeX.
+                                </p>
+                              </div>
+                            </div>
                           </div>
                         </div>
 
-                        {/* Frosted Core Stack Pills */}
+                        {/* Frosted Core Stack Chips */}
                         <div>
-                          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
-                            Core Stack
-                          </p>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+                              Core Stack
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => goToSection('skills')}
+                              className="group inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ember"
+                            >
+                              <span>Full Stack</span>
+                              <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </button>
+                          </div>
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-paper/85">
                             {[
-                              'Java 17',
-                              'DSA',
-                              'React.js',
-                              'Node.js',
-                              'Express',
-                              'MongoDB',
-                              'TypeScript',
-                              'Tailwind CSS',
-                              'SQL & AWS',
+                              { name: 'Java 17', dot: 'bg-ember/90' },
+                              { name: 'DSA', dot: 'bg-ember/90' },
+                              { name: 'React.js', dot: 'bg-signal/90' },
+                              { name: 'Node.js', dot: 'bg-emerald-400/90' },
+                              { name: 'Express', dot: 'bg-paper/60' },
+                              { name: 'MongoDB', dot: 'bg-emerald-400/90' },
+                              { name: 'TypeScript', dot: 'bg-signal/90' },
+                              { name: 'Tailwind CSS', dot: 'bg-signal/90' },
+                              { name: 'SQL & AWS', dot: 'bg-accent/90' },
                             ].map((tech) => (
                               <span
-                                key={tech}
-                                className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.05] bg-white/[0.03] px-2.5 py-1 transition-colors hover:border-ember/35 hover:bg-white/[0.06] hover:text-paper"
+                                key={tech.name}
+                                className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-ink/60 px-2.5 py-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.18] hover:bg-white/[0.06] hover:text-paper"
                               >
-                                <span className="h-1 w-1 rounded-full bg-ember/80" />
-                                <span>{tech}</span>
+                                <span className={`h-1 w-1 rounded-full ${tech.dot}`} />
+                                <span>{tech.name}</span>
                               </span>
                             ))}
                           </div>
                         </div>
                       </div>
 
-                      {/* Upgraded Metric Tiles & Footer */}
+                      {/* Recessed Unified Telemetry Strip + Footer */}
                       <div className="space-y-3.5 pt-1">
-                        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                        <div className="grid grid-cols-1 divide-y divide-white/[0.07] overflow-hidden rounded-xl border border-white/[0.08] bg-ink/65 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                           <a
                             href={siteConfig.leetcode}
                             target="_blank"
                             rel="noreferrer noopener"
                             title={`Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`}
-                            className="group rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 py-3 text-center transition-all duration-300 hover:border-ember/40 hover:bg-white/[0.06]"
+                            className="group relative flex flex-col justify-between px-4 py-3.5 transition-colors hover:bg-white/[0.03]"
                           >
-                            <span className="inline-flex items-center justify-center gap-1.5 font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
-                              {leetcode.isLive && (
-                                <span
-                                  aria-hidden="true"
-                                  className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
-                                />
-                              )}
-                              <span>LeetCode</span>
-                            </span>
-                            <span className="mt-0.5 block font-display text-xl font-bold tabular-nums text-paper sm:text-2xl group-hover:text-ember transition-colors">
-                              {leetcode.totalSolved}
-                            </span>
-                            <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/75 sm:text-[8.5px]">
-                              Solved
-                            </span>
+                            <div className="flex items-center justify-between">
+                              <span className="inline-flex items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-ember sm:text-[9px]">
+                                {leetcode.isLive && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
+                                  />
+                                )}
+                                <span>LeetCode</span>
+                              </span>
+                              <ArrowUpRight className="h-3 w-3 text-muted/60 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember" />
+                            </div>
+                            <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                              <span className="font-display text-2xl font-bold tabular-nums text-paper transition-colors group-hover:text-ember">
+                                {leetcode.totalSolved}
+                              </span>
+                              <span className="font-mono text-[9px] tracking-wider text-muted/80 tabular-nums">
+                                <span className="text-emerald-400/90">{leetcode.easySolved}E</span>
+                                {' · '}
+                                <span className="text-amber-400/90">{leetcode.mediumSolved}M</span>
+                                {' · '}
+                                <span className="text-ember/90">{leetcode.hardSolved}H</span>
+                              </span>
+                            </div>
                           </a>
 
-                          <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 py-3 text-center">
-                            <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
-                              CGPA
+                          <div className="flex flex-col justify-between px-4 py-3.5">
+                            <span className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted sm:text-[9px]">
+                              CGPA · SRMU
                             </span>
-                            <span className="mt-0.5 block font-display text-xl font-bold text-ember sm:text-2xl">
-                              {siteConfig.cgpa}
-                            </span>
-                            <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/75 sm:text-[8.5px]">
-                              SRMU
-                            </span>
+                            <div className="mt-1.5 flex items-baseline gap-1.5">
+                              <span className="font-display text-2xl font-bold text-ember">
+                                {siteConfig.cgpa}
+                              </span>
+                              <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted/75">
+                                / 10
+                              </span>
+                            </div>
                           </div>
 
-                          <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 py-3 text-center">
-                            <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted sm:text-[9px]">
-                              Batch
-                            </span>
-                            <span className="mt-0.5 block font-display text-lg font-bold text-paper sm:text-xl lg:text-2xl">
-                              {siteConfig.batch}
-                            </span>
-                            <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/75 sm:text-[8.5px]">
+                          <div className="flex flex-col justify-between px-4 py-3.5">
+                            <span className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted sm:text-[9px]">
                               B.Tech CSE
                             </span>
+                            <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                              <span className="font-display text-xl font-bold text-paper sm:text-[1.35rem]">
+                                {siteConfig.batch}
+                              </span>
+                              <span className="font-mono text-[8.5px] uppercase tracking-wider text-signal/90">
+                                {siteConfig.academicYear}
+                              </span>
+                            </div>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-mono">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5 text-xs font-mono">
                           <div className="flex items-center gap-2 text-muted">
                             <MapPin className="h-3.5 w-3.5 text-ember shrink-0" />
                             <span>{siteConfig.location}</span>
