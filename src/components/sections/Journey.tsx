@@ -37,53 +37,68 @@ const MILESTONE_ICONS: Record<MilestoneIconKey, typeof GraduationCap> = {
 const ACCENT_STYLES: Record<
   Milestone['accent'],
   {
-    iconBox: string
+    rimDefault: string
+    rimActive: string
+    cornerGlow: string
+    iconShell: string
     iconColor: string
     phaseText: string
-    topHairline: string
+    outcomeBar: string
+    ctaText: string
     nodeBorder: string
     nodeCore: string
-    activeCard: string
     numeralActive: string
     connectorLeft: string
     connectorRight: string
   }
 > = {
   ember: {
-    iconBox: 'border-ember/25 bg-ember/[0.08]',
+    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-ember/45 hover:via-ember/15',
+    rimActive: 'from-ember/55 via-ember/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(255,59,78,0.55)]',
+    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(255,59,78,0.14),transparent_62%)]',
+    iconShell:
+      'border-ember/30 bg-gradient-to-br from-ember/20 via-ember/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(255,59,78,0.55)]',
     iconColor: 'text-ember',
     phaseText: 'text-ember',
-    topHairline: 'via-ember/60',
+    outcomeBar: 'border-ember/60',
+    ctaText: 'text-paper/85 hover:text-ember',
     nodeBorder: 'border-ember/75',
     nodeCore: 'bg-ember shadow-[0_0_10px_rgba(255,59,78,0.95)]',
-    activeCard: 'border-ember/35 bg-surface/70 shadow-[0_14px_40px_-24px_rgba(255,59,78,0.5)]',
     numeralActive: 'text-ember/25',
-    connectorLeft: 'from-ember/45 to-transparent',
-    connectorRight: 'from-transparent to-ember/45',
+    connectorLeft: 'from-ember/50 to-transparent',
+    connectorRight: 'from-transparent to-ember/50',
   },
   signal: {
-    iconBox: 'border-signal/25 bg-signal/[0.08]',
+    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-signal/45 hover:via-signal/15',
+    rimActive: 'from-signal/55 via-signal/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(56,189,248,0.45)]',
+    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(56,189,248,0.13),transparent_62%)]',
+    iconShell:
+      'border-signal/30 bg-gradient-to-br from-signal/20 via-signal/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(56,189,248,0.45)]',
     iconColor: 'text-signal',
     phaseText: 'text-signal',
-    topHairline: 'via-signal/60',
+    outcomeBar: 'border-signal/60',
+    ctaText: 'text-paper/85 hover:text-signal',
     nodeBorder: 'border-signal/75',
     nodeCore: 'bg-signal shadow-[0_0_10px_rgba(56,189,248,0.9)]',
-    activeCard: 'border-signal/35 bg-surface/70 shadow-[0_14px_40px_-24px_rgba(56,189,248,0.4)]',
     numeralActive: 'text-signal/25',
-    connectorLeft: 'from-signal/45 to-transparent',
-    connectorRight: 'from-transparent to-signal/45',
+    connectorLeft: 'from-signal/50 to-transparent',
+    connectorRight: 'from-transparent to-signal/50',
   },
   accent: {
-    iconBox: 'border-accent/25 bg-accent/[0.08]',
+    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-accent/45 hover:via-accent/15',
+    rimActive: 'from-accent/55 via-accent/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(139,92,246,0.48)]',
+    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(139,92,246,0.14),transparent_62%)]',
+    iconShell:
+      'border-accent/30 bg-gradient-to-br from-accent/20 via-accent/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(139,92,246,0.5)]',
     iconColor: 'text-accent',
     phaseText: 'text-accent',
-    topHairline: 'via-accent/60',
+    outcomeBar: 'border-accent/60',
+    ctaText: 'text-paper/85 hover:text-accent',
     nodeBorder: 'border-accent/75',
     nodeCore: 'bg-accent shadow-[0_0_10px_rgba(139,92,246,0.9)]',
-    activeCard: 'border-accent/35 bg-surface/70 shadow-[0_14px_40px_-24px_rgba(139,92,246,0.45)]',
     numeralActive: 'text-accent/25',
-    connectorLeft: 'from-accent/45 to-transparent',
-    connectorRight: 'from-transparent to-accent/45',
+    connectorLeft: 'from-accent/50 to-transparent',
+    connectorRight: 'from-transparent to-accent/50',
   },
 }
 
@@ -236,16 +251,15 @@ export function Journey() {
           </div>
         </Reveal>
 
-        {/* Compact Alternating Center-Spine Vertical Timeline */}
+        {/* Alternating Center-Spine Vertical Timeline */}
         <div ref={listRef} className="relative mx-auto mt-10 max-w-6xl sm:mt-14 lg:mt-16">
-          {/* Spine Track (left on mobile/tablet, center on lg+) */}
           <div className="absolute bottom-2 left-[7px] top-2 w-px bg-line/10 lg:left-1/2 lg:-translate-x-1/2" />
           <div
             ref={lineRef}
             className="timeline-progress absolute bottom-2 left-[7px] top-2 w-px lg:left-1/2 lg:-translate-x-1/2"
           />
 
-          <div className="space-y-5 sm:space-y-6 lg:space-y-4">
+          <div className="space-y-5 sm:space-y-6 lg:space-y-5">
             {timeline.map((milestone, index) => {
               const Icon = MILESTONE_ICONS[milestone.icon]
               const accent = ACCENT_STYLES[milestone.accent]
@@ -262,7 +276,7 @@ export function Journey() {
                   data-milestone
                   className="group relative grid items-center pl-7 sm:pl-10 lg:grid-cols-[1fr_56px_1fr] lg:pl-0"
                 >
-                  {/* Desktop Opposite-Side Sculptural Watermark (Left when card is on right) */}
+                  {/* Desktop Opposite-Side Sculptural Watermark */}
                   <div
                     className={`hidden lg:flex lg:items-center lg:gap-4 ${
                       isRight
@@ -282,7 +296,7 @@ export function Journey() {
                     <div className={isRight ? 'text-right' : 'text-left'}>
                       <span
                         className={`block font-display text-4xl font-bold leading-none tracking-tighter transition-colors duration-500 ${
-                          isActive ? accent.numeralActive : 'text-paper/[0.06] group-hover:text-paper/[0.14]'
+                          isActive ? accent.numeralActive : 'text-paper/[0.06] group-hover:text-paper/[0.15]'
                         }`}
                       >
                         {phaseNumber}
@@ -305,7 +319,7 @@ export function Journey() {
                     )}
                   </div>
 
-                  {/* Timeline Node (Left on mobile/tablet, centered in middle column on lg+) */}
+                  {/* Timeline Node */}
                   <div className="absolute left-0 top-6 flex h-4 w-4 items-center justify-center lg:static lg:col-start-2 lg:row-start-1 lg:mx-auto lg:h-5 lg:w-5">
                     <span
                       className={`absolute h-5 w-5 rounded-full transition-opacity duration-500 ${
@@ -325,93 +339,104 @@ export function Journey() {
                     </span>
                   </div>
 
-                  {/* Compact Milestone Card (Alternating Left/Right on lg+) */}
-                  <article
-                    onMouseMove={handleCardPointerMove}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    className={`skill-tile relative overflow-hidden rounded-xl border bg-surface/45 p-4 backdrop-blur-md transition-all duration-500 hover:bg-surface/75 sm:p-5 ${
+                  {/* Gradient-Rim Layered Editorial Box */}
+                  <div
+                    className={`rounded-2xl bg-gradient-to-br p-px transition-all duration-500 ${
                       isRight ? 'lg:col-start-3 lg:row-start-1' : 'lg:col-start-1 lg:row-start-1'
-                    } ${isActive ? accent.activeCard : 'border-line/10 hover:border-line/25'}`}
+                    } ${isActive ? accent.rimActive : accent.rimDefault}`}
                   >
-                    {/* Top Hairline */}
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${accent.topHairline} to-transparent transition-opacity duration-500 ${
-                        isActive ? 'opacity-100' : 'opacity-30 group-hover:opacity-85'
-                      }`}
-                    />
-
-                    {/* Card Header Row */}
-                    <div className="relative flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-105 ${accent.iconBox}`}
-                        >
-                          <Icon className={`h-3.5 w-3.5 ${accent.iconColor}`} />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.14em]">
-                            <span className={accent.phaseText}>{milestone.phase}</span>
-                            <span className="text-muted/65 lg:hidden">· {milestone.era}</span>
-                          </div>
-                          <h3 className="mt-0.5 font-display text-base font-semibold leading-snug tracking-tight text-paper sm:text-lg">
-                            {milestone.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] ${
-                          isCurrentChapter
-                            ? 'border-ember/35 bg-ember/10 text-ember'
-                            : 'border-line/12 bg-ink/55 text-paper/75'
+                    <article
+                      onMouseMove={handleCardPointerMove}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className="skill-tile relative overflow-hidden rounded-[15px] bg-[#0b0d13]/95 p-5 backdrop-blur-xl transition-transform duration-500 sm:p-6"
+                    >
+                      {/* Ambient Radial Corner Sheen */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${accent.cornerGlow} ${
+                          isActive ? 'opacity-100' : 'opacity-45 group-hover:opacity-100'
                         }`}
+                      />
+
+                      {/* Faint Sculptural Corner Index */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-1 -top-2 select-none font-display text-6xl font-bold leading-none tracking-tighter text-white/[0.025] transition-colors duration-500 group-hover:text-white/[0.05]"
                       >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            isCurrentChapter ? 'pulse-ember bg-ember' : 'bg-emerald-400'
-                          }`}
-                        />
-                        {isCurrentChapter ? 'Active' : phaseNumber}
+                        {phaseNumber}
                       </span>
-                    </div>
 
-                    {/* Compact Narrative */}
-                    <p className="relative mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
-                      {milestone.description}
-                    </p>
-
-                    {/* Compact Proof Strip */}
-                    <div className="relative mt-3 flex items-start gap-2 rounded-lg border border-line/10 bg-ink/55 px-2.5 py-1.5 font-mono text-[9.5px] leading-snug text-paper/90">
-                      <CheckCircle2 className={`mt-0.5 h-3 w-3 shrink-0 ${accent.iconColor}`} />
-                      <span>{formattedOutcome}</span>
-                    </div>
-
-                    {/* Tags & Section Action */}
-                    <div className="relative mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/10 pt-2.5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {milestone.tags.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-line/10 bg-ink/35 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-muted transition-colors group-hover:border-line/20 group-hover:text-paper/85"
+                      {/* Header Row */}
+                      <div className="relative flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${accent.iconShell}`}
                           >
-                            {tag}
+                            <Icon className={`h-4 w-4 ${accent.iconColor}`} />
+                          </div>
+
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em]">
+                              <span className={accent.phaseText}>{milestone.phase}</span>
+                              <span className="text-muted/65 lg:hidden">· {milestone.era}</span>
+                            </div>
+                            <h3 className="mt-0.5 font-display text-lg font-semibold leading-snug tracking-tight text-paper sm:text-[1.22rem]">
+                              {milestone.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <span className="inline-flex shrink-0 items-center gap-1.5 pt-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              isCurrentChapter ? 'pulse-ember bg-ember' : 'bg-emerald-400/90'
+                            }`}
+                          />
+                          <span className={isCurrentChapter ? 'text-ember' : 'text-paper/70'}>
+                            {isCurrentChapter ? 'Active' : phaseNumber}
                           </span>
-                        ))}
+                        </span>
                       </div>
 
-                      {milestone.action && (
-                        <button
-                          type="button"
-                          onClick={() => goToSection(milestone.action!.sectionId)}
-                          className="group/btn inline-flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ember"
-                        >
-                          <span>{milestone.action.label}</span>
-                          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-                        </button>
-                      )}
-                    </div>
-                  </article>
+                      {/* Narrative Copy */}
+                      <p className="relative mt-3.5 text-[13px] leading-relaxed text-paper/75 sm:text-sm">
+                        {milestone.description}
+                      </p>
+
+                      {/* Box-Free Accent Callout Strip (Replaces Clunky Inner Border Box) */}
+                      <div
+                        className={`relative mt-4 flex items-center gap-2 border-l-2 py-0.5 pl-3 font-mono text-[10.5px] leading-snug text-paper/90 ${accent.outcomeBar}`}
+                      >
+                        <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 ${accent.iconColor}`} />
+                        <span>{formattedOutcome}</span>
+                      </div>
+
+                      {/* Footer Meta & Interactive Action */}
+                      <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-white/[0.08] before:via-white/[0.04] before:to-transparent">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {milestone.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md bg-white/[0.04] px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.11em] text-muted/90 transition-colors duration-200 group-hover:bg-white/[0.07] group-hover:text-paper/90"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        {milestone.action && (
+                          <button
+                            type="button"
+                            onClick={() => goToSection(milestone.action!.sectionId)}
+                            className={`group/btn inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] transition-colors ${accent.ctaText}`}
+                          >
+                            <span>{milestone.action.label}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  </div>
                 </div>
               )
             })}
