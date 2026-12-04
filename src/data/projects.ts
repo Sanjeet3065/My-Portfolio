@@ -179,3 +179,45 @@ export const projects: Project[] = [
     artwork: 'weather',
   },
 ]
+
+export interface ProjectMediaPresentation {
+  isShowcaseBanner: boolean
+  aspectClass: string
+  bgClass: string
+  fitClass: string
+  disableZoom: boolean
+  overlayOpacityClass: string
+}
+
+const DEFAULT_MEDIA_PRESENTATION: ProjectMediaPresentation = {
+  isShowcaseBanner: false,
+  aspectClass: 'aspect-[16/10]',
+  bgClass: 'bg-surface',
+  fitClass: 'object-cover',
+  disableZoom: false,
+  overlayOpacityClass: 'opacity-60',
+}
+
+const SHOWCASE_MEDIA_PRESENTATIONS: Record<string, ProjectMediaPresentation> = {
+  'weather-application': {
+    isShowcaseBanner: true,
+    aspectClass: 'aspect-[16/9]',
+    bgClass: 'bg-[#061626]',
+    fitClass: 'object-contain',
+    disableZoom: false,
+    overlayOpacityClass: 'opacity-60',
+  },
+  connectly: {
+    isShowcaseBanner: true,
+    aspectClass: 'aspect-[16/9]',
+    bgClass: 'bg-[#01090c]',
+    fitClass: 'object-contain',
+    disableZoom: true,
+    overlayOpacityClass: 'opacity-25',
+  },
+}
+
+/** Returns layout, backdrop, and zoom settings so full-bleed showcase graphics fit without cropping. */
+export function getProjectMediaPresentation(slug: string): ProjectMediaPresentation {
+  return SHOWCASE_MEDIA_PRESENTATIONS[slug] ?? DEFAULT_MEDIA_PRESENTATION
+}

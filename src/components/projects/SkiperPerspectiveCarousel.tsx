@@ -16,6 +16,7 @@ import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 
 import type { Project } from '../../types'
+import { getProjectMediaPresentation } from '../../data/projects'
 import { ProjectArtwork } from './ProjectArtwork'
 
 interface SkiperPerspectiveCarouselProps {
@@ -120,6 +121,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
           {projects.map((project, index) => {
             const isActive = index === activeIndex
             const targetUrl = project.live ?? project.github
+            const media = getProjectMediaPresentation(project.slug)
 
             return (
               <SwiperSlide
@@ -136,9 +138,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                 >
                   {/* 16:9 Media Preview */}
                   <div
-                    className={`relative aspect-[16/9] w-full overflow-hidden ${
-                      project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
-                    }`}
+                    className={`relative aspect-[16/9] w-full overflow-hidden ${media.bgClass}`}
                   >
                     {project.image ? (
                       <picture className="block h-full w-full">
@@ -149,9 +149,9 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                         <img
                           src={project.image}
                           alt={project.imageAlt ?? `${project.title} project preview`}
-                          className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03] ${
-                            project.slug === 'weather-application' ? 'object-contain' : 'object-cover'
-                          }`}
+                          className={`h-full w-full transition-transform duration-700 ease-editorial ${
+                            media.disableZoom ? '' : 'group-hover:scale-[1.03] '
+                          }${media.fitClass}`}
                           loading="lazy"
                           decoding="async"
                         />
@@ -165,10 +165,18 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                       />
                     )}
 
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-55" />
+                    <div
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent ${media.overlayOpacityClass}`}
+                    />
 
                     {/* Top Floating Badges */}
-                    <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-center justify-between sm:inset-x-3.5 sm:top-3.5">
+                    <div
+                      className={`pointer-events-none absolute z-10 flex ${
+                        media.isShowcaseBanner
+                          ? 'right-3 top-3 flex-col items-end gap-1 sm:right-3.5 sm:top-3.5'
+                          : 'inset-x-3 top-3 items-center justify-between sm:inset-x-3.5 sm:top-3.5'
+                      }`}
+                    >
                       <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-paper/90 backdrop-blur-md">
                         {project.number}
                       </span>

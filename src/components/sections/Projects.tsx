@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, Github, Globe } from 'lucide-react'
-import { projects } from '../../data/projects'
+import { getProjectMediaPresentation, projects } from '../../data/projects'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectArtwork } from '../projects/ProjectArtwork'
 import { Reveal } from '../ui/Reveal'
@@ -62,7 +62,10 @@ export function Projects() {
         />
 
         <div className="mt-12 border-t border-line/10 sm:mt-16 lg:mt-24">
-          {featuredProjects.map((project, index) => (
+          {featuredProjects.map((project, index) => {
+            const media = getProjectMediaPresentation(project.slug)
+
+            return (
             <article key={project.slug} className="border-b border-line/10 py-10 sm:py-14 lg:py-20">
               <Reveal>
                 <div
@@ -78,8 +81,11 @@ export function Projects() {
                       index % 2 === 1 ? 'lg:order-2' : ''
                     } ${project.slug === 'krishi-suraksha' ? 'lg:max-w-[90%] lg:mx-auto' : ''}`}
                   >
-                    <div className={`overflow-hidden ${project.slug === 'weather-application' ? 'aspect-[16/9] bg-[#061626]' : 'aspect-[16/10]'}`}>
-                      <div data-project-media className="h-full w-full will-change-transform">
+                    <div className={`overflow-hidden ${media.aspectClass} ${media.isShowcaseBanner ? media.bgClass : ''}`}>
+                      <div
+                        data-project-media={media.disableZoom ? undefined : ''}
+                        className="h-full w-full will-change-transform"
+                      >
                         {project.image ? (
                           <picture>
                             <source
@@ -89,9 +95,9 @@ export function Projects() {
                             <img
                               src={project.image}
                               alt={project.imageAlt ?? `${project.title} project preview`}
-                              className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.035] ${
-                                project.slug === 'weather-application' ? 'object-contain' : 'object-cover'
-                              }`}
+                              className={`h-full w-full transition-transform duration-700 ease-editorial ${
+                                media.disableZoom ? '' : 'group-hover:scale-[1.035] '
+                              }${media.fitClass}`}
                               loading={index === 0 ? 'eager' : 'lazy'}
                               decoding="async"
                             />
@@ -106,8 +112,10 @@ export function Projects() {
                         )}
                       </div>
                     </div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-60" />
-                    {project.slug === 'weather-application' ? (
+                    <div
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent ${media.overlayOpacityClass}`}
+                    />
+                    {media.isShowcaseBanner ? (
                       <div className="absolute right-3 top-3 sm:right-5 sm:top-5 z-10 flex flex-col items-end gap-1.5 pointer-events-none">
                         <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-paper/85 backdrop-blur-md sm:px-3 sm:py-1 sm:text-[8.5px] sm:tracking-[0.16em]">
                           Project / {project.number}
@@ -216,7 +224,8 @@ export function Projects() {
                 </div>
               </Reveal>
             </article>
-          ))}
+            )
+          })}
         </div>
 
         {/* View All Projects Button */}

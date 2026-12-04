@@ -9,7 +9,7 @@ import {
   LayoutGrid,
   Sparkles,
 } from 'lucide-react'
-import { projects } from '../data/projects'
+import { getProjectMediaPresentation, projects } from '../data/projects'
 import { siteConfig } from '../config/site'
 import { scrollToTop } from '../lib/scroll'
 import { ProjectArtwork } from '../components/projects/ProjectArtwork'
@@ -231,6 +231,7 @@ export default function AllProjects() {
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => {
               const primaryUrl = project.live ?? project.github
+              const media = getProjectMediaPresentation(project.slug)
               const mediaBody = (
                 <>
                   {project.image ? (
@@ -242,9 +243,9 @@ export default function AllProjects() {
                       <img
                         src={project.image}
                         alt={project.imageAlt ?? `${project.title} project preview`}
-                        className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03] ${
-                          project.slug === 'weather-application' ? 'object-contain' : 'object-cover'
-                        }`}
+                        className={`h-full w-full transition-transform duration-700 ease-editorial ${
+                          media.disableZoom ? '' : 'group-hover:scale-[1.03] '
+                        }${media.fitClass}`}
                         loading="lazy"
                         decoding="async"
                       />
@@ -257,8 +258,16 @@ export default function AllProjects() {
                       className="transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
                     />
                   )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-50" />
-                  <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
+                  <div
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent ${media.overlayOpacityClass}`}
+                  />
+                  <div
+                    className={`pointer-events-none absolute flex ${
+                      media.isShowcaseBanner
+                        ? 'right-3 top-3 flex-col items-end gap-1'
+                        : 'inset-x-3 top-3 items-center justify-between'
+                    }`}
+                  >
                     <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-paper/90 backdrop-blur-md">
                       {project.number}
                     </span>
@@ -291,7 +300,7 @@ export default function AllProjects() {
                         rel="noreferrer noopener"
                         aria-label={`${project.title} preview`}
                         className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-line/15 transition-all duration-500 group-hover:border-ember/45 group-hover:shadow-[0_14px_40px_-16px_rgba(255,59,78,0.4)] ${
-                          project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
+                          media.bgClass
                         }`}
                       >
                         {mediaBody}
@@ -299,7 +308,7 @@ export default function AllProjects() {
                     ) : (
                       <div
                         className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-line/15 transition-all duration-500 group-hover:border-line/30 ${
-                          project.slug === 'weather-application' ? 'bg-[#061626]' : 'bg-surface'
+                          media.bgClass
                         }`}
                       >
                         {mediaBody}
