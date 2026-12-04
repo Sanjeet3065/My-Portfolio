@@ -149,9 +149,7 @@ export function SkiperPerspectiveCarousel({ projects }: SkiperPerspectiveCarouse
                         <img
                           src={project.image}
                           alt={project.imageAlt ?? `${project.title} project preview`}
-                          className={`h-full w-full transition-transform duration-700 ease-editorial ${
-                            media.disableZoom ? '' : 'group-hover:scale-[1.03] '
-                          }${media.fitClass}`}
+                          className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03] ${media.fitClass}`}
                           loading="lazy"
                           decoding="async"
                         />

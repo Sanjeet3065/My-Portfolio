@@ -185,7 +185,8 @@ export interface ProjectMediaPresentation {
   aspectClass: string
   bgClass: string
   fitClass: string
-  disableZoom: boolean
+  scrollStartDesktop: number
+  scrollStartMobile: number
   overlayOpacityClass: string
 }
 
@@ -194,7 +195,8 @@ const DEFAULT_MEDIA_PRESENTATION: ProjectMediaPresentation = {
   aspectClass: 'aspect-[16/10]',
   bgClass: 'bg-surface',
   fitClass: 'object-cover',
-  disableZoom: false,
+  scrollStartDesktop: 1.12,
+  scrollStartMobile: 1.05,
   overlayOpacityClass: 'opacity-60',
 }
 
@@ -204,7 +206,8 @@ const SHOWCASE_MEDIA_PRESENTATIONS: Record<string, ProjectMediaPresentation> = {
     aspectClass: 'aspect-[16/9]',
     bgClass: 'bg-[#061626]',
     fitClass: 'object-contain',
-    disableZoom: false,
+    scrollStartDesktop: 1.12,
+    scrollStartMobile: 1.05,
     overlayOpacityClass: 'opacity-60',
   },
   connectly: {
@@ -212,7 +215,8 @@ const SHOWCASE_MEDIA_PRESENTATIONS: Record<string, ProjectMediaPresentation> = {
     aspectClass: 'aspect-[16/9]',
     bgClass: 'bg-[#01090c]',
     fitClass: 'object-contain',
-    disableZoom: true,
+    scrollStartDesktop: 1.08,
+    scrollStartMobile: 1.04,
     overlayOpacityClass: 'opacity-25',
   },
 }

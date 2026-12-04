@@ -22,9 +22,15 @@ export function Projects() {
 
     const context = gsap.context(() => {
       const isMobile = window.innerWidth < 768
-      const startScale = isMobile ? 1.05 : 1.12
+      const defaultStartScale = isMobile ? 1.05 : 1.12
       const media = gsap.utils.toArray<HTMLElement>('[data-project-media]')
       media.forEach((element) => {
+        const rawStart = isMobile
+          ? element.dataset.scrollStartMobile
+          : element.dataset.scrollStartDesktop
+        const parsed = rawStart ? Number(rawStart) : NaN
+        const startScale = Number.isFinite(parsed) ? parsed : defaultStartScale
+
         gsap.fromTo(
           element,
           { scale: startScale },
@@ -83,7 +89,9 @@ export function Projects() {
                   >
                     <div className={`overflow-hidden ${media.aspectClass} ${media.isShowcaseBanner ? media.bgClass : ''}`}>
                       <div
-                        data-project-media={media.disableZoom ? undefined : ''}
+                        data-project-media
+                        data-scroll-start-desktop={media.scrollStartDesktop}
+                        data-scroll-start-mobile={media.scrollStartMobile}
                         className="h-full w-full will-change-transform"
                       >
                         {project.image ? (
@@ -95,9 +103,7 @@ export function Projects() {
                             <img
                               src={project.image}
                               alt={project.imageAlt ?? `${project.title} project preview`}
-                              className={`h-full w-full transition-transform duration-700 ease-editorial ${
-                                media.disableZoom ? '' : 'group-hover:scale-[1.035] '
-                              }${media.fitClass}`}
+                              className={`h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.035] ${media.fitClass}`}
                               loading={index === 0 ? 'eager' : 'lazy'}
                               decoding="async"
                             />
