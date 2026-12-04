@@ -40,9 +40,9 @@ export const projects: Project[] = [
     category: 'Real-Time Video & Collaboration',
     year: '2026',
     status: 'Completed',
-    tagline: 'Full-stack real-time video conferencing, screen sharing, and collaborative whiteboard platform.',
+    tagline: 'Crystal-clear video meetings, screen sharing, and real-time team collaboration.',
     summary:
-      'A multi-workspace real-time communication platform built with React 18, TypeScript, Express, Socket.IO, LiveKit WebRTC SFU, MongoDB, and a Cloudflare Worker reverse proxy — featuring multi-user video/audio, screen sharing, encrypted chat, collaborative whiteboards, and Argon2id/AES-256-GCM security.',
+      'A modern real-time video conferencing workspace built for seamless virtual meetings and team collaboration. Supports instant rooms, join-by-code access, HD audio/video for up to 60 participants via LiveKit WebRTC, screen sharing, encrypted chat, collaborative whiteboards, and meeting scheduling.',
     tech: [
       'React 18',
       'TypeScript',
@@ -57,6 +57,9 @@ export const projects: Project[] = [
     ],
     accent: 'ember',
     artwork: 'network',
+    image: '/images/projects/connectly-hero.jpg',
+    imageAlt:
+      'CONNECTLY real-time video conferencing platform showcase displaying dashboard, instant meeting rooms, and key collaboration features',
     github: 'https://github.com/Sanjeet3065/Real-Time-Communication-App',
     live: 'https://connectly-meet.vercel.app',
   },
