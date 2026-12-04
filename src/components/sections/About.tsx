@@ -47,18 +47,19 @@ export function About() {
           description="An engineering student's perspective on building software that is useful, legible and quietly considered."
         />
 
-        <div className="mt-12 grid gap-10 sm:mt-16 sm:gap-12 lg:mt-24 lg:grid-cols-[minmax(0,410px)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
-          {/* Left Column: Portrait Card */}
-          <Reveal clip className="h-full">
-            <div className="group relative mx-auto flex h-full w-full max-w-md flex-col justify-between lg:mx-0 lg:max-w-none">
+        <div className="mt-12 grid gap-6 sm:mt-16 sm:gap-8 lg:mt-20 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-stretch lg:gap-7 xl:gap-8">
+          {/* Left Column: Portrait Card Matched Height & Rounded Chrome */}
+          <Reveal clip className="h-full [&>div]:h-full min-w-0 w-full">
+            <div className="group relative mx-auto flex h-full w-full max-w-md flex-col lg:mx-0 lg:max-w-none">
               <div className="pointer-events-none absolute -inset-6 rounded-full bg-ember/[0.06] blur-3xl" />
               <div className="portrait-halo pointer-events-none absolute -inset-12" aria-hidden="true" />
-              <div className="portrait-rim pointer-events-none absolute inset-x-0 top-0 aspect-[4/5]" aria-hidden="true">
-                <div className="portrait-rim-clip">
-                  <div className="portrait-rim-beam" />
+              <div className="relative flex flex-1 flex-col">
+                <div className="portrait-rim pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true">
+                  <div className="portrait-rim-clip rounded-2xl">
+                    <div className="portrait-rim-beam" />
+                  </div>
                 </div>
-              </div>
-              <div className="portrait-frame relative aspect-[4/5] overflow-hidden border border-ember/15 bg-surface">
+                <div className="portrait-frame relative flex-1 aspect-[4/5] lg:aspect-auto lg:min-h-[540px] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0b0d13]/95 shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)]">
                 {siteConfig.profileImage ? (
                   <>
                     <div className="portrait-media absolute inset-0">
@@ -153,14 +154,20 @@ export function About() {
                       </span>
                     </div>
 
-                    <div className="pointer-events-none absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-6">
-                      <div>
-                        <p className="font-display text-lg tracking-tight text-paper">{siteConfig.name}</p>
-                        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">{siteConfig.specializations[0]}</p>
+                    <div className="pointer-events-none absolute inset-x-5 bottom-4 z-10 sm:inset-x-6 sm:bottom-5">
+                      <div className="flex items-end justify-between gap-4">
+                        <div>
+                          <p className="font-display text-lg font-semibold tracking-tight text-paper">{siteConfig.name}</p>
+                          <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">{siteConfig.specializations[0]}</p>
+                        </div>
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/50 text-white/75 backdrop-blur-md">
+                          <Plus className="h-3.5 w-3.5" />
+                        </span>
                       </div>
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-ink/40 text-white/70 backdrop-blur-md">
-                        <Plus className="h-3.5 w-3.5" />
-                      </span>
+                      <div className="mt-3 flex items-center justify-between gap-4 border-t border-white/[0.1] pt-2.5 font-mono text-[9px] uppercase tracking-[0.15em] text-white/50">
+                        <span>SRMU · {siteConfig.batch}</span>
+                        <span>B.Tech CSE</span>
+                      </div>
                     </div>
                   </>
                 ) : (
@@ -185,23 +192,26 @@ export function About() {
                         {siteConfig.academicYear}
                       </span>
                     </div>
-                    <div className="pointer-events-none absolute inset-x-6 bottom-6 flex items-end justify-between">
-                      <div>
-                        <p className="font-display text-lg tracking-tight">{siteConfig.name}</p>
-                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:text-[9px] sm:tracking-[0.18em]">{siteConfig.role}</p>
+                    <div className="pointer-events-none absolute inset-x-6 bottom-5">
+                      <div className="flex items-end justify-between">
+                        <div>
+                          <p className="font-display text-lg tracking-tight">{siteConfig.name}</p>
+                          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:text-[9px] sm:tracking-[0.18em]">{siteConfig.role}</p>
+                        </div>
+                        <Plus className="h-4 w-4 text-muted" />
                       </div>
-                      <Plus className="h-4 w-4 text-muted" />
+                      <div className="mt-3 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-2.5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
+                        <span>SRMU · {siteConfig.batch}</span>
+                        <span>B.Tech CSE</span>
+                      </div>
                     </div>
                   </>
                 )}
-                <div className="pointer-events-none absolute inset-0 border border-white/[0.03]" />
-                <div className="portrait-ring pointer-events-none absolute inset-0" aria-hidden="true">
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/[0.03]" />
+                <div className="portrait-ring pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true">
                   <div className="portrait-ring-beam" />
                 </div>
               </div>
-              <div className="relative mt-3.5 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[9px] sm:tracking-[0.16em]">
-                <span>SRMU · {siteConfig.batch}</span>
-                <span className="text-right">B.Tech CSE</span>
               </div>
             </div>
           </Reveal>
