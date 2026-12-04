@@ -38,11 +38,30 @@ export interface Moment {
   verifyUrl?: string
 }
 
+export type MilestoneIconKey =
+  | 'education'
+  | 'code'
+  | 'algorithms'
+  | 'fullstack'
+  | 'products'
+  | 'next'
+
+export interface MilestoneAction {
+  label: string
+  sectionId: 'about' | 'skills' | 'projects' | 'moments' | 'contact'
+}
+
 export interface Milestone {
   phase: string
+  era: string
   title: string
+  status: 'Completed' | 'Active Focus'
+  accent: 'ember' | 'signal' | 'accent'
+  icon: MilestoneIconKey
   description: string
+  outcome: string
   tags: string[]
+  action?: MilestoneAction
 }
 
 export interface SkillCategory {
