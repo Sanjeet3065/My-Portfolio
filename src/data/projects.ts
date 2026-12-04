@@ -150,34 +150,6 @@ export const projects: Project[] = [
     github: 'https://github.com/Sanjeet3065/The-Healthy-Path',
     live: 'https://the-healthy-path.vercel.app/',
   },
-  {
-    slug: 'collab',
-    number: '06',
-    title: 'Collab',
-    category: 'SaaS Platform',
-    year: '2025',
-    status: 'In Development',
-    tagline: 'Collaboration infrastructure for teams that build.',
-    summary:
-      'An AI-assisted developer collaboration and project management platform, designed around less coordination overhead and more shipped work.',
-    tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
-    accent: 'violet',
-    artwork: 'network',
-  },
-  {
-    slug: 'weather-forecast',
-    number: '07',
-    title: 'Weather Forecast',
-    category: 'Web Application',
-    year: '2025',
-    status: 'Completed',
-    tagline: 'The weather, without the noise.',
-    summary:
-      'A responsive weather application with location-based conditions, city search, forecasts and clear handling for invalid or unavailable locations.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Weather API', 'Geolocation API'],
-    accent: 'cyan',
-    artwork: 'weather',
-  },
 ]
 
 export interface ProjectMediaPresentation {
