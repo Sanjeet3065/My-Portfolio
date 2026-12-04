@@ -18,7 +18,7 @@ import { SkiperPerspectiveCarousel } from '../components/projects/SkiperPerspect
 type FilterId = 'all' | 'live' | 'fullstack' | 'web'
 type ViewMode = 'carousel' | 'grid'
 
-const FULLSTACK_SLUGS = new Set(['polaris', 'krishi-suraksha', 'collab'])
+const FULLSTACK_SLUGS = new Set(['polaris', 'connectly', 'krishi-suraksha', 'collab'])
 const WEB_SLUGS = new Set(['weather-application', 'the-healthy-path', 'weather-forecast'])
 
 export default function AllProjects() {
