@@ -9,14 +9,7 @@ import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { sharePortfolio } from '../../lib/share'
 import { Magnetic } from '../ui/Magnetic'
 import { SkillConstellation } from '../hero/SkillConstellation'
-
-function LeetCodeIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.216 5.216 0 0 0-3.85-1.467c-1.472 0-2.856.577-3.896 1.625l-4.343 4.388c-1.04 1.048-1.613 2.448-1.613 3.943s.573 2.895 1.613 3.943l4.343 4.373c1.04 1.048 2.424 1.625 3.896 1.625 1.472 0 2.856-.577 3.896-1.625l2.609-2.636c.514-.514.496-1.365-.039-1.901-.535-.535-1.386-.553-1.9-.038zm3.844-4.887H8.22c-.744 0-1.348-.604-1.348-1.348s.604-1.348 1.348-1.348h11.726c.744 0 1.348.604 1.348 1.348s-.604 1.348-1.348 1.348z" />
-    </svg>
-  )
-}
+import { LeetCodeIcon } from '../ui/BrandIcons'
 
 export function Hero() {
   const reduced = useReducedMotion()

@@ -289,6 +289,10 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
                 type="button"
                 onClick={() => {
                   setSubmitSuccess(false)
+                  setIsSimulated(false)
+                  setSubmitError(null)
+                  setFieldErrors({})
+                  setHoneypot('')
                   setFormData(INITIAL_FORM)
                   mountTimeRef.current = Date.now()
                 }}

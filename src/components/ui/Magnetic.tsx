@@ -12,20 +12,11 @@ export function Magnetic({ children, className = '', strength = 0.22 }: Magnetic
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
-  const rectRef = useRef<DOMRect | null>(null)
-
-  const onEnter = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduced || event.pointerType !== 'mouse') return
-    if (ref.current) {
-      rectRef.current = ref.current.getBoundingClientRect()
-    }
-  }
-
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reduced || event.pointerType !== 'mouse') return
     const element = ref.current
     if (!element) return
-    const rect = rectRef.current || element.getBoundingClientRect()
+    const rect = element.getBoundingClientRect()
     const x = event.clientX - rect.left - rect.width / 2
     const y = event.clientY - rect.top - rect.height / 2
     gsap.to(element, {
@@ -38,7 +29,6 @@ export function Magnetic({ children, className = '', strength = 0.22 }: Magnetic
   }
 
   const onLeave = () => {
-    rectRef.current = null
     if (reduced) return
     const element = ref.current
     if (!element) return
@@ -49,7 +39,6 @@ export function Magnetic({ children, className = '', strength = 0.22 }: Magnetic
     <div
       ref={ref}
       className={`inline-block ${className}`}
-      onPointerEnter={onEnter}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >

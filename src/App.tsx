@@ -51,7 +51,10 @@ export default function App() {
 
     if (location.hash) {
       const id = location.hash.replace('#', '')
-      const timer = window.setTimeout(() => scrollToSection(id), 380)
+      const timer = window.setTimeout(() => {
+        scrollToSection(id)
+        ScrollTrigger.refresh()
+      }, 380)
       return () => window.clearTimeout(timer)
     }
 

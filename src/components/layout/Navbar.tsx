@@ -22,6 +22,20 @@ function getViewportBucket(): ViewportBucket {
   return 'desktop'
 }
 
+function getPillTargetMetrics(bucket: ViewportBucket, isScrolled: boolean) {
+  const isMobile = bucket === 'mobile'
+  const isTablet = bucket === 'tablet'
+  return {
+    width: isScrolled ? (isMobile ? 'calc(100% - 20px)' : isTablet ? '90%' : '88%') : '100%',
+    maxWidth: isScrolled ? (isMobile ? '100%' : '1240px') : '100%',
+    borderRadius: isScrolled ? '9999px' : '0px',
+    marginTop: isScrolled ? (isMobile ? '10px' : '14px') : '0px',
+    height: isScrolled ? '66px' : '76px',
+    paddingLeft: isScrolled ? (isMobile ? '16px' : isTablet ? '22px' : '28px') : isMobile ? '16px' : '32px',
+    paddingRight: isScrolled ? (isMobile ? '16px' : isTablet ? '22px' : '28px') : isMobile ? '16px' : '32px',
+  }
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [viewportBucket, setViewportBucket] = useState<ViewportBucket>(getViewportBucket)
@@ -36,18 +50,15 @@ export function Navbar() {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const pendingSection = useRef<string | null>(null)
+  const wasOpenRef = useRef(false)
   const onHome = location.pathname === '/'
 
   // GSAP ScrollTrigger: Scroll-Linked Scrub Animation ending at Technology Marquee + Separate Directional Hide/Reveal
   useEffect(() => {
     if (!pillRef.current || !visibilityRef.current) return
 
-    const isMobile = viewportBucket === 'mobile'
-    const isTablet = viewportBucket === 'tablet'
-    const targetWidth = isMobile ? 'calc(100% - 20px)' : isTablet ? '90%' : '88%'
-    const targetMaxWidth = isMobile ? '100%' : '1240px'
-    const targetMarginTop = isMobile ? '10px' : '14px'
-    const targetPaddingX = isMobile ? '16px' : isTablet ? '22px' : '28px'
+    const expandedMetrics = getPillTargetMetrics(viewportBucket, false)
+    const compactMetrics = getPillTargetMetrics(viewportBucket, true)
 
     let cleanupScrollListeners: (() => void) | undefined
 
@@ -73,23 +84,9 @@ export function Navbar() {
         // Interpolate container shape & geometry
         tl.fromTo(
           pillRef.current,
+          expandedMetrics,
           {
-            width: '100%',
-            maxWidth: '100%',
-            borderRadius: '0px',
-            marginTop: '0px',
-            height: '76px',
-            paddingLeft: isMobile ? '16px' : '32px',
-            paddingRight: isMobile ? '16px' : '32px',
-          },
-          {
-            width: targetWidth,
-            maxWidth: targetMaxWidth,
-            borderRadius: '9999px',
-            marginTop: targetMarginTop,
-            height: '66px',
-            paddingLeft: targetPaddingX,
-            paddingRight: targetPaddingX,
+            ...compactMetrics,
             ease: 'none',
           },
           0
@@ -182,21 +179,40 @@ export function Navbar() {
           ScrollTrigger.removeEventListener('refresh', updateThreshold)
         }
       } else {
-        // Fallback for subpages or reduced motion preferences
-        const isScrolled = window.scrollY > 30
-        gsap.set(pillRef.current, {
-          width: isScrolled ? targetWidth : '100%',
-          maxWidth: isScrolled ? targetMaxWidth : '100%',
-          borderRadius: isScrolled ? '9999px' : '0px',
-          marginTop: isScrolled ? targetMarginTop : '0px',
-          height: isScrolled ? '66px' : '76px',
-          paddingLeft: isScrolled ? targetPaddingX : (isMobile ? '16px' : '32px'),
-          paddingRight: isScrolled ? targetPaddingX : (isMobile ? '16px' : '32px'),
-        })
-        if (glassBgRef.current) {
-          gsap.set(glassBgRef.current, {
-            opacity: isScrolled ? 1 : 0,
-          })
+        // Fallback for subpages or reduced motion preferences (tracks scroll on subpages cleanly)
+        const syncSubpagePill = (animate = false) => {
+          const isScrolled = window.scrollY > 30
+          const metrics = getPillTargetMetrics(viewportBucket, isScrolled)
+          const method = animate ? gsap.to : gsap.set
+          if (pillRef.current) {
+            method(pillRef.current, {
+              ...metrics,
+              ...(animate ? { duration: 0.35, ease: 'power3.out', overwrite: 'auto' } : {}),
+            })
+          }
+          if (glassBgRef.current) {
+            method(glassBgRef.current, {
+              opacity: isScrolled ? 1 : 0,
+              ...(animate ? { duration: 0.25, overwrite: 'auto' } : {}),
+            })
+          }
+        }
+
+        syncSubpagePill(false)
+
+        if (!reduced) {
+          let lastWasScrolled = window.scrollY > 30
+          const handleSubpageScroll = () => {
+            const nextScrolled = window.scrollY > 30
+            if (nextScrolled !== lastWasScrolled) {
+              lastWasScrolled = nextScrolled
+              syncSubpagePill(true)
+            }
+          }
+          window.addEventListener('scroll', handleSubpageScroll, { passive: true })
+          cleanupScrollListeners = () => {
+            window.removeEventListener('scroll', handleSubpageScroll)
+          }
         }
       }
     })
@@ -220,9 +236,10 @@ export function Navbar() {
     }
   }, [location.pathname, reduced, viewportBucket])
 
-  // Sync mobile menu open state
+  // Sync mobile menu open/close state and restore pill geometry cleanly on close
   useEffect(() => {
     if (open && visibilityRef.current) {
+      wasOpenRef.current = true
       gsap.to(visibilityRef.current, {
         yPercent: 0,
         opacity: 1,
@@ -232,11 +249,7 @@ export function Navbar() {
       })
       if (pillRef.current) {
         gsap.to(pillRef.current, {
-          width: '100%',
-          maxWidth: '100%',
-          borderRadius: '0px',
-          marginTop: '0px',
-          height: '76px',
+          ...getPillTargetMetrics(viewportBucket, false),
           duration: 0.25,
           ease: 'power3.out',
           overwrite: 'auto',
@@ -249,8 +262,23 @@ export function Navbar() {
           overwrite: 'auto',
         })
       }
+    } else if (!open && wasOpenRef.current && pillRef.current && glassBgRef.current) {
+      wasOpenRef.current = false
+      const scrolled = window.scrollY > 30
+      gsap.to(pillRef.current, {
+        ...getPillTargetMetrics(viewportBucket, scrolled),
+        duration: 0.25,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+      gsap.to(glassBgRef.current, {
+        opacity: scrolled ? 1 : 0,
+        duration: 0.2,
+        overwrite: 'auto',
+      })
+      ScrollTrigger.refresh()
     }
-  }, [open])
+  }, [open, viewportBucket])
 
   useEffect(() => {
     setOpen(false)

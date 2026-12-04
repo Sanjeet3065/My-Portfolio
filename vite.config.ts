@@ -46,9 +46,12 @@ export default defineConfig(({ mode }) => {
 
             if (req.url === '/api/contact' && req.method === 'POST') {
               let bodyStr = ''
+              let ended = false
               req.on('data', (chunk) => {
+                if (ended) return
                 bodyStr += chunk
                 if (bodyStr.length > 50000) {
+                  ended = true
                   res.statusCode = 413
                   res.setHeader('Content-Type', 'application/json')
                   res.end(JSON.stringify({ error: 'Payload Too Large' }))
@@ -56,6 +59,8 @@ export default defineConfig(({ mode }) => {
                 }
               })
               req.on('end', async () => {
+                if (ended) return
+                ended = true
                 try {
                   const body = JSON.parse(bodyStr || '{}')
                   const clientIp = req.socket?.remoteAddress || '127.0.0.1'
