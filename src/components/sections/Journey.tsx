@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -19,6 +19,7 @@ import { timeline } from '../../data/timeline'
 import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
+import { ACCENT_CHROME, handleSpotlightPointerMove } from '../../lib/cardChrome'
 import type { Milestone, MilestoneIconKey } from '../../types'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -37,14 +38,6 @@ const MILESTONE_ICONS: Record<MilestoneIconKey, typeof GraduationCap> = {
 const ACCENT_STYLES: Record<
   Milestone['accent'],
   {
-    rimDefault: string
-    rimActive: string
-    cornerGlow: string
-    iconShell: string
-    iconColor: string
-    phaseText: string
-    outcomeBar: string
-    ctaText: string
     nodeBorder: string
     nodeCore: string
     numeralActive: string
@@ -53,15 +46,6 @@ const ACCENT_STYLES: Record<
   }
 > = {
   ember: {
-    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-ember/45 hover:via-ember/15',
-    rimActive: 'from-ember/55 via-ember/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(255,59,78,0.55)]',
-    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(255,59,78,0.14),transparent_62%)]',
-    iconShell:
-      'border-ember/30 bg-gradient-to-br from-ember/20 via-ember/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(255,59,78,0.55)]',
-    iconColor: 'text-ember',
-    phaseText: 'text-ember',
-    outcomeBar: 'border-ember/60',
-    ctaText: 'text-paper/85 hover:text-ember',
     nodeBorder: 'border-ember/75',
     nodeCore: 'bg-ember shadow-[0_0_10px_rgba(255,59,78,0.95)]',
     numeralActive: 'text-ember/25',
@@ -69,15 +53,6 @@ const ACCENT_STYLES: Record<
     connectorRight: 'from-transparent to-ember/50',
   },
   signal: {
-    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-signal/45 hover:via-signal/15',
-    rimActive: 'from-signal/55 via-signal/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(56,189,248,0.45)]',
-    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(56,189,248,0.13),transparent_62%)]',
-    iconShell:
-      'border-signal/30 bg-gradient-to-br from-signal/20 via-signal/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(56,189,248,0.45)]',
-    iconColor: 'text-signal',
-    phaseText: 'text-signal',
-    outcomeBar: 'border-signal/60',
-    ctaText: 'text-paper/85 hover:text-signal',
     nodeBorder: 'border-signal/75',
     nodeCore: 'bg-signal shadow-[0_0_10px_rgba(56,189,248,0.9)]',
     numeralActive: 'text-signal/25',
@@ -85,15 +60,6 @@ const ACCENT_STYLES: Record<
     connectorRight: 'from-transparent to-signal/50',
   },
   accent: {
-    rimDefault: 'from-white/[0.13] via-white/[0.04] to-transparent hover:from-accent/45 hover:via-accent/15',
-    rimActive: 'from-accent/55 via-accent/20 to-white/[0.04] shadow-[0_20px_50px_-28px_rgba(139,92,246,0.48)]',
-    cornerGlow: 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(139,92,246,0.14),transparent_62%)]',
-    iconShell:
-      'border-accent/30 bg-gradient-to-br from-accent/20 via-accent/[0.08] to-transparent shadow-[0_0_20px_-6px_rgba(139,92,246,0.5)]',
-    iconColor: 'text-accent',
-    phaseText: 'text-accent',
-    outcomeBar: 'border-accent/60',
-    ctaText: 'text-paper/85 hover:text-accent',
     nodeBorder: 'border-accent/75',
     nodeCore: 'bg-accent shadow-[0_0_10px_rgba(139,92,246,0.9)]',
     numeralActive: 'text-accent/25',
@@ -163,12 +129,6 @@ export function Journey() {
 
     return () => context.revert()
   }, [reduced])
-
-  const handleCardPointerMove = (event: MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
-  }
 
   return (
     <section ref={sectionRef} id="journey" className="section-pad relative overflow-x-clip border-t border-line/10">
@@ -263,6 +223,7 @@ export function Journey() {
             {timeline.map((milestone, index) => {
               const Icon = MILESTONE_ICONS[milestone.icon]
               const accent = ACCENT_STYLES[milestone.accent]
+              const chrome = ACCENT_CHROME[milestone.accent]
               const isActive = activeIndex === index
               const isCurrentChapter = milestone.status === 'Active Focus'
               const isRight = index % 2 === 1
@@ -301,7 +262,7 @@ export function Journey() {
                       >
                         {phaseNumber}
                       </span>
-                      <span className={`mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] ${accent.phaseText}`}>
+                      <span className={`mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] ${chrome.labelText}`}>
                         {milestone.phase}
                       </span>
                       <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] text-muted/75">
@@ -343,17 +304,17 @@ export function Journey() {
                   <div
                     className={`rounded-2xl bg-gradient-to-br p-px transition-all duration-500 ${
                       isRight ? 'lg:col-start-3 lg:row-start-1' : 'lg:col-start-1 lg:row-start-1'
-                    } ${isActive ? accent.rimActive : accent.rimDefault}`}
+                    } ${isActive ? chrome.rimActive : chrome.rimDefault}`}
                   >
                     <article
-                      onMouseMove={handleCardPointerMove}
+                      onMouseMove={handleSpotlightPointerMove}
                       onMouseEnter={() => setActiveIndex(index)}
                       className="skill-tile relative overflow-hidden rounded-[15px] bg-[#0b0d13]/95 p-5 backdrop-blur-xl transition-transform duration-500 sm:p-6"
                     >
                       {/* Ambient Radial Corner Sheen */}
                       <div
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${accent.cornerGlow} ${
+                        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${chrome.cornerGlow} ${
                           isActive ? 'opacity-100' : 'opacity-45 group-hover:opacity-100'
                         }`}
                       />
@@ -370,14 +331,14 @@ export function Journey() {
                       <div className="relative flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <div
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${accent.iconShell}`}
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${chrome.iconShell}`}
                           >
-                            <Icon className={`h-4 w-4 ${accent.iconColor}`} />
+                            <Icon className={`h-4 w-4 ${chrome.iconColor}`} />
                           </div>
 
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em]">
-                              <span className={accent.phaseText}>{milestone.phase}</span>
+                              <span className={chrome.labelText}>{milestone.phase}</span>
                               <span className="text-muted/65 lg:hidden">· {milestone.era}</span>
                             </div>
                             <h3 className="mt-0.5 font-display text-lg font-semibold leading-snug tracking-tight text-paper sm:text-[1.22rem]">
@@ -405,9 +366,9 @@ export function Journey() {
 
                       {/* Box-Free Accent Callout Strip (Replaces Clunky Inner Border Box) */}
                       <div
-                        className={`relative mt-4 flex items-center gap-2 border-l-2 py-0.5 pl-3 font-mono text-[10.5px] leading-snug text-paper/90 ${accent.outcomeBar}`}
+                        className={`relative mt-4 flex items-center gap-2 border-l-2 py-0.5 pl-3 font-mono text-[10.5px] leading-snug text-paper/90 ${chrome.leftBar}`}
                       >
-                        <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 ${accent.iconColor}`} />
+                        <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 ${chrome.iconColor}`} />
                         <span>{formattedOutcome}</span>
                       </div>
 
@@ -428,7 +389,7 @@ export function Journey() {
                           <button
                             type="button"
                             onClick={() => goToSection(milestone.action!.sectionId)}
-                            className={`group/btn inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] transition-colors ${accent.ctaText}`}
+                            className={`group/btn inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] transition-colors ${chrome.ctaText}`}
                           >
                             <span>{milestone.action.label}</span>
                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />

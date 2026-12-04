@@ -24,6 +24,7 @@ import { skillCategories } from '../../data/skills'
 import { siteConfig } from '../../config/site'
 import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
+import { ACCENT_CHROME, handleSpotlightPointerMove, type AccentTone } from '../../lib/cardChrome'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -40,9 +41,18 @@ const filterTabs = [
   { id: 'tools', label: 'Tools & CS' },
 ]
 
+const CATEGORY_ACCENT: Record<string, AccentTone> = {
+  dsa: 'ember',
+  frontend: 'signal',
+  backend: 'ember',
+  databases: 'signal',
+  tools: 'accent',
+  core: 'accent',
+}
+
 function getSkillIcon(skillName: string) {
   const iconBase =
-    'h-3.5 w-3.5 shrink-0 transition-all duration-200 group-hover/skill:text-ember group-hover/skill:drop-shadow-[0_0_8px_rgba(255,59,78,0.5)]'
+    'h-3.5 w-3.5 shrink-0 transition-all duration-200 group-hover/skill:scale-110'
   switch (skillName) {
     case 'Java 17':
       return <Coffee className={`${iconBase} text-ember`} />
@@ -63,7 +73,7 @@ function getSkillIcon(skillName: string) {
     case 'Node.js':
       return <Server className={`${iconBase} text-emerald-400`} />
     case 'Express.js':
-      return <Zap className={`${iconBase} text-paper/80`} />
+      return <Zap className={`${iconBase} text-paper/85`} />
     case 'REST APIs':
       return <ArrowUpRight className={`${iconBase} text-signal`} />
     case 'JWT Auth':
@@ -94,22 +104,22 @@ function getSkillIcon(skillName: string) {
   }
 }
 
-function getCategoryIcon(id: string) {
+function getCategoryIcon(id: string, colorClass: string) {
   switch (id) {
     case 'dsa':
-      return <Code2 className="h-4 w-4 text-ember" />
+      return <Code2 className={`h-4 w-4 ${colorClass}`} />
     case 'frontend':
-      return <Layout className="h-4 w-4 text-signal" />
+      return <Layout className={`h-4 w-4 ${colorClass}`} />
     case 'backend':
-      return <Server className="h-4 w-4 text-ember" />
+      return <Server className={`h-4 w-4 ${colorClass}`} />
     case 'databases':
-      return <Database className="h-4 w-4 text-signal" />
+      return <Database className={`h-4 w-4 ${colorClass}`} />
     case 'tools':
-      return <Wrench className="h-4 w-4 text-amber-400" />
+      return <Wrench className={`h-4 w-4 ${colorClass}`} />
     case 'core':
-      return <Cpu className="h-4 w-4 text-accent" />
+      return <Cpu className={`h-4 w-4 ${colorClass}`} />
     default:
-      return <Code2 className="h-4 w-4 text-muted" />
+      return <Code2 className={`h-4 w-4 ${colorClass}`} />
   }
 }
 
@@ -131,9 +141,44 @@ export function Skills() {
 
   const isSingleCategory = displayedCategories.length === 1
 
+  const summaryItems = [
+    {
+      label: 'Technologies',
+      value: `${totalTechnologies}`,
+      sub: 'Core Tools',
+      tone: 'signal' as AccentTone,
+      icon: CodeXml,
+    },
+    {
+      label: 'Core Pillars',
+      value: `${primaryCount}`,
+      sub: 'Primary Focus',
+      tone: 'ember' as AccentTone,
+      icon: Sparkles,
+    },
+    {
+      label: 'Problem Solving',
+      value: 'Java & DSA',
+      sub: `${leetcode.totalSolved} Solved`,
+      tone: 'accent' as AccentTone,
+      icon: Zap,
+      title: `Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`,
+    },
+    {
+      label: 'Architecture',
+      value: 'MERN Stack',
+      sub: 'Full-Stack',
+      tone: 'signal' as AccentTone,
+      icon: Layers,
+    },
+  ]
+
   return (
-    <section id="skills" className="section-pad relative border-t border-line/10">
-      <div className="shell">
+    <section id="skills" className="section-pad relative overflow-x-clip border-t border-line/10">
+      <div className="pointer-events-none absolute left-0 top-28 h-[340px] w-[340px] rounded-full bg-ember/[0.04] blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-16 right-0 h-[360px] w-[360px] rounded-full bg-signal/[0.04] blur-[130px]" />
+
+      <div className="shell relative">
         <SectionHeading
           index="02"
           label="Technical Stack"
@@ -147,238 +192,265 @@ export function Skills() {
           description="Tools I reach for to take an idea from an empty file to a working product — focused on depth over noise."
         />
 
-        {/* Box-Free 4-Column Top Summary Strip */}
+        {/* 4-Card Gradient-Rim Summary Strip */}
         <Reveal delay={60}>
-          <div className="mt-10 grid grid-cols-2 gap-y-5 border-y border-line/10 py-5 sm:mt-12 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line/10">
-            <div className="group flex flex-col justify-between pr-3 sm:px-6 sm:first:pl-0">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Technologies</span>
-                <CodeXml className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
-                  {totalTechnologies}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-ember">Core Tools</span>
-              </div>
-            </div>
-
-            <div className="group flex flex-col justify-between pl-3 sm:px-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Core Pillars</span>
-                <Sparkles className="h-3.5 w-3.5 text-ember/80 transition-transform duration-300 group-hover:scale-110" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
-                  {primaryCount}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-ember">Primary Focus</span>
-              </div>
-            </div>
-
-            <div className="group flex flex-col justify-between pr-3 sm:px-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Problem Solving</span>
-                <Zap className="h-3.5 w-3.5 text-amber-400 transition-transform duration-300 group-hover:scale-110" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">Java &amp; DSA</span>
-                <span
-                  title={`Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`}
-                  className="font-mono text-[9px] uppercase tracking-wider text-muted tabular-nums"
-                >
-                  {leetcode.totalSolved} Solved
-                </span>
-              </div>
-            </div>
-
-            <div className="group flex flex-col justify-between pl-3 sm:px-6 sm:last:pr-0">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Architecture</span>
-                <Layers className="h-3.5 w-3.5 text-signal/80 transition-transform duration-300 group-hover:scale-110" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">MERN Stack</span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Full-Stack</span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Box-Free Underline Filter Navigation */}
-        <Reveal delay={100}>
-          <div
-            role="tablist"
-            aria-label="Technical stack categories"
-            className="mt-8 sm:mt-10 flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-line/10 font-mono text-xs no-scrollbar scroll-smooth"
-          >
-            {filterTabs.map((tab) => {
-              const active = activeFilter === tab.id
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
+            {summaryItems.map((item) => {
+              const chrome = ACCENT_CHROME[item.tone]
+              const ItemIcon = item.icon
               return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`relative pb-3 transition-colors duration-200 whitespace-nowrap ${
-                    active ? 'text-ember font-medium' : 'text-muted hover:text-paper'
-                  }`}
+                <div
+                  key={item.label}
+                  className={`rounded-xl bg-gradient-to-br p-px transition-all duration-300 ${chrome.rimDefault}`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <span>{tab.label}</span>
-                    {tab.count !== undefined && (
-                      <span className={`text-[10px] ${active ? 'text-ember/90' : 'text-muted/60'}`}>
-                        ({tab.count})
+                  <div
+                    onMouseMove={handleSpotlightPointerMove}
+                    title={item.title}
+                    className="skill-tile group relative flex h-full flex-col justify-between overflow-hidden rounded-[11px] bg-[#0b0d13]/95 p-4 backdrop-blur-xl sm:px-5 sm:py-4"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 opacity-45 transition-opacity duration-300 group-hover:opacity-100 ${chrome.cornerGlow}`}
+                    />
+                    <div className="relative flex items-center justify-between gap-2">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                        {item.label}
                       </span>
-                    )}
-                  </span>
-                  {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ember shadow-[0_0_10px_rgba(255,59,78,0.8)]" />
-                  )}
-                </button>
+                      <span
+                        className={`flex h-7 w-7 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-105 ${chrome.iconShell}`}
+                      >
+                        <ItemIcon className={`h-3.5 w-3.5 ${chrome.iconColor}`} />
+                      </span>
+                    </div>
+                    <div className="relative mt-2.5 flex flex-wrap items-baseline gap-2">
+                      <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">
+                        {item.value}
+                      </span>
+                      <span className={`font-mono text-[9px] uppercase tracking-wider tabular-nums ${chrome.labelText}`}>
+                        {item.sub}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               )
             })}
           </div>
         </Reveal>
 
-        {/* Box-Free Categorized Skills Layout */}
-        {isSingleCategory ? (
-          displayedCategories.map((category) => (
-            <Reveal key={category.id} delay={40}>
-              <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_1fr] lg:items-start lg:gap-12">
-                <div>
-                  <span
-                    aria-hidden="true"
-                    className={`mb-3.5 block h-[1.5px] w-7 ${
-                      category.isPrimary ? 'bg-ember/80' : 'bg-signal/60'
+        {/* Glassmorphic Filter Pill Bar */}
+        <Reveal delay={100}>
+          <div className="mt-7 sm:mt-9">
+            <div
+              role="tablist"
+              aria-label="Technical stack categories"
+              className="inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-xl border border-white/[0.07] bg-[#0b0d13]/85 p-1.5 font-mono text-[11px] backdrop-blur-md no-scrollbar scroll-smooth"
+            >
+              {filterTabs.map((tab) => {
+                const active = activeFilter === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveFilter(tab.id)}
+                    className={`relative shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 transition-all duration-300 ${
+                      active
+                        ? 'border border-ember/40 bg-ember/15 font-medium text-paper shadow-[0_0_20px_-6px_rgba(255,59,78,0.65)]'
+                        : 'border border-transparent text-muted hover:bg-white/[0.04] hover:text-paper'
                     }`}
-                  />
-                  <div className="flex items-center gap-2.5">
-                    {getCategoryIcon(category.id)}
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-paper sm:text-2xl">
-                      {category.label}
-                    </h3>
-                  </div>
-                  {category.blurb && (
-                    <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-sm">
-                      {category.blurb}
-                    </p>
-                  )}
-                  {category.isPrimary && (
-                    <div className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ember">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ember animate-pulse" />
-                      <span>Core Pillar</span>
-                    </div>
-                  )}
-                </div>
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{tab.label}</span>
+                      {tab.count !== undefined && (
+                        <span className={`text-[10px] ${active ? 'text-ember' : 'text-muted/60'}`}>
+                          {tab.count}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </Reveal>
 
-                <div className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
-                  {category.skills.map((skill) => (
-                    <div
-                      key={skill}
-                      className="group/skill flex items-center gap-3 border-l-2 border-line/15 pl-4 py-1.5 transition-colors hover:border-ember"
-                    >
-                      {getSkillIcon(skill)}
-                      <span className="font-mono text-xs text-paper/90 transition-colors group-hover/skill:text-ember sm:text-sm">
-                        {skill}
-                      </span>
+        {/* Upgraded Category Cards */}
+        {isSingleCategory ? (
+          displayedCategories.map((category) => {
+            const tone = CATEGORY_ACCENT[category.id] ?? 'signal'
+            const chrome = ACCENT_CHROME[tone]
+            return (
+              <Reveal key={category.id} delay={40}>
+                <div className={`mt-7 rounded-2xl bg-gradient-to-br p-px sm:mt-8 ${chrome.rimActive}`}>
+                  <div
+                    onMouseMove={handleSpotlightPointerMove}
+                    className="skill-tile relative overflow-hidden rounded-[15px] bg-[#0b0d13]/95 p-6 backdrop-blur-xl sm:p-8"
+                  >
+                    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${chrome.cornerGlow}`} />
+                    <div className="relative grid gap-8 lg:grid-cols-[minmax(0,340px)_1fr] lg:items-center lg:gap-12">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${chrome.iconShell}`}>
+                            {getCategoryIcon(category.id, chrome.iconColor)}
+                          </span>
+                          <div>
+                            <span className={`block font-mono text-[9px] uppercase tracking-[0.16em] ${chrome.labelText}`}>
+                              Focused Stack
+                            </span>
+                            <h3 className="font-display text-xl font-semibold tracking-tight text-paper sm:text-2xl">
+                              {category.label}
+                            </h3>
+                          </div>
+                        </div>
+                        {category.blurb && (
+                          <p className="mt-3.5 text-xs leading-relaxed text-paper/75 sm:text-sm">
+                            {category.blurb}
+                          </p>
+                        )}
+                        {category.isPrimary && (
+                          <div className="mt-4 inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ember">
+                            <span className="pulse-ember h-1.5 w-1.5 rounded-full bg-ember" />
+                            <span>Core Pillar</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {category.skills.map((skill) => (
+                          <div
+                            key={skill}
+                            className={`group/skill flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3.5 transition-all duration-200 hover:border-ember/35 hover:bg-white/[0.06] border-l-2 ${chrome.leftBar}`}
+                          >
+                            {getSkillIcon(skill)}
+                            <span className="font-mono text-xs text-paper/90 transition-colors group-hover/skill:text-paper sm:text-sm">
+                              {skill}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))
+              </Reveal>
+            )
+          })
         ) : (
           <div
-            className={`mt-10 sm:mt-12 grid gap-x-10 gap-y-12 sm:gap-y-14 lg:gap-x-12 ${
+            className={`mt-7 grid gap-4 sm:mt-8 sm:gap-5 ${
               displayedCategories.length === 2
                 ? 'grid-cols-1 md:grid-cols-2'
                 : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
             }`}
           >
-            {displayedCategories.map((category, index) => (
-              <Reveal key={category.id} delay={index * 45} className="h-full [&>div]:h-full">
-                <div className="group flex h-full flex-col">
-                  {/* Subtle Accent Dash - Eliminates double full-width line under filter tabs */}
-                  <span
-                    aria-hidden="true"
-                    className={`mb-3.5 block h-[1.5px] w-7 transition-all duration-300 group-hover:w-12 ${
-                      category.isPrimary ? 'bg-ember/75' : 'bg-line/30 group-hover:bg-signal/70'
-                    }`}
-                  />
+            {displayedCategories.map((category, index) => {
+              const tone = CATEGORY_ACCENT[category.id] ?? 'signal'
+              const chrome = ACCENT_CHROME[tone]
+              const cardIndex = String(index + 1).padStart(2, '0')
 
-                  {/* Box-Free Category Header */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      {getCategoryIcon(category.id)}
-                      <h3 className="font-display text-base font-semibold tracking-tight text-paper sm:text-lg">
-                        {category.label}
-                      </h3>
-                    </div>
-
-                    {category.isPrimary && (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ember">
-                        <span className="h-1 w-1 rounded-full bg-ember" />
-                        <span>Core</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {category.blurb && (
-                    <p className="mt-2 min-h-[2.25rem] text-xs leading-relaxed text-muted">
-                      {category.blurb}
-                    </p>
-                  )}
-
-                  {/* Balanced 2x2 Box-Free Skill Micro-Grid */}
-                  <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line/10 pt-4">
-                    {category.skills.map((skill) => (
+              return (
+                <Reveal key={category.id} delay={index * 45} className="h-full [&>div]:h-full">
+                  <div className={`h-full rounded-2xl bg-gradient-to-br p-px transition-all duration-500 ${chrome.rimDefault}`}>
+                    <article
+                      onMouseMove={handleSpotlightPointerMove}
+                      className="skill-tile group relative flex h-full flex-col justify-between overflow-hidden rounded-[15px] bg-[#0b0d13]/95 p-5 backdrop-blur-xl sm:p-6"
+                    >
+                      {/* Ambient Corner Sheen */}
                       <div
-                        key={skill}
-                        className="group/skill inline-flex items-center gap-2 font-mono text-[11.5px] text-paper/85 transition-colors duration-200 hover:text-ember cursor-default sm:text-xs"
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 opacity-45 transition-opacity duration-500 group-hover:opacity-100 ${chrome.cornerGlow}`}
+                      />
+
+                      {/* Faint Sculptural Corner Number */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-1 -top-2 select-none font-display text-6xl font-bold leading-none tracking-tighter text-white/[0.025] transition-colors duration-500 group-hover:text-white/[0.05]"
                       >
-                        <span className="shrink-0">{getSkillIcon(skill)}</span>
-                        <span className="truncate tracking-tight transition-colors duration-200 group-hover/skill:text-ember">
-                          {skill}
-                        </span>
+                        {cardIndex}
+                      </span>
+
+                      <div>
+                        {/* Header Row */}
+                        <div className="relative flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${chrome.iconShell}`}
+                            >
+                              {getCategoryIcon(category.id, chrome.iconColor)}
+                            </span>
+                            <div className="min-w-0">
+                              <span className={`block font-mono text-[8.5px] uppercase tracking-[0.16em] ${chrome.labelText}`}>
+                                Stack {cardIndex}
+                              </span>
+                              <h3 className="mt-0.5 font-display text-base font-semibold tracking-tight text-paper sm:text-lg">
+                                {category.label}
+                              </h3>
+                            </div>
+                          </div>
+
+                          {category.isPrimary && (
+                            <span className="inline-flex shrink-0 items-center gap-1.5 pt-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-ember">
+                              <span className="pulse-ember h-1.5 w-1.5 rounded-full bg-ember" />
+                              <span>Core</span>
+                            </span>
+                          )}
+                        </div>
+
+                        {category.blurb && (
+                          <p className="relative mt-3 text-xs leading-relaxed text-paper/70 sm:text-[13px]">
+                            {category.blurb}
+                          </p>
+                        )}
                       </div>
-                    ))}
+
+                      {/* Interactive Frosted 2x2 Skill Tiles */}
+                      <div className="relative mt-4 pt-3.5 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-white/[0.08] before:via-white/[0.04] before:to-transparent">
+                        <div className="grid grid-cols-2 gap-2">
+                          {category.skills.map((skill) => (
+                            <div
+                              key={skill}
+                              className="group/skill flex items-center gap-2 rounded-lg border border-white/[0.05] bg-white/[0.03] px-2.5 py-2 font-mono text-[11px] text-paper/85 transition-all duration-200 hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-paper cursor-default sm:text-[11.5px]"
+                            >
+                              {getSkillIcon(skill)}
+                              <span className="truncate tracking-tight">{skill}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </article>
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              )
+            })}
           </div>
         )}
 
-        {/* Bottom CTA Action Strip - Box-Free directly on dark background */}
+        {/* Bottom CTA Action Strip */}
         <Reveal delay={120}>
-          <div className="mt-12 border-t border-line/10 pt-7 sm:mt-14 sm:pt-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-muted sm:text-sm">
-                See this stack in production across live deployments and problem-solving profiles.
-              </p>
+          <div className="mt-10 flex flex-col gap-5 border-t border-line/10 pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted sm:text-sm">
+              See this stack in production across live deployments and problem-solving profiles.
+            </p>
 
-              <div className="flex flex-wrap items-center gap-6 shrink-0 font-mono text-xs uppercase tracking-wider">
-                <button
-                  type="button"
-                  onClick={() => goToSection('projects')}
-                  className="group inline-flex items-center gap-1.5 text-ember transition-colors hover:text-paper"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </button>
+            <div className="flex flex-wrap items-center gap-6 shrink-0 font-mono text-xs uppercase tracking-wider">
+              <button
+                type="button"
+                onClick={() => goToSection('projects')}
+                className="group inline-flex items-center gap-1.5 text-ember transition-colors hover:text-paper"
+              >
+                <span>Explore Projects</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
 
-                <a
-                  href={siteConfig.leetcode}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-paper/85 transition-colors hover:text-ember"
-                >
-                  <span>LeetCode Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </div>
+              <a
+                href={siteConfig.leetcode}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="group inline-flex items-center gap-1.5 text-paper/85 transition-colors hover:text-ember"
+              >
+                <span>LeetCode Profile</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
           </div>
         </Reveal>
