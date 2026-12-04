@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { handleContactRequest } from './src/server/contactHandler'
+import { handleLeetCodeRequest } from './src/server/leetcodeHandler'
 
 export default defineConfig(({ mode }) => {
   // Load environment variables from .env / .env.local
@@ -26,6 +27,23 @@ export default defineConfig(({ mode }) => {
           })
 
           server.middlewares.use(async (req, res, next) => {
+            if (req.url?.startsWith('/api/leetcode') && req.method === 'GET') {
+              try {
+                const url = new URL(req.url, 'http://localhost')
+                const username = url.searchParams.get('username') ?? undefined
+                const result = await handleLeetCodeRequest(username)
+                res.statusCode = result.status
+                res.setHeader('Content-Type', 'application/json')
+                res.setHeader('Cache-Control', result.cacheControl)
+                res.end(JSON.stringify(result.body))
+              } catch {
+                res.statusCode = 500
+                res.setHeader('Content-Type', 'application/json')
+                res.end(JSON.stringify({ error: 'Failed to load LeetCode stats.' }))
+              }
+              return
+            }
+
             if (req.url === '/api/contact' && req.method === 'POST') {
               let bodyStr = ''
               req.on('data', (chunk) => {

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Download, FileText, Github, Linkedin, Share2 }
 import { siteConfig } from '../../config/site'
 import { useAppReady } from '../../context/AppReadyContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { sharePortfolio } from '../../lib/share'
 import { Magnetic } from '../ui/Magnetic'
@@ -21,6 +22,7 @@ export function Hero() {
   const reduced = useReducedMotion()
   const ready = useAppReady()
   const { goToSection } = useSectionNavigation()
+  const leetcode = useLeetCodeStats()
   const heroRef = useRef<HTMLElement>(null)
   const [roleIndex, setRoleIndex] = useState(0)
 
@@ -153,7 +155,7 @@ export function Hero() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label="LeetCode Profile"
-                  title="LeetCode"
+                  title={`LeetCode · ${leetcode.totalSolved} Solved`}
                   className="group relative grid h-8 w-8 place-items-center rounded-lg border border-line/15 bg-surface/70 text-muted transition-all duration-300 hover:border-ember/60 hover:bg-ember/[0.08] hover:text-ember hover:shadow-[0_0_16px_rgba(255,59,78,0.35)]"
                 >
                   <LeetCodeIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" />

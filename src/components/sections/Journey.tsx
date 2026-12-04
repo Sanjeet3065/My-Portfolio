@@ -17,6 +17,7 @@ import { siteConfig } from '../../config/site'
 import { projects } from '../../data/projects'
 import { timeline } from '../../data/timeline'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { scrollToSection } from '../../lib/scroll'
 import type { Milestone, MilestoneIconKey } from '../../types'
@@ -82,6 +83,7 @@ export function Journey() {
   const [activeIndex, setActiveIndex] = useState(0)
   const reduced = useReducedMotion()
   const { goToSection } = useSectionNavigation()
+  const leetcode = useLeetCodeStats()
 
   useEffect(() => {
     const context = gsap.context(() => {
@@ -189,8 +191,11 @@ export function Journey() {
                 <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-2xl">
                   1st Algo Arena
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-muted">
-                  {siteConfig.leetcodeCount} DSA
+                <span
+                  title={`Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`}
+                  className="font-mono text-[9px] uppercase tracking-wider text-muted tabular-nums"
+                >
+                  {leetcode.totalSolved} Solved
                 </span>
               </div>
             </div>
@@ -369,7 +374,7 @@ export function Journey() {
                         {/* Verified Milestone Outcome Badge */}
                         <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-line/10 bg-ink/55 px-3 py-1.5 font-mono text-[10px] tracking-[0.04em] text-paper/90 sm:text-[10.5px]">
                           <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 ${accent.iconColor}`} />
-                          <span>{milestone.outcome}</span>
+                          <span>{milestone.outcome.replace('{leetcode}', String(leetcode.totalSolved))}</span>
                         </div>
 
                         {/* Tags + Interactive Navigation Action */}

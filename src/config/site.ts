@@ -13,7 +13,8 @@ export const siteConfig = {
   batch: '2024 – 2028',
   cgpa: '8.40',
   location: 'Maharajganj, Uttar Pradesh, India',
-  leetcodeCount: '35+',
+  leetcodeUsername: 'Sanjeet_1080',
+  leetcodeCount: '55',
   specializations: ['Full Stack Web Developer','Java', 'Data Structures & Algorithms', 'Real-Time Applications','Cloud-Computing'],
   careerGoal: 'Software Development & Full Stack Engineering',
 

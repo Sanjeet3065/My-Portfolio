@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { skillCategories } from '../../data/skills'
 import { siteConfig } from '../../config/site'
+import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -115,6 +116,7 @@ function getCategoryIcon(id: string) {
 export function Skills() {
   const [activeFilter, setActiveFilter] = useState('all')
   const { goToSection } = useSectionNavigation()
+  const leetcode = useLeetCodeStats()
 
   const displayedCategories = skillCategories.filter((category) => {
     if (activeFilter === 'all') return true
@@ -181,7 +183,12 @@ export function Skills() {
               </div>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="font-display text-lg font-bold tracking-tight text-paper sm:text-xl">Java &amp; DSA</span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-muted">{siteConfig.leetcodeCount}</span>
+                <span
+                  title={`Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`}
+                  className="font-mono text-[9px] uppercase tracking-wider text-muted tabular-nums"
+                >
+                  {leetcode.totalSolved} Solved
+                </span>
               </div>
             </div>
 

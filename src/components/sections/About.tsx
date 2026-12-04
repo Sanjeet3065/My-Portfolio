@@ -14,12 +14,14 @@ import {
   Trophy,
 } from 'lucide-react'
 import { siteConfig } from '../../config/site'
+import { useLeetCodeStats } from '../../hooks/useLeetCodeStats'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
 export function About() {
   const { goToSection } = useSectionNavigation()
+  const leetcode = useLeetCodeStats()
   const [activeTab, setActiveTab] = useState<'bio' | 'tech' | 'education'>('bio')
 
   return (
@@ -370,13 +372,20 @@ export function About() {
                           href={siteConfig.leetcode}
                           target="_blank"
                           rel="noreferrer noopener"
+                          title={`Live synced from LeetCode (${leetcode.easySolved} Easy · ${leetcode.mediumSolved} Medium · ${leetcode.hardSolved} Hard)`}
                           className="group px-2 text-center transition-colors"
                         >
-                          <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
-                            LeetCode
+                          <span className="inline-flex items-center justify-center gap-1.5 font-mono text-[8.5px] uppercase tracking-wider text-muted group-hover:text-ember transition-colors sm:text-[9px]">
+                            {leetcode.isLive && (
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
+                              />
+                            )}
+                            <span>LeetCode</span>
                           </span>
-                          <span className="mt-0.5 block font-display text-xl font-bold text-paper sm:text-2xl group-hover:text-ember transition-colors">
-                            {siteConfig.leetcodeCount}
+                          <span className="mt-0.5 block font-display text-xl font-bold tabular-nums text-paper sm:text-2xl group-hover:text-ember transition-colors">
+                            {leetcode.totalSolved}
                           </span>
                           <span className="font-mono text-[7.5px] uppercase tracking-wider text-muted/70 sm:text-[8.5px]">
                             Solved
@@ -450,7 +459,7 @@ export function About() {
                                 Java &amp; Algorithmic DSA
                               </h4>
                               <span className="font-mono text-[9.5px] uppercase tracking-wider text-ember">
-                                35+ Solved · Java 17
+                                {leetcode.totalSolved} Solved · Java 17
                               </span>
                             </div>
                             <p className="mt-1 text-xs text-muted leading-relaxed">
