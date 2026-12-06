@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck, Download, FileT
 import { moments } from '../../data/moments'
 import type { MomentCategory } from '../../types'
 import CurvedLensCarousel, { type LensSlide } from '../ui/3d-curved-carousel'
+import { FrostedFolderLookbook } from '../ui/FrostedFolderLookbook'
+import { resolveFolderPhotos } from '../ui/frostedFolderLayout'
 import { Modal } from '../ui/Modal'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -99,37 +101,17 @@ export function WinningMoments() {
         open={activeModalMoment !== null}
         onClose={() => setModalIndex(null)}
         label={activeModalMoment ? `${activeModalMoment.title} — ${activeModalMoment.rank}` : 'Moment record'}
-        panelClassName="max-w-4xl"
+        panelClassName="max-w-6xl"
       >
         {activeModalMoment && modalIndex !== null ? (
-          <div className="grid overflow-hidden border border-line/10 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative aspect-[4/5] bg-ink">
-              {activeModalMoment.certificate ? (
-                <a
-                  href={activeModalMoment.certificate}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`Open ${activeModalMoment.title} high-resolution certificate PDF`}
-                  className="group relative block h-full w-full"
-                >
-                  <img
-                    src={activeModalMoment.image}
-                    alt={activeModalMoment.alt}
-                    className="h-full w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.015]"
-                  />
-                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-paper opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-                    <span>Open High-Res PDF</span>
-                    <ArrowUpRight className="h-3 w-3 text-ember" />
-                  </span>
-                </a>
-              ) : (
-                <img
-                  src={activeModalMoment.image}
-                  alt={activeModalMoment.alt}
-                  className="h-full w-full object-cover"
-                />
-              )}
-            </div>
+          <div className="grid overflow-hidden rounded-2xl border border-line/10 bg-surface lg:grid-cols-[1.4fr_0.9fr]">
+            <FrostedFolderLookbook
+              fileNumber={String(modalIndex + 1).padStart(2, '0')}
+              title={activeModalMoment.title}
+              subtitle={`${activeModalMoment.rank} · ${activeModalMoment.event}`}
+              photos={resolveFolderPhotos(activeModalMoment)}
+              resetKey={activeModalMoment.id}
+            />
 
             <div className="flex flex-col justify-between gap-8 p-6 sm:p-9">
               <div>

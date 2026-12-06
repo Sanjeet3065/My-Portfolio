@@ -22,6 +22,14 @@ export interface Project {
 
 export type MomentCategory = 'Award' | 'Certification' | 'Contest'
 
+export interface MomentPhoto {
+  src: string
+  title: string
+  subtitle?: string
+  tag?: string
+  alt?: string
+}
+
 export interface Moment {
   id: string
   title: string
@@ -36,6 +44,7 @@ export interface Moment {
   alt: string
   certificate?: string
   verifyUrl?: string
+  photos?: MomentPhoto[]
 }
 
 export type MilestoneIconKey =

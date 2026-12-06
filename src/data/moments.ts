@@ -1,5 +1,12 @@
 import type { Moment } from '../types'
 
+/**
+ * Moments & Milestones Data
+ * - `image`: Primary cover photo shown on the main #moments 3D carousel card.
+ * - `photos` (optional, up to 4 items): Custom gallery photos shown inside the
+ *   interactive Frosted Folder Lookbook when a visitor clicks on that moment.
+ *   Add any photo under `public/images/moments/...` and reference it here.
+ */
 export const moments: Moment[] = [
   {
     id: 'algo-arena',
@@ -12,6 +19,15 @@ export const moments: Moment[] = [
     image: '/images/moments/algo-arena.webp',
     alt: 'Sunstone Certificate of Achievement — Sanjeet Chauhan, Algo Arena 1st Position',
     certificate: '/certificates/Algo_Arena_1st_Place_Certificate.pdf',
+    photos: [
+      {
+        src: '/images/moments/algo-arena.webp',
+        title: 'Certificate of Achievement',
+        subtitle: 'Sunstone · 1st Position',
+        tag: 'CERT 01',
+        alt: 'Sunstone Certificate of Achievement — Sanjeet Chauhan, Algo Arena 1st Position',
+      },
+    ],
   },
   {
     id: 'codex',

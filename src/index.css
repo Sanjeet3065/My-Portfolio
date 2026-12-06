@@ -584,6 +584,30 @@ html.is-dragging-core * {
   background: rgb(var(--ember) / 0.45);
 }
 
+/* Frosted Folder Lookbook */
+.folder-perspective {
+  perspective: 1400px;
+}
+
+.folder-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.folder-cover-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+.folder-ruled-paper {
+  background-color: #f4f4f6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 15px,
+    rgba(30, 41, 59, 0.08) 15px,
+    rgba(30, 41, 59, 0.08) 16px
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
