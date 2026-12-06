@@ -11,6 +11,7 @@ import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { CustomCursor } from './components/layout/CustomCursor'
 import { Preloader } from './components/layout/Preloader'
+import { PortfolioAssistant } from './components/chat/PortfolioAssistant'
 import Home from './pages/Home'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -93,6 +94,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <PortfolioAssistant />
     </AppReadyContext.Provider>
   )
 }

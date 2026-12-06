@@ -1,7 +1,46 @@
 import { defineConfig, loadEnv } from 'vite'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import react from '@vitejs/plugin-react'
+import { handleChatRequest } from './src/server/chatHandler'
 import { handleContactRequest } from './src/server/contactHandler'
 import { handleLeetCodeRequest } from './src/server/leetcodeHandler'
+
+function handleJsonPost(
+  req: IncomingMessage,
+  res: ServerResponse,
+  maxBytes: number,
+  onPayload: (body: unknown, clientIp: string) => Promise<{ status: number; body: Record<string, unknown> }>,
+) {
+  let bodyStr = ''
+  let ended = false
+  req.on('data', (chunk) => {
+    if (ended) return
+    bodyStr += chunk
+    if (bodyStr.length > maxBytes) {
+      ended = true
+      res.statusCode = 413
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify({ error: 'Payload Too Large' }))
+      req.destroy()
+    }
+  })
+  req.on('end', async () => {
+    if (ended) return
+    ended = true
+    try {
+      const body = JSON.parse(bodyStr || '{}')
+      const clientIp = req.socket?.remoteAddress || '127.0.0.1'
+      const result = await onPayload(body, clientIp)
+      res.statusCode = result.status
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify(result.body))
+    } catch {
+      res.statusCode = 400
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify({ error: 'Invalid JSON payload' }))
+    }
+  })
+}
 
 export default defineConfig(({ mode }) => {
   // Load environment variables from .env / .env.local
@@ -11,6 +50,8 @@ export default defineConfig(({ mode }) => {
   if (env.CONTACT_EMAIL_FROM) process.env.CONTACT_EMAIL_FROM = env.CONTACT_EMAIL_FROM
   if (env.GMAIL_USER) process.env.GMAIL_USER = env.GMAIL_USER
   if (env.GMAIL_APP_PASSWORD) process.env.GMAIL_APP_PASSWORD = env.GMAIL_APP_PASSWORD
+  if (env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = env.GEMINI_API_KEY
+  if (env.GEMINI_MODEL) process.env.GEMINI_MODEL = env.GEMINI_MODEL
 
   return {
     root: __dirname,
@@ -45,35 +86,14 @@ export default defineConfig(({ mode }) => {
             }
 
             if (req.url === '/api/contact' && req.method === 'POST') {
-              let bodyStr = ''
-              let ended = false
-              req.on('data', (chunk) => {
-                if (ended) return
-                bodyStr += chunk
-                if (bodyStr.length > 50000) {
-                  ended = true
-                  res.statusCode = 413
-                  res.setHeader('Content-Type', 'application/json')
-                  res.end(JSON.stringify({ error: 'Payload Too Large' }))
-                  req.destroy()
-                }
-              })
-              req.on('end', async () => {
-                if (ended) return
-                ended = true
-                try {
-                  const body = JSON.parse(bodyStr || '{}')
-                  const clientIp = req.socket?.remoteAddress || '127.0.0.1'
-                  const result = await handleContactRequest(body, clientIp)
-                  res.statusCode = result.status
-                  res.setHeader('Content-Type', 'application/json')
-                  res.end(JSON.stringify(result.body))
-                } catch {
-                  res.statusCode = 400
-                  res.setHeader('Content-Type', 'application/json')
-                  res.end(JSON.stringify({ error: 'Invalid JSON payload' }))
-                }
-              })
+              handleJsonPost(req, res, 50000, (body, clientIp) =>
+                handleContactRequest(body as Record<string, unknown>, clientIp),
+              )
+              return
+            }
+
+            if (req.url === '/api/chat' && req.method === 'POST') {
+              handleJsonPost(req, res, 65536, (body, clientIp) => handleChatRequest(body, clientIp))
               return
             }
             next()
