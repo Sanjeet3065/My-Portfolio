@@ -392,7 +392,7 @@ export function PortfolioAssistant() {
                       </span>
                     </div>
                     <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
-                      Gemini Assistant · Ask Anything
+                      Ask Anything
                     </p>
                   </div>
                 </div>
@@ -655,7 +655,7 @@ export function PortfolioAssistant() {
                       {input.length}/{MAX_INPUT_LENGTH}
                     </span>
                   ) : (
-                    <span>Gemini Powered</span>
+                    <span>{siteConfig.firstName} AI</span>
                   )}
                 </div>
               </form>
