@@ -21,11 +21,25 @@ export const moments: Moment[] = [
     certificate: '/certificates/Algo_Arena_1st_Place_Certificate.pdf',
     photos: [
       {
+        src: '/images/moments/algo-arena-ceremony.webp',
+        title: 'Award Ceremony',
+        subtitle: 'SRMU · Felicitation',
+        tag: 'STAGE 01',
+        alt: 'Sanjeet Chauhan receiving Algo Arena 1st Place certificate and prize on stage at SRMU',
+      },
+      {
         src: '/images/moments/algo-arena.webp',
         title: 'Certificate of Achievement',
         subtitle: 'Sunstone · 1st Position',
-        tag: 'CERT 01',
+        tag: 'CERT 02',
         alt: 'Sunstone Certificate of Achievement — Sanjeet Chauhan, Algo Arena 1st Position',
+      },
+      {
+        src: '/images/moments/algo-arena-prize.webp',
+        title: 'Winner Prize · H590',
+        subtitle: 'Ant Esports 7.1 Headset',
+        tag: 'PRIZE 03',
+        alt: 'Ant Esports H590 7.1 Pro Gaming Headset awarded for 1st Place at Algo Arena',
       },
     ],
   },
