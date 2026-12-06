@@ -526,6 +526,64 @@ html.is-dragging-core * {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* AI Assistant */
+.chat-orb-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgb(var(--ember) / 0.85) 0deg,
+    rgb(var(--accent) / 0.75) 115deg,
+    rgb(var(--signal) / 0.85) 225deg,
+    rgb(var(--ember) / 0.85) 360deg
+  );
+  animation: portrait-ring-spin 7s linear infinite;
+}
+
+.chat-panel-in {
+  animation: chat-panel-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+}
+
+@keyframes chat-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chat-msg-in {
+  animation: chat-msg-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chat-msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--line) / 0.12);
+  border-radius: 999px;
+  border: none;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ember) / 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
