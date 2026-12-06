@@ -158,7 +158,9 @@ export function buildSystemPrompt(liveLeetCodeTotal?: number): string {
   const momentsSummary = moments
     .map(
       (m) =>
-        `- ${m.title} (${m.category}, ${m.rank}${m.issuer ? `, ${m.issuer}` : ''}): ${m.description}`,
+        `- ${m.title} (${m.category}, ${m.rank}${m.issuer ? `, ${m.issuer}` : ''}): ${m.description}${
+          m.certificate ? ` Certificate PDF: https://sanjeet-chauhan.vercel.app${m.certificate}` : ''
+        }`,
     )
     .join('\n')
 

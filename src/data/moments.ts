@@ -7,10 +7,11 @@ export const moments: Moment[] = [
     event: 'Competitive Coding',
     rank: '1st Place',
     category: 'Award',
-    issuer: 'SRMU · Algo Arena',
+    issuer: 'Sunstone · SRMU · Algo Arena',
     description: 'First place in university algorithmic coding and problem-solving under strict time limits.',
     image: '/images/moments/algo-arena.webp',
-    alt: 'Algo Arena 1st Place winning moment card',
+    alt: 'Sunstone Certificate of Achievement — Sanjeet Chauhan, Algo Arena 1st Position',
+    certificate: '/certificates/Algo_Arena_1st_Place_Certificate.pdf',
   },
   {
     id: 'codex',
