@@ -52,7 +52,7 @@ export const moments: Moment[] = [
     issuer: 'CodeX',
     description: 'Second place in technical coding across data structures and edge-case implementation.',
     image: '/images/moments/codex.webp',
-    alt: 'CodeX Problem Solving 2nd Place winning moment card',
+    alt: 'Sanjeet Chauhan receiving CodeX Problem Solving 2nd Place award, medal, and certificate on stage',
   },
   {
     id: 'viveka-5',
