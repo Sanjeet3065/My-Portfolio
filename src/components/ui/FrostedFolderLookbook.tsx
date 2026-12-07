@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, Expand, X } from 'lucide-react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { MomentPhoto } from '../../types'
-import { computePolaroidFan } from './frostedFolderLayout'
+import { computePolaroidFan, MAX_FOLDER_PHOTOS } from './frostedFolderLayout'
 
 interface FrostedFolderLookbookProps {
   fileNumber: string
@@ -48,8 +48,9 @@ export function FrostedFolderLookbook({
     return () => window.removeEventListener('keydown', handleKeyDown, true)
   }, [zoomedPhoto])
 
-  const visiblePhotos = useMemo(() => photos.slice(0, 4), [photos])
+  const visiblePhotos = useMemo(() => photos.slice(0, MAX_FOLDER_PHOTOS), [photos])
   const fanSlots = useMemo(() => computePolaroidFan(visiblePhotos.length), [visiblePhotos.length])
+  const isMultiRow = visiblePhotos.length > 4
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reduced || isOpen || event.pointerType !== 'mouse') return
@@ -268,7 +269,7 @@ export function FrostedFolderLookbook({
 
           {/* Polaroid Cards Fanning Out In Front of Both Open Halves */}
           <div
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center [--folder-row-scale:0.8] sm:[--folder-row-scale:1]"
             style={{
               transform: isOpen ? 'translate3d(-50%, 0px, 40px)' : 'translate3d(0%, 0px, -4px)',
               transformStyle: 'preserve-3d',
@@ -279,12 +280,13 @@ export function FrostedFolderLookbook({
             {visiblePhotos.map((photo, idx) => {
               const slot = fanSlots[idx] ?? fanSlots[0]
               const isHovered = hoveredCard === idx
+              const yPos = isHovered ? slot.yOffset - 12 : slot.yOffset
+              const yExpr = isMultiRow ? `calc(${yPos}px * var(--folder-row-scale, 1))` : `${yPos}px`
+              const hoverScale = isMultiRow ? 1.12 : 1.07
               const baseTransform = isOpen
-                ? `translate3d(${slot.xPercent}%, ${isHovered ? slot.yOffset - 12 : slot.yOffset}px, ${
-                    isHovered ? 12 : 0
-                  }px) rotate(${isHovered ? slot.rotateDeg * 0.35 : slot.rotateDeg}deg) scale(${
-                    isHovered ? 1.07 : 1
-                  })`
+                ? `translate3d(${slot.xPercent}%, ${yExpr}, ${isHovered ? 16 : 0}px) rotate(${
+                    isHovered ? slot.rotateDeg * 0.3 : slot.rotateDeg
+                  }deg) scale(${isHovered ? hoverScale : 1})`
                 : 'translate3d(0%, 4px, 0px) rotate(0deg) scale(0.84)'
 
               return (
@@ -302,12 +304,14 @@ export function FrostedFolderLookbook({
                   style={{
                     transform: baseTransform,
                     opacity: isOpen ? 1 : 0,
-                    zIndex: isHovered ? 40 : 12 + slot.zIndex,
-                    transitionDelay: isOpen ? `${70 + idx * 55}ms` : '0ms',
+                    zIndex: isHovered ? 50 : 12 + slot.zIndex,
+                    transitionDelay: isOpen ? `${70 + idx * 45}ms` : '0ms',
                   }}
-                  className={`group/polaroid absolute w-[88px] rounded-[4px] bg-[#F4F4F6] p-1.5 pb-2 text-left shadow-[0_16px_34px_-10px_rgba(0,0,0,0.78)] ring-1 ring-black/10 transition-all duration-500 ease-editorial focus:outline-none sm:w-[138px] sm:p-2 sm:pb-2.5 ${
-                    isOpen ? 'pointer-events-auto' : 'pointer-events-none'
-                  }`}
+                  className={`group/polaroid absolute rounded-[4px] bg-[#F4F4F6] text-left shadow-[0_16px_34px_-10px_rgba(0,0,0,0.78)] ring-1 ring-black/10 transition-all duration-500 ease-editorial focus:outline-none ${
+                    isMultiRow
+                      ? 'w-[66px] p-1 pb-1.5 sm:w-[102px] sm:p-1.5 sm:pb-2'
+                      : 'w-[88px] p-1.5 pb-2 sm:w-[138px] sm:p-2 sm:pb-2.5'
+                  } ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
                 >
                   <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-[2px] bg-[#FAF8F3]">
                     <img
@@ -320,16 +324,28 @@ export function FrostedFolderLookbook({
                       <Expand className="h-2.5 w-2.5" />
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-1 px-0.5">
-                    <p className="truncate font-display text-[8.5px] font-bold tracking-tight text-[#111318] sm:text-[10px]">
+                  <div className={`flex items-baseline justify-between gap-1 px-0.5 ${isMultiRow ? 'mt-1' : 'mt-1.5'}`}>
+                    <p
+                      className={`truncate font-display font-bold tracking-tight text-[#111318] ${
+                        isMultiRow ? 'text-[7px] sm:text-[9px]' : 'text-[8.5px] sm:text-[10px]'
+                      }`}
+                    >
                       {photo.title}
                     </p>
-                    <span className="shrink-0 font-mono text-[6px] uppercase tracking-[0.1em] text-[#FF3B4E] sm:text-[7px]">
+                    <span
+                      className={`shrink-0 font-mono uppercase tracking-[0.08em] text-[#FF3B4E] ${
+                        isMultiRow ? 'text-[5px] sm:text-[6.5px]' : 'text-[6px] sm:text-[7px]'
+                      }`}
+                    >
                       {photo.tag}
                     </span>
                   </div>
                   {photo.subtitle ? (
-                    <p className="truncate px-0.5 font-body text-[7px] text-[#525866] sm:text-[8.5px]">
+                    <p
+                      className={`truncate px-0.5 font-body text-[#525866] ${
+                        isMultiRow ? 'text-[6px] sm:text-[7.5px]' : 'text-[7px] sm:text-[8.5px]'
+                      }`}
+                    >
                       {photo.subtitle}
                     </p>
                   ) : null}

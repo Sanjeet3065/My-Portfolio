@@ -3,7 +3,7 @@ import type { Moment } from '../types'
 /**
  * Moments & Milestones Data
  * - `image`: Primary cover photo shown on the main #moments 3D carousel card.
- * - `photos` (optional, up to 4 items): Custom gallery photos shown inside the
+ * - `photos` (optional, up to 8 items): Custom gallery photos shown inside the
  *   interactive Frosted Folder Lookbook when a visitor clicks on that moment.
  *   Add any photo under `public/images/moments/...` and reference it here.
  */
@@ -53,6 +53,57 @@ export const moments: Moment[] = [
     description: 'Second place in technical coding across data structures and edge-case implementation.',
     image: '/images/moments/codex.webp',
     alt: 'Sanjeet Chauhan receiving CodeX Problem Solving 2nd Place award, medal, and certificate on stage',
+    photos: [
+      {
+        src: '/images/moments/codex.webp',
+        title: 'Stage Felicitation',
+        subtitle: 'With SRMU Faculty',
+        tag: 'STAGE 01',
+        alt: 'Sanjeet Chauhan receiving award, medal, and certificate with faculty at SRMU',
+      },
+      {
+        src: '/images/moments/codex-certificate.webp',
+        title: 'Certificate of Achievement',
+        subtitle: 'SRMU · VIVEKA 5.0',
+        tag: 'CERT 02',
+        alt: 'SRMU Certificate of Achievement presented to Sanjeet Chauhan',
+      },
+      {
+        src: '/images/moments/codex-medal-ceremony.webp',
+        title: 'Medal Ceremony',
+        subtitle: 'On-Stage Presentation',
+        tag: 'MOMENT 03',
+        alt: 'Faculty presenting the gold medal to Sanjeet Chauhan on stage',
+      },
+      {
+        src: '/images/moments/codex-cert-medal.webp',
+        title: 'Cert & Gold Medal',
+        subtitle: 'Signed Credential',
+        tag: 'AWARD 04',
+        alt: 'Signed Certificate of Achievement with the gold SRMU VIVEKA medal',
+      },
+      {
+        src: '/images/moments/codex-medal.webp',
+        title: 'SRMU Gold Medal',
+        subtitle: 'VIVEKA Podium Medal',
+        tag: 'MEDAL 05',
+        alt: 'Close-up of the gold SRMU VIVEKA medal',
+      },
+      {
+        src: '/images/moments/codex-laptop-prizes.webp',
+        title: 'Vivobook & Prize Kit',
+        subtitle: 'Gear & Gift Boxes',
+        tag: 'PRIZE 06',
+        alt: 'ASUS Vivobook with Code Quest and Google Student Ambassador stickers alongside prize gift boxes',
+      },
+      {
+        src: '/images/moments/codex-award-kit.webp',
+        title: 'Full Award Kit',
+        subtitle: 'Cert, Medal & Hampers',
+        tag: 'KIT 07',
+        alt: 'Complete award collection with Certificate of Achievement, gold medal, and gift hampers',
+      },
+    ],
   },
   {
     id: 'viveka-5',
