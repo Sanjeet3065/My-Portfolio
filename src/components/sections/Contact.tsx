@@ -216,12 +216,12 @@ export function Contact() {
                 </div>
                 <a
                   href={`mailto:${email}`}
-                  className="group mt-5 flex items-center justify-between gap-4"
+                  className="group mt-5 flex items-center justify-between gap-3 sm:gap-4"
                 >
-                  <span className="break-all font-display text-xl tracking-tight transition-colors duration-300 group-hover:text-ember sm:text-3xl">
+                  <span className="min-w-0 [overflow-wrap:anywhere] font-display text-[clamp(0.95rem,4.2vw,1.25rem)] tracking-tight transition-colors duration-300 group-hover:text-ember sm:text-3xl">
                     {email}
                   </span>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line/20 transition-all duration-300 group-hover:border-ember/50 group-hover:bg-ember/10">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line/20 transition-all duration-300 group-hover:border-ember/50 group-hover:bg-ember/10 sm:h-11 sm:w-11">
                     <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-ember" />
                   </span>
                 </a>
