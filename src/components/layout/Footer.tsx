@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, Share2 } from 'lucide-react'
 import { siteConfig, socialLinks } from '../../config/site'
 import { scrollToTop } from '../../lib/scroll'
@@ -7,6 +7,15 @@ import { copyShareText, sharePortfolio } from '../../lib/share'
 
 export function Footer() {
   const [copiedLink, setCopiedLink] = useState(false)
+  const copyLinkTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyLinkTimerRef.current !== null) {
+        window.clearTimeout(copyLinkTimerRef.current)
+      }
+    }
+  }, [])
   const { goToSection, goHome } = useSectionNavigation()
   const year = new Date().getFullYear()
 
@@ -131,7 +140,13 @@ export function Footer() {
                     const ok = await copyShareText()
                     if (ok) {
                       setCopiedLink(true)
-                      window.setTimeout(() => setCopiedLink(false), 2000)
+                      if (copyLinkTimerRef.current !== null) {
+                        window.clearTimeout(copyLinkTimerRef.current)
+                      }
+                      copyLinkTimerRef.current = window.setTimeout(() => {
+                        setCopiedLink(false)
+                        copyLinkTimerRef.current = null
+                      }, 2000)
                     }
                   }}
                   aria-label="Copy portfolio link"

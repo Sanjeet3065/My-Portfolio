@@ -282,15 +282,20 @@ function getOrderedModels(customModels?: string[]): string[] {
 
 async function resolveLeetCodeCount(skipFetch?: boolean): Promise<number | undefined> {
   if (skipFetch) return undefined
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
   try {
     const result = await Promise.race([
       handleLeetCodeRequest(),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 1200)),
+      new Promise<null>((resolve) => {
+        timeoutId = setTimeout(() => resolve(null), 1200)
+      }),
     ])
     const total = result?.body?.totalSolved
     return typeof total === 'number' && Number.isFinite(total) ? total : undefined
   } catch {
     return undefined
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId)
   }
 }
 

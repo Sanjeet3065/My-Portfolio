@@ -2,17 +2,15 @@
  * Vercel Serverless Function entry point: /api/chat
  */
 import { handleChatRequest } from '../src/server/chatHandler.js'
+import { extractClientIp, type ApiRequest, type ApiResponse } from '../src/server/httpTypes.js'
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method Not Allowed' })
   }
 
-  const clientIp =
-    (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
-    req.socket?.remoteAddress ||
-    '127.0.0.1'
+  const clientIp = extractClientIp(req) || '127.0.0.1'
 
   let payload = req.body
   if (typeof payload === 'string') {

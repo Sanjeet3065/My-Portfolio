@@ -313,6 +313,9 @@ export async function handleContactRequest(
         host: 'smtp.gmail.com',
         port: 465,
         secure: true,
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
         auth: {
           user: gmailUser,
           pass: gmailAppPassword,
@@ -356,6 +359,7 @@ export async function handleContactRequest(
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
+        signal: AbortSignal.timeout(10000),
         headers: {
           'Authorization': `Bearer ${resendApiKey}`,
           'Content-Type': 'application/json',

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, Expand, X } from 'lucide-react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { MomentPhoto } from '../../types'
@@ -21,6 +21,8 @@ export function FrostedFolderLookbook({
   resetKey,
   defaultOpen = false,
 }: FrostedFolderLookbookProps) {
+  const rawId = useId()
+  const clipGradientId = `silverClip-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
   const reduced = useReducedMotion()
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const [zoomedPhoto, setZoomedPhoto] = useState<MomentPhoto | null>(null)
@@ -199,7 +201,7 @@ export function FrostedFolderLookbook({
                 className="pointer-events-none absolute left-4 -top-1.5 h-10 w-3.5 drop-shadow-[0_3px_5px_rgba(0,0,0,0.65)] sm:left-5 sm:h-14 sm:w-5"
               >
                 <defs>
-                  <linearGradient id="silverClip" x1="0" y1="0" x2="1" y2="1">
+                  <linearGradient id={clipGradientId} x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#F8FAFC" />
                     <stop offset="50%" stopColor="#94A3B8" />
                     <stop offset="100%" stopColor="#E2E8F0" />
@@ -208,7 +210,7 @@ export function FrostedFolderLookbook({
                 <path
                   d="M7 10 V48 C7 55 17 55 17 48 V12 C17 6 9 6 9 12 V42 C9 46 15 46 15 42 V16"
                   fill="none"
-                  stroke="url(#silverClip)"
+                  stroke={`url(#${clipGradientId})`}
                   strokeWidth="2.1"
                   strokeLinecap="round"
                 />
@@ -398,6 +400,7 @@ export function FrostedFolderLookbook({
       {zoomedPhoto ? (
         <div
           role="dialog"
+          aria-modal="true"
           aria-label={`Zoomed preview: ${zoomedPhoto.title}`}
           onClick={() => setZoomedPhoto(null)}
           className="absolute inset-0 z-40 flex flex-col justify-between bg-[#08090D]/95 p-4 backdrop-blur-xl sm:p-6"

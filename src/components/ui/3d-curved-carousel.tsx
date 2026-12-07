@@ -504,11 +504,18 @@ export default function CurvedLensCarousel({
     }
 
     const onMotion = () => kick()
+    const onContextLost = (e: Event) => {
+      e.preventDefault()
+      disposed = true
+      cancelAnimationFrame(raf)
+      setNoGL(true)
+    }
 
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerup', onUp)
     canvas.addEventListener('pointercancel', onCancel)
+    canvas.addEventListener('webglcontextlost', onContextLost)
     root.addEventListener('keydown', onKey)
     reduced.addEventListener('change', onMotion)
 
@@ -536,6 +543,7 @@ export default function CurvedLensCarousel({
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)
       canvas.removeEventListener('pointercancel', onCancel)
+      canvas.removeEventListener('webglcontextlost', onContextLost)
       root.removeEventListener('keydown', onKey)
       reduced.removeEventListener('change', onMotion)
       for (const t of tex) gl.deleteTexture(t.t)

@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { lockScroll, unlockScroll } from '../../lib/scroll'
+import { lockBackgroundRegions } from '../../lib/overlay'
 
 interface ModalProps {
   open: boolean
@@ -21,10 +22,12 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
     if (!open) return
 
     lockScroll()
-    const main = document.getElementById('main')
-    const footer = document.getElementById('site-footer')
-    main?.setAttribute('inert', '')
-    footer?.setAttribute('inert', '')
+    const releaseInert = lockBackgroundRegions([
+      'main',
+      'site-footer',
+      'site-header',
+      'portfolio-assistant',
+    ])
     const previousFocus = document.activeElement as HTMLElement | null
     panelRef.current?.focus()
 
@@ -65,8 +68,7 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
 
     return () => {
       unlockScroll()
-      main?.removeAttribute('inert')
-      footer?.removeAttribute('inert')
+      releaseInert()
       document.removeEventListener('keydown', onKeyDown)
       if (previousFocus?.isConnected) {
         previousFocus.focus()
@@ -90,6 +92,7 @@ export function Modal({ open, onClose, children, label, panelClassName = 'max-w-
           tabIndex={-1}
           role="dialog"
           aria-modal="true"
+          data-blocking-modal="true"
           aria-label={label}
           className={`relative my-auto w-full focus:outline-none ${panelClassName}`}
         >

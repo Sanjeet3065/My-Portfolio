@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUp,
   ArrowUpRight,
@@ -33,15 +33,43 @@ export function Contact() {
   const [copied, setCopied] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
   const [shareFeedback, setShareFeedback] = useState<string | null>(null)
+  const copyEmailTimerRef = useRef<number | null>(null)
+  const copyLinkTimerRef = useRef<number | null>(null)
+  const shareFeedbackTimerRef = useRef<number | null>(null)
   const { goToSection } = useSectionNavigation()
   const email = siteConfig.email
+
+  useEffect(() => {
+    return () => {
+      if (copyEmailTimerRef.current !== null) window.clearTimeout(copyEmailTimerRef.current)
+      if (copyLinkTimerRef.current !== null) window.clearTimeout(copyLinkTimerRef.current)
+      if (shareFeedbackTimerRef.current !== null) window.clearTimeout(shareFeedbackTimerRef.current)
+    }
+  }, [])
+
+  const scheduleCopiedReset = () => {
+    setCopied(true)
+    if (copyEmailTimerRef.current !== null) window.clearTimeout(copyEmailTimerRef.current)
+    copyEmailTimerRef.current = window.setTimeout(() => {
+      setCopied(false)
+      copyEmailTimerRef.current = null
+    }, 2200)
+  }
+
+  const scheduleCopiedLinkReset = () => {
+    setCopiedLink(true)
+    if (copyLinkTimerRef.current !== null) window.clearTimeout(copyLinkTimerRef.current)
+    copyLinkTimerRef.current = window.setTimeout(() => {
+      setCopiedLink(false)
+      copyLinkTimerRef.current = null
+    }, 2500)
+  }
 
   const copyEmail = async () => {
     if (!email) return
     try {
       await navigator.clipboard.writeText(email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
+      scheduleCopiedReset()
     } catch {
       try {
         const textarea = document.createElement('textarea')
@@ -53,8 +81,7 @@ export function Contact() {
         textarea.select()
         document.execCommand('copy')
         document.body.removeChild(textarea)
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 2200)
+        scheduleCopiedReset()
       } catch {
         window.location.href = `mailto:${email}`
       }
@@ -65,18 +92,20 @@ export function Contact() {
     const result = await sharePortfolio()
     if (result === 'shared') {
       setShareFeedback('Shared!')
-      window.setTimeout(() => setShareFeedback(null), 2500)
+      if (shareFeedbackTimerRef.current !== null) window.clearTimeout(shareFeedbackTimerRef.current)
+      shareFeedbackTimerRef.current = window.setTimeout(() => {
+        setShareFeedback(null)
+        shareFeedbackTimerRef.current = null
+      }, 2500)
     } else if (result === 'copied') {
-      setCopiedLink(true)
-      window.setTimeout(() => setCopiedLink(false), 2500)
+      scheduleCopiedLinkReset()
     }
   }
 
   const handleCopyLink = async () => {
     const success = await copyShareText()
     if (success) {
-      setCopiedLink(true)
-      window.setTimeout(() => setCopiedLink(false), 2500)
+      scheduleCopiedLinkReset()
     }
   }
 

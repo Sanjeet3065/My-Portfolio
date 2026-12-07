@@ -73,9 +73,16 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
   const mountTimeRef = useRef<number>(Date.now())
   const [isCategoryOpen, setIsCategoryOpen] = useState(false)
   const categoryRef = useRef<HTMLDivElement>(null)
+  const submitAbortRef = useRef<AbortController | null>(null)
+  const mountedRef = useRef(true)
 
   useEffect(() => {
+    mountedRef.current = true
     mountTimeRef.current = Date.now()
+    return () => {
+      mountedRef.current = false
+      submitAbortRef.current?.abort()
+    }
   }, [])
 
   useEffect(() => {
@@ -178,6 +185,14 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
     if (!validate()) return
 
     setIsSubmitting(true)
+    submitAbortRef.current?.abort()
+    const controller = new AbortController()
+    submitAbortRef.current = controller
+    let didTimeout = false
+    const timeoutId = window.setTimeout(() => {
+      didTimeout = true
+      controller.abort()
+    }, 15000)
 
     try {
       const payload = {
@@ -193,6 +208,7 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       })
 
       const rawText = await response.text()
@@ -212,6 +228,8 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
         }
       }
 
+      if (!mountedRef.current) return
+
       if (!response.ok) {
         if (result.fields) {
           setFieldErrors(result.fields)
@@ -230,11 +248,23 @@ export function ContactForm({ recipientEmail, className = '' }: ContactFormProps
       setFormData(INITIAL_FORM)
       setFieldErrors({})
     } catch (err: unknown) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'Something went wrong. Please try again or email me directly.'
+      if (!mountedRef.current || (controller.signal.aborted && !didTimeout)) {
+        return
+      }
+      const errorMessage = didTimeout
+        ? 'Request timed out. Please try again or email me directly.'
+        : err instanceof Error
+          ? err.message
+          : 'Something went wrong. Please try again or email me directly.'
       setSubmitError(errorMessage)
     } finally {
-      setIsSubmitting(false)
+      window.clearTimeout(timeoutId)
+      if (submitAbortRef.current === controller) {
+        submitAbortRef.current = null
+      }
+      if (mountedRef.current) {
+        setIsSubmitting(false)
+      }
     }
   }
 

@@ -16,6 +16,7 @@ import { siteConfig } from '../../config/site'
 import { useAppReady } from '../../context/AppReadyContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Magnetic } from '../ui/Magnetic'
+import { hasBlockingModalOpen } from '../../lib/overlay'
 import { parseChatBlocks, type ChatInlineToken } from './formatChatMessage'
 
 interface ChatEntry {
@@ -174,6 +175,16 @@ export function PortfolioAssistant() {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const copyTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      abortRef.current?.abort()
+    }
+  }, [])
 
   const scrollToBottom = useCallback(() => {
     const el = scrollAreaRef.current
@@ -203,6 +214,7 @@ export function PortfolioAssistant() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (hasBlockingModalOpen()) return
         setOpen(false)
         launcherRef.current?.focus()
       }
@@ -325,7 +337,13 @@ export function PortfolioAssistant() {
     try {
       await navigator.clipboard.writeText(text)
       setCopiedId(id)
-      window.setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1600)
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId((curr) => (curr === id ? null : curr))
+        copyTimerRef.current = null
+      }, 1600)
     } catch {
       // Ignore clipboard failures on restricted contexts
     }
@@ -334,7 +352,7 @@ export function PortfolioAssistant() {
   if (!ready) return null
 
   return (
-    <>
+    <div id="portfolio-assistant">
       {open ? (
         <section
           id="sanjeet-ai-dialog"
@@ -742,6 +760,6 @@ export function PortfolioAssistant() {
           </Magnetic>
         </div>
       ) : null}
-    </>
+    </div>
   )
 }

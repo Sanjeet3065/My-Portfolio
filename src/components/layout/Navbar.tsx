@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { siteConfig } from '../../config/site'
 import { lockScroll, scrollToTop, unlockScroll } from '../../lib/scroll'
+import { lockBackgroundRegions } from '../../lib/overlay'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -288,10 +289,7 @@ export function Navbar() {
     if (!open) return
 
     lockScroll()
-    const main = document.getElementById('main')
-    const footer = document.getElementById('site-footer')
-    main?.setAttribute('inert', '')
-    footer?.setAttribute('inert', '')
+    const releaseInert = lockBackgroundRegions(['main', 'site-footer', 'portfolio-assistant'])
     closeButtonRef.current?.focus()
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -304,8 +302,7 @@ export function Navbar() {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       unlockScroll()
-      main?.removeAttribute('inert')
-      footer?.removeAttribute('inert')
+      releaseInert()
       document.removeEventListener('keydown', onKeyDown)
     }
   }, [open])
@@ -354,6 +351,7 @@ export function Navbar() {
     <>
       {/* Outer Visibility / Directional Slide Wrapper (translates yPercent -140% to 0%) */}
       <header
+        id="site-header"
         ref={visibilityRef}
         onFocusCapture={handleFocusCapture}
         className="fixed inset-x-0 top-0 z-[90] flex justify-center pointer-events-none transform-gpu will-change-transform"
@@ -462,6 +460,7 @@ export function Navbar() {
           id="mobile-navigation"
           role="dialog"
           aria-modal="true"
+          data-blocking-modal="true"
           aria-label="Site navigation"
           className="menu-overlay fixed inset-x-0 bottom-0 top-[76px] z-[85] overflow-y-auto overscroll-contain bg-ink/95 backdrop-blur-2xl xl:hidden"
           data-lenis-prevent
