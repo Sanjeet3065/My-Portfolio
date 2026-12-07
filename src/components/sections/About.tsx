@@ -392,7 +392,7 @@ export function About() {
                                   Competitive Wins
                                 </h4>
                                 <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
-                                  1st at Algo Arena &amp; 2nd at CodeX.
+                                  1st at Algo Arena &amp; 2nd in Group at CodeX.
                                 </p>
                               </div>
                             </div>
@@ -687,10 +687,10 @@ export function About() {
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <Award className="h-3.5 w-3.5 shrink-0 text-signal" />
                                 <span className="font-semibold text-paper">CodeX</span>
-                                <span className="hidden sm:inline text-xs text-muted truncate">· DSA &amp; edge-case problem solving</span>
+                                <span className="hidden sm:inline text-xs text-muted truncate">· Selected at VIVEKA 5.0 · DSA problem solving</span>
                               </div>
                               <span className="shrink-0 rounded-md bg-signal/10 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-signal">
-                                2nd Place
+                                2nd in Group
                               </span>
                             </div>
 

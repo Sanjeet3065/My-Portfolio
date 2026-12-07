@@ -36,7 +36,7 @@ export const timeline: Milestone[] = [
     icon: 'algorithms',
     description:
       'Moved into Java and data structures. Practising problems changed how I break down code — from making something work to understanding why it works.',
-    outcome: '1st Place Algo Arena · 2nd Place CodeX · {leetcode} LeetCode',
+    outcome: '1st Place Algo Arena · 2nd in Group CodeX · {leetcode} LeetCode',
     tags: ['Java 17', 'Data Structures', 'DSA'],
     action: { label: 'See Coding Awards', sectionId: 'moments' },
   },

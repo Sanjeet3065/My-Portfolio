@@ -108,13 +108,25 @@ export const moments: Moment[] = [
   {
     id: 'codex',
     title: 'CodeX Problem Solving',
-    event: 'Technical Coding',
-    rank: '2nd Place',
+    event: 'Selected · VIVEKA 5.0',
+    rank: '2nd in Group',
     category: 'Award',
-    issuer: 'CodeX',
-    description: 'Second place in technical coding across data structures and edge-case implementation.',
-    image: '/images/moments/viveka-5.webp',
-    alt: 'CodeX Problem Solving 2nd Place winning moment card',
+    issuer: 'Tech Fusion Club · SRMU',
+    date: 'Feb 2026',
+    description:
+      'Selected for the CodeX coding competition at VIVEKA: The Intelligence 5.0 (SRMU Techfest 2k26), finishing 2nd in my competing group.',
+    image: '/images/moments/codex-viveka-cert.webp',
+    alt: 'Sanjeet Chauhan Certificate of Participation in CodeX at VIVEKA 5.0 SRMU Techfest 2k26',
+    certificate: '/certificates/CodeX_VIVEKA_5_0_Certificate.pdf',
+    photos: [
+      {
+        src: '/images/moments/codex-viveka-cert.webp',
+        title: 'CodeX Certificate',
+        subtitle: 'Selected · 2nd in Group',
+        tag: 'CERT 01',
+        alt: 'Sanjeet Chauhan CodeX at VIVEKA 5.0 Certificate of Participation',
+      },
+    ],
   },
   {
     id: 'html-certification',
